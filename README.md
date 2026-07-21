@@ -14,6 +14,14 @@ Recorrido introductorio de 30 slides que conecta la transformación del mercado 
 - Machine Learning, Computer Vision, agentes y sistemas multiagente.
 - Experiencia académica, microcredenciales, progreso y portafolio.
 
+## Experiencia web
+
+- Presentación inmersiva a pantalla completa, sin cabecera, pie ni marco de video.
+- Navegación directa con flechas laterales, teclado, swipe e índice contextual.
+- Recorrido organizado en seis actos narrativos y 30 ideas.
+- Fuentes originales disponibles bajo demanda.
+- Composición responsive nativa para lectura en móvil vertical.
+
 ## Ejecutar
 
 ```bash
