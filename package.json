@@ -1,7 +1,7 @@
 {
   "name": "aecode-que-es-la-ia",
   "version": "1.0.0",
-  "description": "AECODE premium programmatic video and HTML presentation studio",
+  "description": "AECODE Session 0 for the Diploma in AI applied to Engineering and Construction",
   "repository": {
     "type": "git",
     "url": "https://github.com/Apalpan/aecode-que-es-la-ia.git"
@@ -36,10 +36,10 @@
     "build": "remotion bundle",
     "html": "vite",
     "html:build": "vite build --outDir html-dist",
-    "html:preview": "vite preview",
+    "html:preview": "vite preview --outDir html-dist",
     "check": "npm run lint && npm run html:build",
-    "render:ia": "remotion render src/index.ts AECODE-QueEsIA out/aecode-que-es-la-ia-light.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
-    "still:ia": "remotion still src/index.ts AECODE-QueEsIA out/aecode-que-es-la-ia-cover-light.png --frame=90",
+    "render:ia": "remotion render src/index.ts AECODE-Diplomado-IA-Sesion0 out/aecode-diplomado-ia-sesion-0.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "still:ia": "remotion still src/index.ts AECODE-Diplomado-IA-Sesion0 out/aecode-diplomado-ia-sesion-0-cover.png --frame=80",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
   },

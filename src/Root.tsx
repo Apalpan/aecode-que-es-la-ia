@@ -6,7 +6,7 @@ import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from "./AecodeIA/data";
 export const RemotionRoot: React.FC = () => {
   return (
     <Composition
-      id="AECODE-QueEsIA"
+      id="AECODE-Diplomado-IA-Sesion0"
       component={AecodeIAPresentation}
       durationInFrames={DURATION_IN_FRAMES}
       fps={FPS}
