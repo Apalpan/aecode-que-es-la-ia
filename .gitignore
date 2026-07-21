@@ -1,7 +1,21 @@
 node_modules
 dist
+build
+html-dist
 .DS_Store
 .env
+.env.*
+!.env.example
+
+# Local agent runtimes installed by create-video.
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.opencode/
+.github/skills/
 
 # Ignore the output video from Git but not videos you import into src/.
 out

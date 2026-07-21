@@ -1,54 +1,44 @@
-# Remotion video
+# AECODE · ¿Qué es la Inteligencia Artificial?
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Presentación programática educativa construida con React y Remotion. Explica en 78 segundos qué es la IA, cómo aprende, qué puede hacer, dónde aporta valor en AEC y cuáles son sus límites.
 
-Welcome to your Remotion project!
+**Sitio público:** https://apalpan.github.io/aecode-que-es-la-ia/
 
-## Commands
+## Experiencia
 
-**Install Dependencies**
+- Reproductor HTML interactivo con navegación por 10 capítulos.
+- Composición Remotion `AECODE-QueEsIA` en 1920×1080, 30 fps y 78 segundos.
+- Descarga directa del MP4 renderizado.
+- Diseño responsive para escritorio y móvil.
+- Identidad implementada desde el `DESIGN.md` canónico de AECODE: Manrope, midnight navy, violeta/índigo y verde.
+- Contenido fundamentado en AP Knowledge OS y adaptado a profesionales de arquitectura, ingeniería y construcción.
 
-```console
-npm i
+## Ejecutar localmente
+
+```bash
+npm install
+npm run html
 ```
 
-**Start Preview**
+Remotion Studio:
 
-```console
+```bash
 npm run dev
 ```
 
-**Render video**
+## Validar y construir
 
-```console
-npx remotion render
+```bash
+npm run check
+npm run render:ia
 ```
 
-**Upgrade Remotion**
+La salida web se genera en `html-dist/` y el video local en `out/`.
 
-```console
-npx remotion upgrade
-```
+## Publicación
 
-## Docs
+Cada actualización de `main` ejecuta el workflow de GitHub Pages: instala dependencias, valida TypeScript/ESLint, compila la presentación HTML y despliega el resultado.
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+## Derechos
 
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Código y activos AECODE reservados. Este repositorio no autoriza la reutilización de la marca ni de sus recursos gráficos.
