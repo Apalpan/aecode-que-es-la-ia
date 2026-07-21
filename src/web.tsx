@@ -87,7 +87,6 @@ const App: React.FC = () => {
     (act) => currentSceneIndex >= act.from && currentSceneIndex <= act.to,
   );
   const currentScene = SCENES[currentSceneIndex];
-  const currentAct = ACTS[Math.max(0, currentActIndex)];
   const currentSlide = SLIDES[currentSceneIndex];
   const activeSource = "sourceUrl" in currentSlide
     ? { source: currentSlide.source, sourceUrl: currentSlide.sourceUrl }
@@ -349,30 +348,6 @@ const App: React.FC = () => {
           <span className="sr-only">Pantalla completa</span>
         </button>
       </nav>
-
-      <div className="act-indicator" aria-live="polite">
-        <span>{currentAct.number}</span>
-        <strong>{currentAct.label}</strong>
-      </div>
-
-      <div className="deck-progress" aria-label={`Progreso: slide ${currentSceneIndex + 1} de ${SCENES.length}`}>
-        {ACTS.map((act, index) => {
-          const completed = currentSceneIndex > act.to;
-          const active = index === currentActIndex;
-          const actLength = act.to - act.from + 1;
-          const activeProgress = active ? (currentSceneIndex - act.from + 1) / actLength : 0;
-          return (
-            <button
-              key={act.id}
-              type="button"
-              className={active ? "is-active" : completed ? "is-complete" : undefined}
-              onClick={() => previewScene(act.from)}
-              aria-label={`Ir al acto ${act.number}: ${act.label}`}
-              style={{ "--act-progress": completed ? 1 : activeProgress } as React.CSSProperties}
-            />
-          );
-        })}
-      </div>
 
       {activeSource ? (
         <a className="active-source" href={activeSource.sourceUrl} target="_blank" rel="noreferrer">

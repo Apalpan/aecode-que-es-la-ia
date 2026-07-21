@@ -282,7 +282,6 @@ button {
   background: var(--border);
 }
 
-.act-indicator,
 .active-source {
   position: absolute;
   z-index: 12;
@@ -298,83 +297,11 @@ button {
   font-size: var(--step--1);
   text-decoration: none;
   opacity: 0.72;
-}
-
-.act-indicator {
-  left: 24px;
-  gap: 10px;
-  padding: 6px 15px 6px 8px;
-}
-
-.act-indicator span {
-  display: grid;
-  place-items: center;
-  width: 29px;
-  height: 29px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.68rem;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-}
-
-.act-indicator strong {
-  font-weight: 800;
-}
-
-.active-source {
   right: 24px;
   gap: 7px;
   padding: 8px 15px;
   font-weight: 800;
   transition: opacity 140ms ease, transform 140ms var(--ease-out), border-color 140ms ease;
-}
-
-.deck-progress {
-  position: absolute;
-  z-index: 21;
-  right: 24px;
-  bottom: 9px;
-  left: 24px;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 7px;
-  height: 3px;
-}
-
-.deck-progress button {
-  position: relative;
-  min-width: 0;
-  min-height: 16px;
-  margin-top: -7px;
-  padding: 7px 0 6px;
-  overflow: hidden;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.deck-progress button::before,
-.deck-progress button::after {
-  position: absolute;
-  right: 0;
-  bottom: 6px;
-  left: 0;
-  height: 3px;
-  border-radius: 999px;
-  content: "";
-}
-
-.deck-progress button::before {
-  background: rgb(184 190 216 / 46%);
-}
-
-.deck-progress button::after {
-  background: linear-gradient(90deg, var(--accent), #4465ee, #17b14e);
-  transform: scaleX(var(--act-progress, 0));
-  transform-origin: left;
-  transition: transform 240ms var(--ease-out);
 }
 
 .outline-dialog,
@@ -685,14 +612,8 @@ a:focus-visible {
     opacity: 0.9;
   }
 
-  .act-indicator,
   .active-source {
     display: none;
-  }
-
-  .deck-progress {
-    right: 14px;
-    left: 14px;
   }
 
   .edge-nav {
