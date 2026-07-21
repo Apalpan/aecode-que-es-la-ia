@@ -33,7 +33,7 @@ Experiencia autocorregible y offline-first para participantes del diplomado. Inc
 - **02 · Tu diagnóstico** — escalera de madurez N0–N4, 6 habilidades medibles y rúbrica 1–4.
 - **03 · IA como habilidad** — qué es IA, tres modos de valor, la jugada 37 y el loop del criterio.
 - **04 · Metodología** — aprender haciendo, evidencia verificable, soporte always-on y certificación.
-- **05 · El temario** — malla real de 9 bloques (~100 h de experiencia) con casos de desarrollo.
+- **05 · El temario** — malla real de 9 bloques (86 h lectivas; ~100 h de experiencia total) con casos de desarrollo.
 - **06 · El ecosistema vivo** — el segundo cerebro, agentes en producción y números reales.
 - **07 · Manos a la obra** — primer prompt profesional + juego «¿dónde se equivocó la IA?» + caso Skanska.
 - **Cierre** — compromiso de salida, fuentes con nivel de confianza.

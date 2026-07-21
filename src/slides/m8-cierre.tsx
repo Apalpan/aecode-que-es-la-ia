@@ -48,7 +48,6 @@ function Fuentes() {
             { t: 'Stanford HAI · AI Index 2026', conf: 'alta' },
             { t: 'WEF · Future of Jobs 2025', conf: 'alta' },
             { t: 'Microsoft + IDC · Perú 2024', conf: 'alta' },
-            { t: 'Autodesk · State of Design & Make 2025', conf: 'alta' },
             { t: 'Anthropic Economic Index 2025', conf: 'alta' },
           ],
         },
@@ -80,7 +79,7 @@ function Gracias() {
     <div className="nx-cover">
       <div className="cover">
         <AecodeLogo className="cover-mark up" style={st(0)} />
-        <p className="cover-eyebrow up" style={st(1)}>Sesión 0 completada · Diplomado de IA aplicada a Ingeniería y Construcción — AECODE</p>
+        <p className="cover-eyebrow up" style={st(1)}>Sesión 0 completada · Diplomado IA — AECODE</p>
         <h1 className="cover-title up" style={st(2)}>
           La ventaja no será usar IA.<br />
           Será <span className="grad">entender mejor el problema</span>
@@ -95,7 +94,7 @@ function Gracias() {
           <span className="cs-dot" aria-hidden="true" />
           <span className="cs-role">GEN+ · AECODE</span>
         </div>
-        <div className="cover-hud up" style={st(5)} aria-hidden="true">
+        <div className="cover-hud up" style={st(5)}>
           <span className="ch-item"><b>Sesión 0</b> · completada</span>
           <span className="ch-sep" />
           <span className="ch-item">nos vemos en el <b>Bloque 1</b> · Fundamentos</span>
