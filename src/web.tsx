@@ -16,6 +16,7 @@ import "./web.css";
 const App: React.FC = () => {
   const playerRef = useRef<PlayerRef>(null);
   const [playing, setPlaying] = useState(false);
+  const assetBasePath = new URL(".", window.location.href).pathname;
 
   useEffect(() => {
     const player = playerRef.current;
@@ -128,6 +129,7 @@ const App: React.FC = () => {
             controls
             autoPlay={false}
             loop={false}
+            inputProps={{ assetBasePath }}
             acknowledgeRemotionLicense
             style={{ width: "100%", aspectRatio: "16 / 9" }}
           />

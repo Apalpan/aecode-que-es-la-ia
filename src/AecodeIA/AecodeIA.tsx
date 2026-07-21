@@ -12,6 +12,18 @@ import { DURATION_IN_FRAMES, SCENES, VAULT_SOURCES } from "./data";
 import { Glyph } from "./Glyph";
 import { fontFamily, gradientText, palette, shadow } from "./theme";
 
+type AecodeIAPresentationProps = {
+  assetBasePath?: string;
+};
+
+const AssetBaseContext = React.createContext<string | undefined>(undefined);
+
+const usePresentationAsset = (path: string) => {
+  const assetBasePath = React.useContext(AssetBaseContext);
+  if (!assetBasePath) return staticFile(path);
+  return `${assetBasePath.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
+};
+
 const clamp = {
   extrapolateLeft: "clamp" as const,
   extrapolateRight: "clamp" as const,
@@ -99,6 +111,7 @@ const Background: React.FC = () => {
 
 const BrandChrome: React.FC = () => {
   const frame = useCurrentFrame();
+  const logoSource = usePresentationAsset("aecode/logo-white.png");
   const current =
     [...SCENES].reverse().find((scene) => frame >= scene.start) ?? SCENES[0];
   const progress = interpolate(
@@ -121,10 +134,7 @@ const BrandChrome: React.FC = () => {
           zIndex: 20,
         }}
       >
-        <Img
-          src={staticFile("aecode/logo-white.png")}
-          style={{ width: 230, height: "auto" }}
-        />
+        <Img src={logoSource} style={{ width: 230, height: "auto" }} />
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <span style={{ color: palette.muted, fontSize: 18 }}>
             Fundamentos · IA aplicada
@@ -1326,6 +1336,7 @@ const MethodScene: React.FC = () => {
 
 const CloseScene: React.FC = () => {
   const frame = useCurrentFrame();
+  const mascotSource = usePresentationAsset("aecode/aecodito.png");
   const copy = reveal(frame, 10, 38);
   const bot = reveal(frame, 34, 42);
   return (
@@ -1389,7 +1400,7 @@ const CloseScene: React.FC = () => {
           }}
         >
           <Img
-            src={staticFile("aecode/aecodito.png")}
+            src={mascotSource}
             style={{
               height: 650,
               width: "auto",
@@ -1416,22 +1427,26 @@ const sceneComponents = [
   CloseScene,
 ];
 
-export const AecodeIAPresentation: React.FC = () => (
-  <AbsoluteFill style={{ fontFamily, backgroundColor: palette.bgDeep }}>
-    <Background />
-    {SCENES.map((scene, index) => {
-      const Component = sceneComponents[index];
-      return (
-        <Sequence
-          key={scene.id}
-          name={scene.label}
-          from={scene.start}
-          durationInFrames={scene.duration}
-        >
-          <Component />
-        </Sequence>
-      );
-    })}
-    <BrandChrome />
-  </AbsoluteFill>
+export const AecodeIAPresentation: React.FC<AecodeIAPresentationProps> = ({
+  assetBasePath,
+}) => (
+  <AssetBaseContext.Provider value={assetBasePath}>
+    <AbsoluteFill style={{ fontFamily, backgroundColor: palette.bgDeep }}>
+      <Background />
+      {SCENES.map((scene, index) => {
+        const Component = sceneComponents[index];
+        return (
+          <Sequence
+            key={scene.id}
+            name={scene.label}
+            from={scene.start}
+            durationInFrames={scene.duration}
+          >
+            <Component />
+          </Sequence>
+        );
+      })}
+      <BrandChrome />
+    </AbsoluteFill>
+  </AssetBaseContext.Provider>
 );
