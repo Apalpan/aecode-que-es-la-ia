@@ -12,7 +12,12 @@ type GlyphName =
   | "document"
   | "site"
   | "copilot"
-  | "check";
+  | "check"
+  | "listen"
+  | "read"
+  | "act"
+  | "warning"
+  | "shield";
 
 const paths: Record<GlyphName, React.ReactNode> = {
   data: (
@@ -92,6 +97,37 @@ const paths: Record<GlyphName, React.ReactNode> = {
     </>
   ),
   check: <path d="M5 12.5l4.2 4.2L19 7" />,
+  listen: (
+    <>
+      <path d="M12 3a4 4 0 014 4v5a4 4 0 01-8 0V7a4 4 0 014-4z" />
+      <path d="M5 11v1a7 7 0 0014 0v-1M12 19v3M8 22h8" />
+    </>
+  ),
+  read: (
+    <>
+      <path d="M4 5.5A3.5 3.5 0 017.5 2H12v18H7.5A3.5 3.5 0 004 23z" />
+      <path d="M20 5.5A3.5 3.5 0 0016.5 2H12v18h4.5A3.5 3.5 0 0120 23z" />
+    </>
+  ),
+  act: (
+    <>
+      <path d="M4 12h12" />
+      <path d="M12 6l6 6-6 6" />
+      <circle cx="4" cy="12" r="2" />
+    </>
+  ),
+  warning: (
+    <>
+      <path d="M12 3L2.8 20h18.4z" />
+      <path d="M12 9v5M12 17.5v.2" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 3l7 3v5c0 4.8-2.8 8.1-7 10-4.2-1.9-7-5.2-7-10V6z" />
+      <path d="M8.5 12l2.2 2.2 4.8-5" />
+    </>
+  ),
 };
 
 export const Glyph: React.FC<{ name: GlyphName; size?: number }> = ({
@@ -99,7 +135,7 @@ export const Glyph: React.FC<{ name: GlyphName; size?: number }> = ({
   size = 36,
 }) => (
   <svg
-    aria-label={name}
+    aria-hidden="true"
     viewBox="0 0 24 24"
     width={size}
     height={size}

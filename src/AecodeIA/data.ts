@@ -3,16 +3,16 @@ export const WIDTH = 1920;
 export const HEIGHT = 1080;
 
 const rawScenes = [
-  { id: "cover", label: "La pregunta", duration: 180 },
-  { id: "definition", label: "La idea", duration: 180 },
-  { id: "pipeline", label: "Cómo funciona", duration: 240 },
-  { id: "taxonomy", label: "El mapa", duration: 240 },
-  { id: "learning", label: "Cómo aprende", duration: 270 },
-  { id: "capabilities", label: "Qué puede hacer", duration: 240 },
-  { id: "aec", label: "IA en AEC", duration: 300 },
-  { id: "limits", label: "Los límites", duration: 270 },
-  { id: "method", label: "Cómo usarla", duration: 240 },
-  { id: "close", label: "La decisión", duration: 180 },
+  { id: "cover", label: "La idea clave", duration: 270 },
+  { id: "definition", label: "Qué es", duration: 270 },
+  { id: "learning", label: "Cómo aprende", duration: 300 },
+  { id: "taxonomy", label: "El mapa", duration: 300 },
+  { id: "predictive", label: "Predecir o crear", duration: 270 },
+  { id: "llm", label: "Cómo habla", duration: 300 },
+  { id: "capabilities", label: "Qué puede hacer", duration: 300 },
+  { id: "alphago", label: "La jugada 37", duration: 330 },
+  { id: "risks", label: "Usarla con criterio", duration: 300 },
+  { id: "close", label: "Tu siguiente paso", duration: 270 },
 ] as const;
 
 let cursor = 0;
