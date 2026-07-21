@@ -1,17 +1,18 @@
 # AECODE · ¿Qué es la Inteligencia Artificial?
 
-Presentación programática educativa construida con React y Remotion. Explica en 78 segundos qué es la IA, cómo aprende, qué puede hacer, dónde aporta valor en AEC y cuáles son sus límites.
+Presentación programática educativa construida con React y Remotion. Explica en 97 segundos qué es la IA y sus conceptos esenciales con lenguaje simple, metáforas visuales y una idea principal por slide.
 
 **Sitio público:** https://apalpan.github.io/aecode-que-es-la-ia/
 
 ## Experiencia
 
-- Reproductor HTML interactivo con navegación por 10 capítulos.
-- Composición Remotion `AECODE-QueEsIA` en 1920×1080, 30 fps y 78 segundos.
-- Descarga directa del MP4 renderizado.
-- Diseño responsive para escritorio y móvil.
-- Identidad implementada desde el `DESIGN.md` canónico de AECODE: Manrope, midnight navy, violeta/índigo y verde.
-- Contenido fundamentado en AP Knowledge OS y adaptado a profesionales de arquitectura, ingeniería y construcción.
+- Reproductor HTML interactivo con controles propios, progreso y navegación por 10 slides.
+- Atajos: espacio para reproducir, flechas para avanzar, Home/End y `F` para pantalla completa.
+- Composición Remotion `AECODE-QueEsIA` en 1920×1080, 30 fps y 97 segundos.
+- MP4 H.264 optimizado para web, sin recomprimir el render maestro.
+- Diseño AECODE light responsive: Manrope, marfil, navy, violeta, azul y verde.
+- Contenido fundamentado en AP Knowledge OS y explicado para personas sin base técnica.
+- Anécdota AlphaGo contrastada con Google DeepMind: partida 2, jugada 37.
 
 ## Ejecutar localmente
 
@@ -33,7 +34,7 @@ npm run check
 npm run render:ia
 ```
 
-La salida web se genera en `html-dist/` y el video local en `out/`.
+La salida web se genera en `html-dist/`; el video maestro y la portada se generan en `out/`.
 
 ## Publicación
 
