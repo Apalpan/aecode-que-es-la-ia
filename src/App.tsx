@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import Deck from './deck/Deck'
-import { iaSesion0 } from './slides/slides'
+import MasterclassDeck from './masterclass/MasterclassDeck'
 
 const FlashcardLab = lazy(() => import('./flashcards/FlashcardLab'))
 
@@ -21,10 +20,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.documentElement.dataset.deck = isFlashcards ? 'flashcards' : 'ia'
+    document.documentElement.dataset.deck = isFlashcards ? 'flashcards' : 'masterclass'
     try {
       if (!localStorage.getItem('aecode-ia-theme')) {
-        const defaultTheme = isFlashcards ? 'light' : 'dark'
+        const defaultTheme = 'light'
         document.documentElement.dataset.theme = defaultTheme
         document.documentElement.style.colorScheme = defaultTheme
       }
@@ -39,5 +38,5 @@ export default function App() {
     )
   }
 
-  return <Deck key={iaSesion0.slug} deck={iaSesion0} initialSlide={currentSlide(hash)} />
+  return <MasterclassDeck initialSlide={currentSlide(hash)} />
 }

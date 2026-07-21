@@ -1,0 +1,356 @@
+/* The shared web/video renderer receives a preloaded local logo URL. */
+/* eslint-disable @remotion/warn-native-media-tag */
+import type { CSSProperties, ReactNode } from 'react'
+import type { Accent, MasterclassSlide } from './data'
+
+const C = {
+  bg: '#F7F7FA', paper: '#FFFFFF', ink: '#202231', muted: '#62677D', faint: '#A4A8B8',
+  line: '#D9DCE7', violet: '#4A3AC1', blue: '#4465EE', green: '#17A96B', amber: '#D8941F', red: '#D95050',
+  lavender: '#EDEAFE', sky: '#E9EEFF', mint: '#E7F7EF', sand: '#FBF0DE', rose: '#FCECEC',
+}
+
+const tone: Record<Accent, { main: string; soft: string }> = {
+  violet: { main: C.violet, soft: C.lavender }, blue: { main: C.blue, soft: C.sky },
+  green: { main: C.green, soft: C.mint }, amber: { main: C.amber, soft: C.sand }, red: { main: C.red, soft: C.rose },
+}
+
+const clamp = (n: number) => Math.max(0, Math.min(1, n))
+const phase = (p: number, start = 0, end = 1) => clamp((p - start) / Math.max(0.001, end - start))
+const ease = (n: number) => 1 - Math.pow(1 - clamp(n), 3)
+const enter = (p: number, delay = 0): CSSProperties => {
+  const v = ease(phase(p, delay, Math.min(1, delay + 0.24)))
+  return { opacity: v, transform: `translate3d(0, ${(1 - v) * 28}px, 0) scale(${0.985 + v * 0.015})` }
+}
+
+const lineDraw = (p: number, delay = 0): CSSProperties => {
+  const v = ease(phase(p, delay, Math.min(1, delay + 0.32)))
+  return { strokeDasharray: 1200, strokeDashoffset: 1200 * (1 - v), opacity: v }
+}
+
+function Node({ children, x, y, p, delay = 0, accent = 'violet', strong = false, width = 220 }: {
+  children: ReactNode; x: number; y: number; p: number; delay?: number; accent?: Accent; strong?: boolean; width?: number
+}) {
+  const t = tone[accent]
+  return <div style={{ position: 'absolute', left: x, top: y, width, minHeight: 72, padding: '17px 20px', borderRadius: 24,
+    display: 'grid', placeItems: 'center', textAlign: 'center', color: strong ? '#fff' : C.ink,
+    background: strong ? t.main : 'rgba(255,255,255,.94)', border: `1px solid ${strong ? t.main : C.line}`,
+    boxShadow: strong ? `0 24px 52px ${t.main}35` : '0 18px 44px rgba(32,34,49,.08)', fontSize: 22, fontWeight: 760,
+    ...enter(p, delay) }}>{children}</div>
+}
+
+function Flow({ items, p, accent = 'violet', compact = false }: { items: string[]; p: number; accent?: Accent; compact?: boolean }) {
+  const t = tone[accent]
+  return <div style={{ position: 'relative', height: compact ? 330 : 430, width: 1260, margin: '0 auto' }}>
+    <svg viewBox="0 0 1260 430" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+      <path d="M95 216 C280 85 430 345 630 214 C830 84 975 345 1165 214" fill="none" stroke={t.main} strokeWidth="4" strokeLinecap="round" style={lineDraw(p, .05)} />
+      <path d="M95 216 C280 85 430 345 630 214 C830 84 975 345 1165 214" fill="none" stroke={t.main} strokeWidth="18" opacity=".06" />
+    </svg>
+    {items.map((item, i) => {
+      const x = 10 + (i * 1060) / Math.max(1, items.length - 1)
+      const y = i % 2 ? 256 : 116
+      return <Node key={item} x={x} y={y} p={p} delay={.08 + i * .08} accent={accent} strong={i === items.length - 1} width={190}>{item}</Node>
+    })}
+  </div>
+}
+
+function Divider({ slide, p }: { slide: MasterclassSlide; p: number }) {
+  const t = tone[slide.accent ?? 'violet']
+  return <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>
+    <div style={{ position: 'absolute', width: 760, height: 760, borderRadius: '50%', border: `1px solid ${t.main}33`, transform: `scale(${.82 + p * .18})` }} />
+    <div style={{ position: 'absolute', width: 520, height: 520, borderRadius: '50%', background: t.soft, opacity: .8, transform: `scale(${.72 + p * .28})` }} />
+    <div style={{ position: 'relative', textAlign: 'center', ...enter(p, .05) }}>
+      <div style={{ color: t.main, fontSize: 26, fontWeight: 850, letterSpacing: '.18em', textTransform: 'uppercase' }}>{slide.eyebrow}</div>
+      <h1 style={{ width: 1120, margin: '24px 0 0', color: C.ink, fontSize: 92, lineHeight: .98, letterSpacing: '-.055em', fontWeight: 760 }}>{slide.title}</h1>
+      <span style={{ display: 'inline-block', width: 150, height: 5, marginTop: 42, borderRadius: 10, background: `linear-gradient(90deg,${t.main},${C.green})`, transformOrigin: 'left', transform: `scaleX(${phase(p,.25,.75)})` }} />
+    </div>
+  </div>
+}
+
+function Market({ p }: { p: number }) {
+  const stats = [['88%', 'de organizaciones usan IA', C.violet], ['39%', 'de habilidades cambiarán', C.blue], ['2,5×', 'ROI en Perú', C.green]]
+  return <div style={{ position: 'relative', height: 470 }}>
+    <svg viewBox="0 0 1280 470" style={{ position: 'absolute', inset: 0 }}>
+      <path d="M80 380 C290 348 310 250 510 270 C720 291 790 128 1200 78" fill="none" stroke={C.line} strokeWidth="2" />
+      <path d="M80 380 C290 348 310 250 510 270 C720 291 790 128 1200 78" fill="none" stroke={C.violet} strokeWidth="5" strokeLinecap="round" style={lineDraw(p,.02)} />
+    </svg>
+    {stats.map((stat, i) => <div key={stat[0]} style={{ position: 'absolute', left: [74, 480, 910][i], top: [265, 145, 35][i], ...enter(p,.12+i*.14) }}>
+      <strong style={{ display: 'block', color: stat[2], fontSize: 92, lineHeight: 1, letterSpacing: '-.06em' }}>{stat[0]}</strong>
+      <span style={{ display: 'block', width: 230, marginTop: 8, color: C.muted, fontSize: 22, lineHeight: 1.25, fontWeight: 680 }}>{stat[1]}</span>
+    </div>)}
+  </div>
+}
+
+function Timeline({ items, p }: { items: string[]; p: number }) {
+  return <div style={{ position: 'relative', height: 450, width: 1320, margin: '0 auto' }}>
+    <svg viewBox="0 0 1320 450" style={{ position: 'absolute', inset: 0 }}>
+      <path d="M70 350 C250 340 255 270 430 268 C635 265 605 166 805 170 C1010 174 1045 65 1250 70" fill="none" stroke={C.violet} strokeWidth="5" strokeLinecap="round" style={lineDraw(p,.05)} />
+    </svg>
+    {items.map((item, i) => {
+      const x = 42 + i * 218, y = 312 - i * 58
+      const [year, label] = item.split(' · ')
+      return <div key={item} style={{ position:'absolute', left:x, top:y, ...enter(p,.1+i*.08) }}>
+        <span style={{ width: 20, height: 20, borderRadius: '50%', display: 'block', background: i === items.length - 1 ? C.green : C.violet, boxShadow: `0 0 0 10px ${i === items.length - 1 ? C.mint : C.lavender}` }} />
+        <strong style={{ display:'block', marginTop:18, color:i === items.length - 1 ? C.green : C.ink, fontSize:25 }}>{year}</strong>
+        <span style={{ display:'block', marginTop:3, color:C.muted, fontSize:18, width:150 }}>{label}</span>
+      </div>
+    })}
+  </div>
+}
+
+function Chess({ p }: { p: number }) {
+  const stones = [[1,2,0],[2,1,1],[2,2,0],[3,2,1],[3,3,0],[4,2,1],[4,3,0],[5,3,1],[5,4,0],[6,4,1],[6,5,0],[7,4,1]]
+  return <div style={{ display:'grid', gridTemplateColumns:'610px 1fr', gap:70, alignItems:'center', height:470 }}>
+    <div style={{ position:'relative', width:500, height:500, background:'#EAD2A3', borderRadius:30, boxShadow:'0 34px 74px rgba(70,54,30,.14)', overflow:'hidden', ...enter(p,.02) }}>
+      <svg viewBox="0 0 500 500" style={{ position:'absolute', inset:0 }}>
+        {Array.from({length:9},(_,i)=><line key={`v${i}`} x1={50+i*50} y1="50" x2={50+i*50} y2="450" stroke="#8C6C3D" strokeWidth="2" opacity=".6"/>)}
+        {Array.from({length:9},(_,i)=><line key={`h${i}`} x1="50" y1={50+i*50} x2="450" y2={50+i*50} stroke="#8C6C3D" strokeWidth="2" opacity=".6"/>)}
+      </svg>
+      {stones.map(([x,y,w],i)=><span key={i} style={{ position:'absolute', left:38+x*50, top:38+y*50, width:25,height:25,borderRadius:'50%', background:w?'#F8F7F4':'#252733', boxShadow:w?'inset 0 -3px 7px rgba(0,0,0,.14)':'inset 0 3px 6px rgba(255,255,255,.18)', ...enter(p,.08+i*.03) }} />)}
+      <span style={{ position:'absolute', left:38+6*50, top:38+5*50, width:25,height:25,borderRadius:'50%', background:C.green, boxShadow:`0 0 0 ${10*phase(p,.45,.72)}px rgba(23,169,107,.18)`, ...enter(p,.45) }} />
+    </div>
+    <div style={{ ...enter(p,.3) }}>
+      <span style={{ color:C.violet,fontSize:24,fontWeight:850,letterSpacing:'.14em' }}>JUGADA 37</span>
+      <strong style={{ display:'block',marginTop:18,color:C.ink,fontSize:57,lineHeight:1.04,letterSpacing:'-.045em' }}>Probabilidad humana:<br/>casi imposible.</strong>
+      <p style={{ marginTop:24,color:C.muted,fontSize:25,lineHeight:1.4,maxWidth:560 }}>La máquina no recordó una partida. Evaluó un espacio de posibilidades distinto.</p>
+    </div>
+  </div>
+}
+
+function Tokens({ items, p }: { items: string[]; p: number }) {
+  const ids = [1182, 4721, 838, 319, 9204]
+  const stage = phase(p,.05,.95)
+  return <div style={{ position:'relative',height:480 }}>
+    <div style={{ position:'absolute',left:50,top:38,color:C.ink,fontSize:46,fontWeight:730,letterSpacing:'-.035em',...enter(p,.02) }}>La obra avanza con evidencia</div>
+    <div style={{ position:'absolute',left:48,top:150,display:'flex',gap:14 }}>
+      {items.map((item,i)=><div key={item} style={{ width:200,padding:'18px 14px',borderRadius:18,background:C.lavender,border:`1px solid ${C.violet}28`,textAlign:'center',...enter(p,.16+i*.06) }}>
+        <span style={{color:C.ink,fontSize:26,fontWeight:760}}>{item}</span>
+        <span style={{display:'block',marginTop:13,color:C.violet,fontSize:18,fontWeight:850,opacity:phase(p,.48+i*.03,.72)}}>ID {ids[i]}</span>
+      </div>)}
+    </div>
+    <svg viewBox="0 0 1320 170" style={{position:'absolute',left:0,top:305,width:1320,height:170}}>
+      <path d="M70 75 H1100" stroke={C.line} strokeWidth="3"/>
+      <path d="M1100 75 L1068 53 M1100 75 L1068 97" stroke={C.violet} strokeWidth="4" strokeLinecap="round" style={lineDraw(stage,.18)}/>
+      {ids.map((id,i)=><g key={id} opacity={phase(p,.55+i*.035,.78)}><rect x={65+i*205} y="45" width="88" height="58" rx="16" fill={C.paper} stroke={C.line}/><text x={109+i*205} y="81" textAnchor="middle" fontSize="19" fontWeight="800" fill={C.blue}>{id}</text></g>)}
+      <circle cx="1190" cy="75" r={58*phase(p,.68,.92)} fill={C.violet}/><text x="1190" y="83" textAnchor="middle" fontSize="24" fontWeight="900" fill="white" opacity={phase(p,.74,.92)}>MODELO</text>
+    </svg>
+  </div>
+}
+
+function Branches({ items, p }: { items: string[]; p: number }) {
+  const ys=[30,180,330]
+  return <div style={{position:'relative',height:455,width:1240,margin:'0 auto'}}>
+    <Node x={0} y={175} p={p} delay={.02} strong width={190}>DATOS</Node>
+    <svg viewBox="0 0 1240 455" style={{position:'absolute',inset:0}}>
+      {ys.map((y,i)=><path key={y} d={`M190 212 C390 212 430 ${y+42} 650 ${y+42} H1050`} fill="none" stroke={[C.violet,C.blue,C.green][i]} strokeWidth="4" strokeLinecap="round" style={lineDraw(p,.1+i*.08)}/>) }
+    </svg>
+    {items.map((item,i)=><Node key={item} x={760} y={ys[i]} p={p} delay={.25+i*.12} accent={(['violet','blue','green'] as Accent[])[i]} width={360}>{item}</Node>)}
+  </div>
+}
+
+function Regression({ p, overfit = false }: { p: number; overfit?: boolean }) {
+  const pts=[[90,360],[160,330],[230,350],[300,286],[365,306],[435,240],[510,256],[580,195],[650,206],[720,148],[790,164],[865,94],[930,112],[1000,72]]
+  return <svg viewBox="0 0 1180 470" style={{width:1180,height:470,margin:'0 auto'}}>
+    <path d="M70 30 V410 H1110" fill="none" stroke={C.line} strokeWidth="3"/>
+    {pts.map(([x,y],i)=><g key={i} opacity={phase(p,.03+i*.018,.34+i*.018)}><circle cx={x} cy={y} r="9" fill={i===pts.length-1?C.green:C.blue}/>{!overfit&&<line x1={x} y1={y} x2={x} y2={410-x*.32} stroke={C.violet} strokeWidth="2" opacity={phase(p,.36,.67)*.28}/>}</g>)}
+    {!overfit && (
+      <path d="M75 400 L1055 55" fill="none" stroke={C.violet} strokeWidth="6" strokeLinecap="round" style={lineDraw(p,.28)}/>
+    )}
+    {overfit && <><path d="M75 392 C150 280 205 390 275 300 C345 215 410 352 490 245 C570 126 640 278 715 170 C785 65 850 190 930 95 C990 28 1038 86 1080 45" fill="none" stroke={C.red} strokeWidth="5" style={lineDraw(p,.22)}/><path d="M75 400 L1055 55" fill="none" stroke={C.green} strokeWidth="5" strokeDasharray="12 12" opacity={phase(p,.54,.85)}/></>}
+    <text x="1080" y="448" fontSize="20" fill={C.muted} textAnchor="end">entrada</text><text x="24" y="56" fontSize="20" fill={C.muted} transform="rotate(-90 24 56)">salida</text>
+  </svg>
+}
+
+function DataSplit({ p }: { p:number }) {
+  const cells=Array.from({length:20},(_,i)=>i)
+  return <div style={{height:440,paddingTop:65}}>
+    <div style={{display:'flex',gap:11,justifyContent:'center'}}>{cells.map((i)=><span key={i} style={{width:48,height:82,borderRadius:13,background:i<14?C.violet:i<17?C.blue:C.green,opacity:.16+.84*phase(p,.04+i*.018,.3+i*.018),transform:`translateY(${(1-phase(p,.04+i*.018,.32+i*.018))*-34}px)`}}/>)}</div>
+    <div style={{width:1170,margin:'40px auto 0',display:'grid',gridTemplateColumns:'7fr 1.5fr 1.5fr',gap:12}}>
+      {[['TRAIN','70%',C.violet],['VALIDATION','15%',C.blue],['TEST · NO TOCAR','15%',C.green]].map((x,i)=><div key={x[0]} style={{padding:'24px 26px',borderTop:`5px solid ${x[2]}`,color:x[2],background:C.paper,borderRadius:'0 0 18px 18px',...enter(p,.42+i*.12)}}><strong style={{fontSize:24}}>{x[0]}</strong><span style={{float:'right',fontSize:30,fontWeight:900}}>{x[1]}</span></div>)}
+    </div>
+  </div>
+}
+
+function Perceptron({ p }: { p:number }) {
+  const inputs: Array<[string, string, number]> = [['x₁','avance',160],['x₂','RFIs',300]]
+  return <div style={{position:'relative',height:470,width:1260,margin:'0 auto'}}>
+    <svg viewBox="0 0 1260 470" style={{position:'absolute',inset:0}}>
+      {inputs.map((x,i)=><path key={x[0]} d={`M250 ${x[2]} C420 ${x[2]} 420 230 550 230`} fill="none" stroke={i?C.blue:C.violet} strokeWidth="5" style={lineDraw(p,.08+i*.08)}/>)}
+      <path d="M710 230 H955" stroke={C.green} strokeWidth="5" style={lineDraw(p,.48)}/>
+    </svg>
+    {inputs.map((x,i)=><Node key={x[0]} x={30} y={x[2]-38} p={p} delay={.02+i*.08} accent={i?'blue':'violet'} width={220}><span><b>{x[0]}</b> · {x[1]}</span></Node>)}
+    <div style={{position:'absolute',left:545,top:137,width:180,height:180,borderRadius:'50%',display:'grid',placeItems:'center',background:C.ink,color:'#fff',fontSize:32,fontWeight:850,boxShadow:'0 30px 60px rgba(32,34,49,.22)',...enter(p,.32)}}>Σw·x+b</div>
+    <div style={{position:'absolute',left:960,top:158,width:230,height:145,borderRadius:28,display:'grid',placeItems:'center',background:C.mint,border:`2px solid ${C.green}`,color:C.green,textAlign:'center',...enter(p,.62)}}><b style={{fontSize:34}}>y = 1</b><span style={{fontSize:20}}>riesgo alto</span></div>
+  </div>
+}
+
+function Network({ p, reverse = false }: { p:number; reverse?:boolean }) {
+  const layers=[4,6,5,3], xs=[120,430,760,1070]
+  const points=layers.map((n,li)=>Array.from({length:n},(_,i)=>({x:xs[li],y:75+i*(350/(Math.max(1,n-1)))})))
+  const travel=phase(p,.18,.88)
+  return <svg viewBox="0 0 1200 500" style={{width:1200,height:500,margin:'0 auto'}}>
+    {points.slice(0,-1).flatMap((layer,li)=>layer.flatMap((a,ai)=>points[li+1].map((b,bi)=><line key={`${li}-${ai}-${bi}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={reverse?C.red:C.line} strokeWidth={reverse?1.5:1.2} opacity={reverse?.12:.46}/>)))}
+    {points.map((layer,li)=>layer.map((pt,i)=>{const local=reverse?phase(1-travel,(3-li)*.2,(3-li)*.2+.32):phase(travel,li*.22,li*.22+.32);return <g key={`${li}-${i}`} opacity={phase(p,.02+li*.06,.32+li*.06)}><circle cx={pt.x} cy={pt.y} r={16+local*5} fill={local>.1?(reverse?C.red:C.violet):C.paper} stroke={local>.1?(reverse?C.red:C.violet):C.line} strokeWidth="3"/><circle cx={pt.x} cy={pt.y} r={32*local} fill="none" stroke={reverse?C.red:C.blue} opacity={.22*(1-local)} strokeWidth="3"/></g>}))}
+    {['INPUT','HIDDEN 01','HIDDEN 02','OUTPUT'].map((x,i)=><text key={x} x={xs[i]} y="485" textAnchor="middle" fontSize="18" fontWeight="800" fill={C.muted}>{x}</text>)}
+  </svg>
+}
+
+function Embeddings({ p, latent=false }: { p:number; latent?:boolean }) {
+  const pts=[['obra',190,280,0],['cronograma',330,220,0],['retraso',440,335,0],['riesgo',520,205,0],['contrato',820,185,1],['adenda',930,275,1],['casco',720,390,2],['seguridad',850,410,2]]
+  return <svg viewBox="0 0 1180 470" style={{width:1180,height:470,margin:'0 auto'}}>
+    <path d="M80 30 V410 H1110" fill="none" stroke={C.line} strokeWidth="2"/>
+    {latent && (
+      <path d="M140 330 C280 70 520 390 690 150 C815 5 1000 250 1080 90" fill="none" stroke={C.violet} strokeWidth="70" opacity=".08" style={lineDraw(p,.03)}/>
+    )}
+    {pts.map(([label,x,y,cluster],i)=>{const colors=[C.violet,C.blue,C.green];return <g key={String(label)} opacity={phase(p,.04+i*.045,.34+i*.045)} transform={`translate(${(1-ease(phase(p,.05+i*.04,.45+i*.04)))*((Number(cluster)-1)*90)} 0)`}><circle cx={Number(x)} cy={Number(y)} r="12" fill={colors[Number(cluster)]}/><circle cx={Number(x)} cy={Number(y)} r="28" fill="none" stroke={colors[Number(cluster)]} opacity=".15"/><text x={Number(x)+20} y={Number(y)+7} fontSize="22" fontWeight="750" fill={C.ink}>{label}</text></g>})}
+    {!latent&&<><line x1="440" y1="335" x2="520" y2="205" stroke={C.green} strokeWidth="4" strokeDasharray="9 8" opacity={phase(p,.58,.84)}/><text x="500" y="290" fontSize="18" fontWeight="800" fill={C.green} opacity={phase(p,.68,.9)}>similitud</text></>}
+  </svg>
+}
+
+function Attention({ items, p }: { items:string[]; p:number }) {
+  const xs=items.map((_,i)=>100+i*190)
+  const weights=[.94,.88,.12,.56,.81,.72]
+  return <div style={{height:480,position:'relative'}}>
+    <svg viewBox="0 0 1240 360" style={{position:'absolute',left:35,top:0,width:1240,height:360,overflow:'visible'}}>
+      {items.slice(1).map((_,i)=>{const x1=xs[0]+50,x2=xs[i+1]+50,peak=65-Math.abs(i-2)*6;return <path key={i} d={`M${x1} 240 Q${(x1+x2)/2} ${peak} ${x2} 240`} fill="none" stroke={i===0?C.red:C.blue} strokeWidth={2+weights[i+1]*8} opacity={.16+.7*phase(p,.18+i*.055,.58+i*.055)} strokeLinecap="round"/>})}
+    </svg>
+    <div style={{position:'absolute',left:35,top:230,display:'flex',gap:30}}>{items.map((item,i)=><div key={item} style={{width:160,padding:'20px 10px',borderRadius:18,textAlign:'center',background:i===0?C.rose:C.paper,border:`2px solid ${i===0?C.red:C.line}`,...enter(p,.04+i*.055)}}><strong style={{fontSize:28,color:i===0?C.red:C.ink}}>{item}</strong><span style={{display:'block',height:8,borderRadius:8,margin:'18px auto 0',width:`${30+weights[i]*80}px`,background:i===0?C.red:C.blue,opacity:.72}}/></div>)}</div>
+    <p style={{position:'absolute',left:45,top:385,color:C.muted,fontSize:24,fontWeight:700,...enter(p,.66)}}>El token <b style={{color:C.red}}>“No”</b> cambia el sentido de toda la instrucción.</p>
+  </div>
+}
+
+function Distribution({ items, p }: { items:string[]; p:number }) {
+  const widths=[560,410,250,145]
+  return <div style={{width:1100,margin:'30px auto 0',display:'grid',gap:24}}>{items.map((item,i)=><div key={item} style={{display:'grid',gridTemplateColumns:'320px 1fr 80px',gap:22,alignItems:'center',...enter(p,.08+i*.1)}}><span style={{fontSize:25,fontWeight:760,color:C.ink}}>{item.split(' · ')[0]}</span><span style={{height:26,borderRadius:20,background:C.sky,overflow:'hidden'}}><i style={{display:'block',height:'100%',width:widths[i],maxWidth:'100%',borderRadius:20,background:i===0?C.violet:C.blue,transformOrigin:'left',transform:`scaleX(${phase(p,.25+i*.05,.75+i*.05)})`}}/></span><b style={{fontSize:20,color:C.muted}}>{[42,31,14,8][i]}%</b></div>)}</div>
+}
+
+function Diffusion({ p }: { p:number }) {
+  const stages=[0,.2,.42,.66,.88]
+  return <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:35,height:455}}>{stages.map((start,i)=>{const reveal=phase(p,start,Math.min(1,start+.26));const clarity=(i/(stages.length-1))*reveal;return <div key={i} style={{position:'relative',width:210,height:300,borderRadius:28,background:C.paper,border:`1px solid ${C.line}`,overflow:'hidden',...enter(p,start*.45)}}><svg viewBox="0 0 210 300" style={{width:'100%',height:'100%'}}><rect width="210" height="300" fill={i<2?C.lavender:C.sky}/>{Array.from({length:26},(_,j)=><circle key={j} cx={(j*47+23)%205} cy={(j*83+19)%295} r={3+(j%4)} fill={j%2?C.violet:C.blue} opacity={(1-clarity)*.55}/>)}<path d="M34 250 V132 L104 75 L176 132 V250 Z" fill="white" stroke={C.violet} strokeWidth="5" opacity={clarity}/><path d="M72 250 V170 H138 V250 M88 126 H120" fill="none" stroke={C.blue} strokeWidth="6" opacity={clarity}/></svg><span style={{position:'absolute',left:18,bottom:14,color:C.muted,fontSize:17,fontWeight:850}}>t = {stages.length-1-i}</span></div>})}</div>
+}
+
+function Rag({ items, p, aec=false }: { items:string[]; p:number; aec?:boolean }) {
+  const labels=aec?['RFI','Corpus vigente','Top-k','Borrador citado','Eval','Firma técnica']:items
+  const accents: Accent[]=['violet','blue','blue','green','amber','green']
+  return <div style={{position:'relative',height:480,width:1390,margin:'0 auto'}}>
+    <svg viewBox="0 0 1390 480" style={{position:'absolute',inset:0}}><path d="M90 230 C260 70 410 390 600 230 C780 78 930 388 1280 230" fill="none" stroke={C.green} strokeWidth="5" strokeLinecap="round" style={lineDraw(p,.04)}/></svg>
+    {labels.map((item,i)=>{const x=15+i*225,y=i%2?285:95;return <Node key={item} x={x} y={y} p={p} delay={.08+i*.09} accent={accents[i]} strong={i===labels.length-1} width={190}>{item}</Node>})}
+    {aec&&<div style={{position:'absolute',right:30,top:15,padding:'12px 18px',borderRadius:999,background:C.mint,color:C.green,fontSize:18,fontWeight:900,...enter(p,.72)}}>TRAZABLE · CON FUENTES</div>}
+  </div>
+}
+
+function ReactLoop({ items, p }: { items:string[]; p:number }) {
+  const pos=[[500,20],[900,180],[680,360],[250,300]]
+  return <div style={{position:'relative',height:500,width:1280,margin:'0 auto'}}>
+    <svg viewBox="0 0 1280 500" style={{position:'absolute',inset:0}}><path d="M570 72 C930 45 1110 190 990 355 C850 545 390 470 245 285 C110 110 345 32 570 72" fill="none" stroke={C.violet} strokeWidth="5" strokeLinecap="round" style={lineDraw(p,.04)}/><path d="M267 292 l-4 -30 l28 12" fill={C.violet} opacity={phase(p,.65,.85)}/></svg>
+    {items.map((item,i)=><Node key={item} x={pos[i][0]} y={pos[i][1]} p={p} delay={.08+i*.13} accent={i===2?'green':i===1?'blue':'violet'} strong={i===3} width={230}>{item}</Node>)}
+    <div style={{position:'absolute',left:525,top:210,width:235,textAlign:'center',...enter(p,.56)}}><b style={{display:'block',fontSize:27,color:C.ink}}>OBJETIVO</b><span style={{fontSize:20,color:C.muted}}>responder con evidencia</span></div>
+  </div>
+}
+
+function Mcp({ p }: { p:number }) {
+  return <div style={{display:'grid',gridTemplateColumns:'300px 180px 440px 180px 300px',alignItems:'center',justifyContent:'center',height:440}}>
+    <div style={{width:280,minHeight:150,padding:'32px 24px',borderRadius:30,display:'grid',placeItems:'center',textAlign:'center',background:C.violet,color:'#fff',boxShadow:'0 24px 52px rgba(74,58,193,.22)',fontSize:28,fontWeight:900,...enter(p,.02)}}>HOST<br/><small style={{fontSize:17}}>asistente</small></div>
+    <svg viewBox="0 0 180 160" style={{width:180,height:160}}><path d="M10 80 H170 M135 50 L170 80 L135 110" fill="none" stroke={C.violet} strokeWidth="6" style={lineDraw(p,.18)}/></svg>
+    <div style={{padding:'40px 30px',borderRadius:36,background:C.lavender,border:`2px solid ${C.violet}44`,textAlign:'center',...enter(p,.28)}}><b style={{fontSize:30,color:C.violet}}>CLIENTE MCP</b><div style={{marginTop:24,display:'grid',gap:12}}>{['listar tools','validar schema','enviar request'].map((x,i)=><span key={x} style={{padding:'12px 18px',borderRadius:999,background:C.paper,color:C.ink,fontSize:19,fontWeight:730,opacity:phase(p,.4+i*.08,.7+i*.08)}}>{x}</span>)}</div></div>
+    <svg viewBox="0 0 180 160" style={{width:180,height:160}}><path d="M10 80 H170 M135 50 L170 80 L135 110" fill="none" stroke={C.blue} strokeWidth="6" style={lineDraw(p,.52)}/></svg>
+    <div style={{width:280,minHeight:150,padding:'32px 24px',borderRadius:30,display:'grid',placeItems:'center',textAlign:'center',background:C.blue,color:'#fff',boxShadow:'0 24px 52px rgba(68,101,238,.22)',fontSize:28,fontWeight:900,...enter(p,.65)}}>SERVIDOR<br/><small style={{fontSize:17}}>documentos · BIM</small></div>
+  </div>
+}
+
+function Hitl({ items, p }: { items:string[]; p:number }) {
+  const colors=[C.blue,C.violet,C.green,C.red]
+  return <div style={{width:1280,margin:'40px auto 0'}}>{items.map((item,i)=><div key={item} style={{height:82,display:'grid',gridTemplateColumns:'250px 1fr 190px',alignItems:'center',borderBottom:`1px solid ${C.line}`,...enter(p,.06+i*.1)}}><strong style={{fontSize:25,color:colors[i]}}>{item}</strong><span style={{height:8,borderRadius:9,background:`linear-gradient(90deg,${colors[i]} ${25+i*22}%,${C.line} ${25+i*22}%)`}}/><span style={{textAlign:'right',fontSize:20,fontWeight:750,color:C.muted}}>{['clasificar','recomendar','cambiar contrato','enviar pago'][i]}</span></div>)}</div>
+}
+
+function SystemMap({ items, p }: { items:string[]; p:number }) {
+  const coords=[[45,230],[190,80],[360,300],[515,85],[670,300],[825,85],[965,300],[1100,105],[1190,270]]
+  return <div style={{position:'relative',height:475,width:1380,margin:'0 auto'}}>
+    <svg viewBox="0 0 1380 475" style={{position:'absolute',inset:0}}><path d="M100 270 L245 120 L415 340 L570 125 L725 340 L880 125 L1020 340 L1155 145 L1250 310" fill="none" stroke={C.blue} strokeWidth="5" strokeLinejoin="round" style={lineDraw(p,.02)}/></svg>
+    {items.map((item,i)=><Node key={item} x={coords[i][0]} y={coords[i][1]} p={p} delay={.06+i*.07} accent={i===items.length-1?'green':i%3===0?'violet':'blue'} strong={i===items.length-1} width={145}>{item}</Node>)}
+  </div>
+}
+
+function Vision({ p }: { p:number }) {
+  return <div style={{display:'grid',gridTemplateColumns:'1.25fr .75fr',gap:50,height:460}}>
+    <div style={{position:'relative',borderRadius:34,overflow:'hidden',background:'linear-gradient(180deg,#DCE8F9 0 48%,#D8D1C3 48%)',...enter(p,.02)}}>
+      <svg viewBox="0 0 800 460" style={{width:'100%',height:'100%'}}><path d="M75 390 V190 L230 92 L380 190 V390 Z" fill="#B9C1CF"/><path d="M355 390 V125 L555 45 L725 155 V390 Z" fill="#A7B1C3"/><path d="M0 390 H800" stroke="#8A8172" strokeWidth="8"/></svg>
+      <div style={{position:'absolute',left:420,top:125,width:130,height:160,border:`5px solid ${C.green}`,opacity:phase(p,.28,.55)}}><span style={{position:'absolute',left:-5,top:-38,padding:'7px 11px',background:C.green,color:'#fff',fontSize:17,fontWeight:900}}>EPP 96%</span></div>
+      <div style={{position:'absolute',left:210,top:210,width:110,height:140,border:`5px solid ${C.violet}`,opacity:phase(p,.42,.68)}}><span style={{position:'absolute',left:-5,top:-38,padding:'7px 11px',background:C.violet,color:'#fff',fontSize:17,fontWeight:900}}>PERSONA</span></div>
+    </div>
+    <div style={{display:'grid',alignContent:'center',gap:18}}>{['Detectar','Priorizar riesgo','Notificar','Guardar evidencia'].map((x,i)=><div key={x} style={{display:'flex',alignItems:'center',gap:18,...enter(p,.2+i*.12)}}><span style={{width:48,height:48,borderRadius:'50%',display:'grid',placeItems:'center',background:i===3?C.green:C.lavender,color:i===3?'#fff':C.violet,fontWeight:900}}>{i+1}</span><strong style={{fontSize:26,color:C.ink}}>{x}</strong></div>)}</div>
+  </div>
+}
+
+function Visual({ slide, p }: { slide:MasterclassSlide; p:number }) {
+  const items=slide.items ?? []
+  switch(slide.visual){
+    case 'market': return <Market p={p}/>
+    case 'timeline': return <Timeline items={items} p={p}/>
+    case 'chess': return <Chess p={p}/>
+    case 'quote': return <div style={{display:'grid',gridTemplateColumns:'1.2fr .8fr',gap:70,alignItems:'center',height:460}}><div style={{fontSize:58,lineHeight:1.12,fontWeight:720,color:C.ink,...enter(p,.04)}}>El nuevo rol no es producir más rápido.<br/><span style={{color:C.green}}>Es decidir mejor.</span></div><div style={{display:'grid',gap:18}}>{items.map((x,i)=><div key={x} style={{display:'flex',gap:15,alignItems:'center',...enter(p,.2+i*.09)}}><span style={{width:10,height:10,borderRadius:'50%',background:C.green}}/><span style={{fontSize:25,fontWeight:720,color:C.ink}}>{x}</span></div>)}</div></div>
+    case 'journey': case 'training': case 'pipeline': case 'alignment': case 'prompt': case 'vibe': case 'diploma-loop': return <Flow items={items} p={p} accent={slide.accent}/>
+    case 'tokens': return <Tokens items={items} p={p}/>
+    case 'branches': return <Branches items={items} p={p}/>
+    case 'regression': return <Regression p={p}/>
+    case 'split': return <DataSplit p={p}/>
+    case 'overfit': return <Regression p={p} overfit/>
+    case 'perceptron': return <Perceptron p={p}/>
+    case 'network': return <Network p={p}/>
+    case 'backprop': return <Network p={p} reverse/>
+    case 'embeddings': return <Embeddings p={p}/>
+    case 'latent': return <Embeddings p={p} latent/>
+    case 'next-token': case 'temperature': return <Distribution items={items} p={p}/>
+    case 'attention': return <Attention items={items} p={p}/>
+    case 'diffusion': return <Diffusion p={p}/>
+    case 'rag': return <Rag items={items} p={p}/>
+    case 'aec-rag': return <Rag items={items} p={p} aec/>
+    case 'react': return <ReactLoop items={items} p={p}/>
+    case 'mcp': return <Mcp p={p}/>
+    case 'hitl': return <Hitl items={items} p={p}/>
+    case 'system-map': return <SystemMap items={items} p={p}/>
+    case 'vision': return <Vision p={p}/>
+    case 'universe': {
+      const sizes=[430,330,230,135]
+      return <div style={{position:'relative',height:470,width:900,margin:'0 auto'}}>{items.map((x,i)=><div key={x} style={{position:'absolute',left:'50%',top:'50%',width:sizes[i],height:sizes[i],translate:'-50% -50%',borderRadius:'50%',border:`3px solid ${[C.violet,C.blue,C.green,C.amber][i]}66`,background:`${[C.lavender,C.sky,C.mint,C.sand][i]}${i===3?'':'99'}`,display:'grid',placeItems:'start center',paddingTop:26+i*8,color:[C.violet,C.blue,C.green,C.amber][i],fontSize:21,fontWeight:850,transform:`scale(${phase(p,.05+i*.09,.42+i*.09)})`}}>{x}</div>)}</div>
+    }
+    case 'features': {
+      return <div style={{display:'grid',gridTemplateColumns:'1fr 240px 1fr',alignItems:'center',height:440,gap:40}}><div style={{display:'grid',gap:16}}>{items.slice(0,-1).map((x,i)=><div key={x} style={{padding:'17px 22px',borderLeft:`5px solid ${i%2?C.blue:C.violet}`,fontSize:24,fontWeight:720,color:C.ink,background:C.paper,...enter(p,.04+i*.08)}}>{x}</div>)}</div><div style={{width:190,height:190,borderRadius:'50%',display:'grid',placeItems:'center',background:C.ink,color:'#fff',fontSize:28,fontWeight:900,...enter(p,.38)}}>MODELO</div><div style={{padding:'45px 35px',borderRadius:32,background:C.mint,border:`2px solid ${C.green}`,textAlign:'center',...enter(p,.62)}}><span style={{fontSize:20,color:C.green,fontWeight:850}}>LABEL</span><strong style={{display:'block',marginTop:16,fontSize:34,color:C.ink}}>{items[items.length - 1]}</strong></div></div>
+    }
+    case 'generative': case 'memory': case 'rag-tune': case 'shots': {
+      return <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:70,height:430,alignItems:'stretch'}}>{items.slice(0,2).map((x,i)=>{const [a,b]=x.split(' · ');return <div key={x} style={{position:'relative',padding:'55px 48px',borderRadius:36,background:i?C.mint:C.lavender,border:`1px solid ${i?C.green:C.violet}44`,...enter(p,.08+i*.18)}}><span style={{position:'absolute',right:30,top:24,fontSize:84,fontWeight:900,color:i?C.green:C.violet,opacity:.13}}>0{i+1}</span><strong style={{display:'block',fontSize:42,color:i?C.green:C.violet}}>{a}</strong><p style={{marginTop:24,fontSize:27,lineHeight:1.38,color:C.ink,fontWeight:660}}>{b}</p></div>})}</div>
+    }
+    case 'multimodal': case 'agent': case 'multiagent': {
+      const center=slide.visual==='agent'?'AGENTE':slide.visual==='multiagent'?'OBJETIVO':'MODELO'
+      const radius=slide.visual==='multiagent'?300:260
+      return <div style={{position:'relative',height:460,width:1100,margin:'0 auto'}}><div style={{position:'absolute',left:450,top:145,width:200,height:200,borderRadius:'50%',display:'grid',placeItems:'center',background:C.ink,color:'#fff',fontSize:30,fontWeight:900,boxShadow:'0 28px 64px rgba(32,34,49,.2)',...enter(p,.05)}}>{center}</div>{items.map((x,i)=>{const a=(Math.PI*2*i/items.length)-Math.PI/2;return <Node key={x} x={500+Math.cos(a)*radius-105} y={195+Math.sin(a)*170-35} p={p} delay={.15+i*.08} accent={i===items.length-1?'green':i%2?'blue':'violet'} width={210}>{x}</Node>})}</div>
+    }
+    case 'transformer': case 'hierarchy': case 'maturity': case 'scale': case 'passport': case 'takeaways': case 'paradigms': case 'compression': case 'generalize': case 'evals': case 'guardrails': case 'api': case 'vectors': {
+      const t=tone[slide.accent??'violet'];
+      return <div style={{height:450,display:'flex',alignItems:'flex-end',justifyContent:'center',gap:18}}>{items.map((x,i)=>{const h=120+i*(260/Math.max(1,items.length-1));return <div key={x} style={{width:Math.min(230,1100/items.length),height:h,padding:'22px 18px',borderRadius:'24px 24px 8px 8px',background:i===items.length-1?t.soft:C.paper,border:`1px solid ${i===items.length-1?t.main:C.line}`,display:'flex',alignItems:'flex-end',color:i===items.length-1?t.main:C.ink,fontSize:20,fontWeight:800,lineHeight:1.2,...enter(p,.04+i*.08)}}>{x}</div>})}</div>
+    }
+    case 'hallucination': return <div style={{display:'grid',gridTemplateColumns:'1fr 100px 1fr',alignItems:'center',height:430}}><div style={{padding:44,borderRadius:34,background:C.rose,border:`1px solid ${C.red}44`,...enter(p,.04)}}><span style={{color:C.red,fontWeight:900,fontSize:20}}>PLAUSIBLE</span><p style={{marginTop:22,fontSize:31,lineHeight:1.35,color:C.ink,fontWeight:710}}>“La norma exige exactamente 14 días.”</p><span style={{display:'block',marginTop:28,color:C.red,fontSize:22,fontWeight:850}}>sin fuente verificable</span></div><div style={{fontSize:55,textAlign:'center',color:C.muted}}>≠</div><div style={{padding:44,borderRadius:34,background:C.mint,border:`1px solid ${C.green}44`,...enter(p,.36)}}><span style={{color:C.green,fontWeight:900,fontSize:20}}>VERDADERO</span><p style={{marginTop:22,fontSize:31,lineHeight:1.35,color:C.ink,fontWeight:710}}>Respuesta anclada en documento vigente.</p><span style={{display:'block',marginTop:28,color:C.green,fontSize:22,fontWeight:850}}>cita + validación + HITL</span></div></div>
+    case 'closing': case 'cover': return null
+    default: return <Flow items={items.length?items:['Dato','Modelo','Decisión']} p={p} accent={slide.accent}/>
+  }
+}
+
+export function MasterclassScene({ slide, progress, index, total, logoSrc }: { slide:MasterclassSlide; progress:number; index:number; total:number; logoSrc:string }) {
+  const p=clamp(progress)
+  const t=tone[slide.accent??'violet']
+  if(slide.visual==='divider') return <div style={shellStyle}><Backdrop p={p} accent={slide.accent}/><Divider slide={slide} p={p}/></div>
+  if(slide.visual==='cover') return <div style={shellStyle}><Backdrop p={p} accent="violet"/><img src={logoSrc} alt="AECODE" style={{position:'absolute',left:90,top:70,width:210,height:'auto',...enter(p,.02)}}/><div style={{position:'absolute',left:90,top:245,width:1080,...enter(p,.08)}}><div style={{color:C.violet,fontSize:24,fontWeight:850,letterSpacing:'.16em',textTransform:'uppercase'}}>{slide.eyebrow}</div><h1 style={{margin:'30px 0 0',fontSize:112,lineHeight:.93,letterSpacing:'-.068em',fontWeight:770,color:C.ink}}>IA: de patrones<br/><span style={{background:`linear-gradient(90deg,${C.violet},${C.blue},${C.green})`,WebkitBackgroundClip:'text',color:'transparent'}}>a decisiones.</span></h1><p style={{width:880,marginTop:38,fontSize:29,lineHeight:1.42,color:C.muted,fontWeight:620}}>{slide.lead}</p></div><div style={{position:'absolute',right:85,top:145,width:590,height:720}}><SystemOrb p={p}/></div></div>
+  if(slide.visual==='closing') return <div style={shellStyle}><Backdrop p={p} accent="violet"/><img src={logoSrc} alt="AECODE" style={{position:'absolute',left:90,top:70,width:210,height:'auto',...enter(p,.02)}}/><div style={{position:'absolute',inset:'150px 100px 110px',display:'grid',placeItems:'center',textAlign:'center',...enter(p,.08)}}><div><span style={{color:C.violet,fontSize:24,fontWeight:850,letterSpacing:'.16em'}}>LA IDEA CENTRAL</span><h1 style={{maxWidth:1450,margin:'28px auto 0',fontSize:91,lineHeight:1.02,letterSpacing:'-.055em',fontWeight:760,color:C.ink}}>{slide.title}</h1><p style={{maxWidth:1180,margin:'38px auto 0',fontSize:31,lineHeight:1.45,color:C.muted,fontWeight:640}}>{slide.lead}</p><span style={{display:'block',width:180,height:6,borderRadius:9,margin:'50px auto 0',background:`linear-gradient(90deg,${C.violet},${C.blue},${C.green})`,transform:`scaleX(${phase(p,.55,.9)})`}}/></div></div></div>
+  return <div style={shellStyle}><Backdrop p={p} accent={slide.accent}/><img src={logoSrc} alt="AECODE" style={{position:'absolute',left:82,top:62,width:170,height:'auto',opacity:.96}}/><div style={{position:'absolute',right:86,top:68,color:C.faint,fontSize:18,fontWeight:850,letterSpacing:'.12em'}}>{String(index+1).padStart(2,'0')} / {String(total).padStart(2,'0')}</div><div style={{position:'absolute',left:86,right:86,top:142,bottom:72}}><div style={enter(p,.01)}><div style={{color:t.main,fontSize:20,fontWeight:900,letterSpacing:'.15em',textTransform:'uppercase'}}>{slide.eyebrow} · {slide.module}</div><h1 style={{maxWidth:1540,margin:'16px 0 0',fontSize:70,lineHeight:1.02,letterSpacing:'-.052em',fontWeight:760,color:C.ink,textWrap:'balance'}}>{slide.title}</h1>{slide.lead&&<p style={{maxWidth:1250,marginTop:16,fontSize:25,lineHeight:1.38,color:C.muted,fontWeight:620}}>{slide.lead}</p>}</div><div style={{position:'absolute',left:0,right:0,top:235,bottom:0}}><Visual slide={slide} p={p}/></div></div>{slide.source&&<div style={{position:'absolute',left:86,bottom:34,maxWidth:1460,color:C.faint,fontSize:15,fontWeight:680}}>Fuente: {slide.source}</div>}</div>
+}
+
+const shellStyle: CSSProperties={position:'relative',width:1920,height:1080,overflow:'hidden',background:C.bg,fontFamily:'Manrope, Inter, Arial, sans-serif',color:C.ink}
+
+function Backdrop({p,accent='violet'}:{p:number;accent?:Accent}){
+  const t=tone[accent]
+  return <><div style={{position:'absolute',inset:0,background:`radial-gradient(circle at ${72-p*5}% ${18+p*4}%,${t.soft} 0,transparent 34%),radial-gradient(circle at 8% 94%,${C.mint} 0,transparent 25%),${C.bg}`}}/><div style={{position:'absolute',inset:0,backgroundImage:`linear-gradient(${C.violet}0C 1px,transparent 1px),linear-gradient(90deg,${C.violet}0C 1px,transparent 1px)`,backgroundSize:'64px 64px',maskImage:'linear-gradient(to bottom,black,transparent 82%)',opacity:.48}}/></>
+}
+
+function SystemOrb({p}:{p:number}){
+  const rings=[500,370,240]
+  return <div style={{position:'relative',width:590,height:720}}>{rings.map((size,i)=><div key={size} style={{position:'absolute',left:'50%',top:'48%',width:size,height:size,translate:'-50% -50%',borderRadius:'50%',border:`2px solid ${[C.violet,C.blue,C.green][i]}55`,background:`${[C.lavender,C.sky,C.mint][i]}22`,transform:`scale(${phase(p,.12+i*.1,.58+i*.1)})`}}/>)}<div style={{position:'absolute',left:'50%',top:'48%',translate:'-50% -50%',width:150,height:150,borderRadius:'50%',display:'grid',placeItems:'center',background:C.ink,color:'#fff',fontSize:48,fontWeight:900,boxShadow:'0 35px 90px rgba(32,34,49,.25)',...enter(p,.45)}}>IA</div>{[['DATOS',40,120],['MODELO',380,100],['TOOLS',410,475],['HUMANO',20,515]].map((x,i)=><span key={String(x[0])} style={{position:'absolute',left:Number(x[1]),top:Number(x[2]),padding:'12px 18px',borderRadius:999,background:C.paper,border:`1px solid ${C.line}`,color:[C.violet,C.blue,C.green,C.ink][i],fontSize:18,fontWeight:850,...enter(p,.4+i*.09)}}>{x[0]}</span>)}</div>
+}
