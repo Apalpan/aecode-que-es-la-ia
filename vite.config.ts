@@ -1,13 +1,17 @@
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
+// Base path para GitHub Pages: https://apalpan.github.io/aecode-que-es-la-ia/
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS ? "/aecode-que-es-la-ia/" : "/",
-  server: {
-    host: "127.0.0.1",
-    port: 4173,
-  },
-  preview: {
-    host: "127.0.0.1",
-    port: 4174,
+  base: "/aecode-que-es-la-ia/",
+  plugins: [react()],
+  build: {
+    outDir: "dist",
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: { react: ["react", "react-dom"] },
+      },
+    },
   },
 });
