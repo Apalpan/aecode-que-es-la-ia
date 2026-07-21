@@ -1,93 +1,82 @@
-# AECODE · Sesión 0 · Diplomado IA aplicada a Ingeniería y Construcción
+# AECODE · IA: de patrones a decisiones
 
-Experiencia web interactiva de la Sesión 0 del Diplomado de IA aplicada al sector AEC:
-47 pantallas narrativas, flashes interactivos, juego de auditoría, prompt profesional
-copiable y un laboratorio autocorregible de 20 conceptos. Incluye modo presentador,
-tema dark/light AECODE y piezas cinematográficas construidas con Remotion.
+Masterclass interactiva de 70 escenas para la Sesión 0 del Diplomado de IA aplicada al sector AEC. La misma fuente editorial alimenta la experiencia web y el video programático en Remotion.
 
-**Sitio público:** https://apalpan.github.io/aecode-que-es-la-ia/
+## Experiencia
 
-## Laboratorio · 20 conceptos clave de IA
+- Presentación web directa, a pantalla completa, sin cabecera, pie ni reproductor incrustado.
+- Navegación por teclado, clic lateral, swipe, índice buscable y deep links.
+- Notas del presentador con `N`; índice con `G`; pantalla completa con `F`.
+- Sistema visual AECODE light: logo transparente, Manrope, violeta/azul/verde y malla tecnológica sutil.
+- 12 escenas pedagógicas de movimiento: tokens, regresión, split de datos, perceptrón, red neuronal, embeddings, atención, difusión, RAG, ReAct, MCP y caso AEC.
+- Laboratorio de flashcards preservado en `#/flashcards`.
 
-Experiencia autocorregible y offline-first para participantes del diplomado. Incluye cuatro niveles, práctica individual, modo aula, análisis de distractores, confianza, diagnóstico, repaso de conceptos débiles y guía imprimible.
+No incluye biografía del instructor, textos internos de producción ni cuadrículas repetitivas de tarjetas.
 
-- Inicio: `#/flashcards`
-- Práctica: `#/flashcards/practice/basico` (también `intermedio`, `avanzado`, `experto` o `all`)
-- Aula: `#/flashcards/classroom/basico`
-- Resultado: `#/flashcards/results`
-- Progreso anónimo local: `aecode.flashcards.v1`
+## Contenido
 
-## Experiencia web
+El recorrido conecta:
 
-- Deck editorial modular con navegación por teclado, índice, búsqueda y deep-links.
-- Laboratorio light-first con práctica individual y modo aula 16:9.
-- Diagnóstico por nivel, confianza declarada y repaso dirigido de conceptos débiles.
-- Carga diferida de Remotion Player con poster y fallback para reduced motion.
-- Persistencia local tolerante a datos corruptos y sin servicios externos en runtime.
-- Diseño responsive validado desde 320 px hasta 1920×1080.
+`problema → datos → modelo → sistema → agente → decisión humana`
 
-## Qué contiene la sesión
+Incluye IA, ML, deep learning, LLM, transformers, IA generativa, pipelines, APIs, RAG, bases vectoriales, fine-tuning, evals, MLOps, prompt/context engineering, agentes, MCP, HITL, vibe coding y casos AEC.
 
-- **Apertura** — quién enseña, el ecosistema real (GEN+ · AECODE · THESIA · VisionPro · ICEBOT · AgentFlow) y el mercado en números.
-- **01 · Quiénes están aquí** — dinámica de presentación, dolores del sector y la brecha 75→12.
-- **02 · Tu diagnóstico** — escalera de madurez N0–N4, 6 habilidades medibles y rúbrica 1–4.
-- **03 · IA como habilidad** — qué es IA, tres modos de valor, la jugada 37 y el loop del criterio.
-- **04 · Metodología** — aprender haciendo, evidencia verificable, soporte always-on y certificación.
-- **05 · El temario** — malla real de 9 bloques (86 h lectivas; ~100 h de experiencia total) con casos de desarrollo.
-- **06 · El ecosistema vivo** — el segundo cerebro, agentes en producción y números reales.
-- **07 · Manos a la obra** — primer prompt profesional + juego «¿dónde se equivocó la IA?» + caso Skanska.
-- **Cierre** — compromiso de salida, fuentes con nivel de confianza.
-
-## Estructura del repo
-
-```
-src/
-  deck/       → motor del deck AECODE (navegación, presentador, flashes, tema)
-  flashcards/ → contenido, sesión, persistencia y UI del laboratorio
-  slides/     → los 9 módulos de la Sesión 0 + flashes + ensamblador
-  styles/     → tokens OKLCH + capas CSS del sistema de diseño
-  video/      → composiciones Remotion del deck, intro y recap del laboratorio
-scripts/
-  validate-flashcards.mjs    → contrato editorial y estructural de las 20 tarjetas
-  qa-flashcards-browser.mjs  → regresión funcional y visual en Chromium
-```
-
-## Experiencia web
-
-- Presentación inmersiva a pantalla completa, sin cabecera, pie ni marco de video.
-- Navegación directa con flechas laterales, teclado, swipe e índice contextual.
-- Recorrido organizado en seis actos narrativos y 30 ideas.
-- Fuentes originales disponibles bajo demanda.
-- Composición responsive nativa para lectura en móvil vertical.
+- [Outline completo](docs/OUTLINE.md)
+- [Notas del presentador](docs/SPEAKER_NOTES.md)
+- [Activos y fuentes](docs/ASSETS.md)
 
 ## Ejecutar
 
 ```bash
-npm install
-npm run dev        # deck web (Vite)
-npm run studio     # Remotion Studio (lado video)
+npm ci
+npm run dev
 ```
 
-## Validar y construir
+Abrir `http://localhost:5173/aecode-que-es-la-ia/` o la ruta que muestre Vite.
+
+## Validar
 
 ```bash
-npm run check      # contenido flashcards + eslint + tsc + build web
-npm run build      # build web → dist/
-npm run video:render   # render mp4 maestro
-npm run video:still    # still de portada
-npm run flashcards:render:intro
-npm run flashcards:render:recap
+npm run check
+npm run docs:export
+npx remotion compositions src/video/index.ts
 ```
 
-## Atajos del deck
+## Render
 
-`←/→` navegar · `G` índice con búsqueda · `N` modo presentador (teleprompter + cronómetro) ·
-`F` pantalla completa · botón ☀/☾ tema dark/light · select de módulos en la barra · deep-link `#/ia/N`.
+```bash
+npm run studio
+npm run video:still
+npm run video:render
+npm run video:render:attention
+npm run video:render:rag
+npm run video:render:aec
+```
+
+Composiciones principales:
+
+- `AECODE-Diplomado-IA-Sesion0` · master completo · 1920×1080 · 30 fps.
+- `AECODE-IA-Tokens`.
+- `AECODE-IA-Self-Attention`.
+- `AECODE-IA-RAG`.
+- `AECODE-IA-Caso-AEC`.
+
+## Arquitectura
+
+```text
+src/masterclass/
+  data.ts                 contenido, notas, duraciones y fuentes
+  MasterclassScene.tsx    renderer visual compartido web/video
+  MasterclassDeck.tsx     interacción web
+  masterclass.css         experiencia fullscreen y responsive
+src/video/Masterclass/
+  MasterclassVideo.tsx    master y clips Remotion
+docs/
+  OUTLINE.md
+  SPEAKER_NOTES.md
+  ASSETS.md
+```
 
 ## Publicación
 
-Cada push a `main` ejecuta el workflow de GitHub Pages: valida, compila el deck y despliega `dist/`.
-
-## Derechos
-
-Código y activos AECODE reservados. Este repositorio no autoriza la reutilización de la marca ni de sus recursos gráficos.
+El workflow de GitHub Pages compila `dist/` y publica la presentación. No se requieren credenciales en el repositorio.
