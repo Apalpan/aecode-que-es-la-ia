@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { MASTERCLASS_SLIDES } from './data'
+import { MASTERCLASS_BLOCKS, MASTERCLASS_SLIDES } from './data'
 import { MasterclassScene } from './MasterclassScene'
 import './masterclass.css'
 
 const clampIndex = (value: number) => Math.max(0, Math.min(MASTERCLASS_SLIDES.length - 1, value))
 
-function useSceneProgress(index: number) {
+function useSceneProgress(index: number, replayKey: number, motionPaused: boolean) {
   const [progress, setProgress] = useState(1)
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) { setProgress(1); return }
+    if (reduced || motionPaused) { setProgress(1); return }
     let raf = 0
     const start = performance.now()
     const tick = (now: number) => {
@@ -20,7 +20,7 @@ function useSceneProgress(index: number) {
     setProgress(0)
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [index])
+  }, [index, replayKey, motionPaused])
   return progress
 }
 
@@ -29,10 +29,12 @@ export default function MasterclassDeck({ initialSlide = 1 }: { initialSlide?: n
   const [scale, setScale] = useState(1)
   const [overview, setOverview] = useState(false)
   const [notes, setNotes] = useState(false)
+  const [replayKey, setReplayKey] = useState(0)
+  const [motionPaused, setMotionPaused] = useState(false)
   const [query, setQuery] = useState('')
   const touch = useRef<{ x: number; y: number } | null>(null)
   const indexRef = useRef(index); indexRef.current = index
-  const progress = useSceneProgress(index)
+  const progress = useSceneProgress(index, replayKey, motionPaused)
   const logoSrc = `${import.meta.env.BASE_URL}aecode/logo-light.png`
 
   const go = useCallback((value: number) => setIndex(clampIndex(value)), [])
@@ -65,6 +67,8 @@ export default function MasterclassDeck({ initialSlide = 1 }: { initialSlide?: n
       if (event.key === 'End') go(MASTERCLASS_SLIDES.length - 1)
       if (event.key.toLowerCase() === 'g') setOverview((value) => !value)
       if (event.key.toLowerCase() === 'n') setNotes((value) => !value)
+      if (event.key.toLowerCase() === 'r') setReplayKey((value) => value + 1)
+      if (event.key.toLowerCase() === 'p') setMotionPaused((value) => !value)
       if (event.key.toLowerCase() === 'f') {
         if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
         else document.exitFullscreen?.().catch(() => {})
@@ -75,14 +79,7 @@ export default function MasterclassDeck({ initialSlide = 1 }: { initialSlide?: n
     return () => window.removeEventListener('keydown', onKey)
   }, [go, next, previous])
 
-  const modules = useMemo(() => {
-    const seen = new Set<string>()
-    return MASTERCLASS_SLIDES.flatMap((slide, i) => {
-      if (seen.has(slide.module)) return []
-      seen.add(slide.module)
-      return [{ name: slide.module, index: i }]
-    })
-  }, [])
+  const modules = useMemo(() => MASTERCLASS_BLOCKS.map((block) => ({ name: block.title, index: block.startIndex })), [])
 
   const filtered = MASTERCLASS_SLIDES.map((slide, i) => ({ slide, i })).filter(({ slide }) => {
     const needle = query.trim().toLocaleLowerCase('es')
@@ -116,6 +113,8 @@ export default function MasterclassDeck({ initialSlide = 1 }: { initialSlide?: n
         <button onClick={previous} disabled={index === 0} aria-label="Anterior">↑</button>
         <button className="mc-count" onClick={() => setOverview(true)} aria-label="Abrir índice">{String(index + 1).padStart(2, '0')}<small>{MASTERCLASS_SLIDES.length}</small></button>
         <button onClick={next} disabled={index === MASTERCLASS_SLIDES.length - 1} aria-label="Siguiente">↓</button>
+        <button onClick={() => setReplayKey((value) => value + 1)} aria-label="Repetir animación">R</button>
+        <button onClick={() => setMotionPaused((value) => !value)} aria-label={motionPaused ? 'Activar animaciones' : 'Pausar animaciones'} aria-pressed={motionPaused}>{motionPaused ? '▶' : 'Ⅱ'}</button>
         <button onClick={() => setNotes((value) => !value)} aria-label="Mostrar notas" aria-pressed={notes}>N</button>
       </aside>
 

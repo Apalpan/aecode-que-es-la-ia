@@ -4,8 +4,8 @@ const errors = []
 const ids = new Set()
 const banned = [/remotion/i, /grok/i, /qui[eé]n enseña/i, /docentes internacionales/i, /sin complicaciones/i]
 
-if (MASTERCLASS_SLIDES.length < 45 || MASTERCLASS_SLIDES.length > 70) {
-  errors.push(`El deck debe tener entre 45 y 70 slides; tiene ${MASTERCLASS_SLIDES.length}.`)
+if (MASTERCLASS_SLIDES.length !== 100) {
+  errors.push(`El deck debe tener exactamente 100 slides; tiene ${MASTERCLASS_SLIDES.length}.`)
 }
 
 for (const [index, slide] of MASTERCLASS_SLIDES.entries()) {
@@ -13,6 +13,9 @@ for (const [index, slide] of MASTERCLASS_SLIDES.entries()) {
   ids.add(slide.id)
   if (!slide.title.trim()) errors.push(`Slide ${index + 1} sin título.`)
   if (!slide.note.trim()) errors.push(`Slide ${index + 1} sin notas.`)
+  for (const field of ['Objetivo:', 'Qué señalar:', 'Pregunta para la audiencia:', 'Riesgo de interpretación:', 'Transición:']) {
+    if (!slide.note.includes(field)) errors.push(`Slide ${slide.id} no incluye ${field} en sus notas.`)
+  }
   if (slide.duration < 90) errors.push(`Slide ${slide.id} dura menos de 90 frames.`)
   const visible = [slide.eyebrow, slide.title, slide.lead, ...(slide.items ?? [])].filter(Boolean).join(' ')
   for (const pattern of banned) if (pattern.test(visible)) errors.push(`Texto no permitido en ${slide.id}: ${pattern}`)

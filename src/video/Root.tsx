@@ -1,7 +1,7 @@
 import "./index.css";
 import { Composition } from "remotion";
-import { AecodeIAMasterclass, MasterclassClip } from "./Masterclass/MasterclassVideo";
-import { MASTERCLASS_DURATION, MASTERCLASS_FPS, MASTERCLASS_HEIGHT, MASTERCLASS_SLIDES, MASTERCLASS_WIDTH } from "../masterclass/data";
+import { AecodeIAMasterclass, MasterclassBlock, MasterclassClip } from "./Masterclass/MasterclassVideo";
+import { getMasterclassBlockDuration, MASTERCLASS_BLOCKS, MASTERCLASS_DURATION, MASTERCLASS_FPS, MASTERCLASS_HEIGHT, MASTERCLASS_SLIDES, MASTERCLASS_WIDTH } from "../masterclass/data";
 import {
   FLASHCARDS_FPS,
   FLASHCARDS_HEIGHT,
@@ -59,6 +59,43 @@ export const RemotionRoot: React.FC = () => {
       height={MASTERCLASS_HEIGHT}
       defaultProps={{ slideId: "aec-rag" }}
     />
+    <Composition
+      id="AECODE-IA-Clasificacion"
+      component={MasterclassClip}
+      durationInFrames={MASTERCLASS_SLIDES.find((slide) => slide.id === "classification")!.duration}
+      fps={MASTERCLASS_FPS}
+      width={MASTERCLASS_WIDTH}
+      height={MASTERCLASS_HEIGHT}
+      defaultProps={{ slideId: "classification" }}
+    />
+    <Composition
+      id="AECODE-IA-Loss"
+      component={MasterclassClip}
+      durationInFrames={MASTERCLASS_SLIDES.find((slide) => slide.id === "loss")!.duration}
+      fps={MASTERCLASS_FPS}
+      width={MASTERCLASS_WIDTH}
+      height={MASTERCLASS_HEIGHT}
+      defaultProps={{ slideId: "loss" }}
+    />
+    <Composition
+      id="AECODE-IA-Model-Routing"
+      component={MasterclassClip}
+      durationInFrames={MASTERCLASS_SLIDES.find((slide) => slide.id === "model-routing")!.duration}
+      fps={MASTERCLASS_FPS}
+      width={MASTERCLASS_WIDTH}
+      height={MASTERCLASS_HEIGHT}
+      defaultProps={{ slideId: "model-routing" }}
+    />
+    {MASTERCLASS_BLOCKS.map((block, index) => <Composition
+      key={block.id}
+      id={`AECODE-IA-Bloque-${String(index + 1).padStart(2, "0")}`}
+      component={MasterclassBlock}
+      durationInFrames={getMasterclassBlockDuration(block.id)}
+      fps={MASTERCLASS_FPS}
+      width={MASTERCLASS_WIDTH}
+      height={MASTERCLASS_HEIGHT}
+      defaultProps={{ blockId: block.id }}
+    />)}
     <Composition
       id="AECODE-IA-Flashcards-Intro"
       component={FlashcardsCinematic}

@@ -1,0 +1,133 @@
+{
+  "accessedDate": "2026-07-21",
+  "sources": [
+    {
+      "id": "local-temario-ed3",
+      "title": "AECODE Diplomado AI - 2026 ED3",
+      "type": "official-local-html",
+      "location": "C:/Users/Lenovo/Downloads/AECODE Diplomado AI - 2026 ED3.html",
+      "use": "Temario vigente, 10 módulos, 30 unidades y progresión aplicada.",
+      "slides": [8, 91, 92, 93, 94, 95, 96, 97, 98, 99],
+      "confidence": "alta",
+      "requiresRefresh": true
+    },
+    {
+      "id": "local-master-prompt",
+      "title": "Guía de 100 conceptos y producción",
+      "type": "user-brief",
+      "location": "C:/Users/Lenovo/.codex/attachments/85a575ba-3fdc-4562-a1cb-1d9bf84b5e7b/pasted-text.txt",
+      "use": "Secuencia exacta de 100 slides, entregables, fuentes y QA.",
+      "slides": [1, 100],
+      "confidence": "alta",
+      "requiresRefresh": false
+    },
+    {
+      "id": "vault-100-concepts",
+      "title": "IA — 100 Conceptos Clave AEC",
+      "type": "vault-knowledge-base",
+      "location": "D:/AP/AP_Knowledge_OS/05_KNOWLEDGE/IA-100-Conceptos-Clave-AEC.md",
+      "use": "Taxonomía conceptual, analogías y conexión AEC.",
+      "slides": [9, 98],
+      "confidence": "media-alta",
+      "requiresRefresh": true
+    },
+    {
+      "id": "vault-curriculum",
+      "title": "AECODE — Diplomado IA AEC: Currículum Completo",
+      "type": "vault-curriculum",
+      "location": "D:/AP/AP_Knowledge_OS/02_EMPRESAS/AECODE/04_AECODE-Educacion/AECODE-Diplomado-IA-Curriculum-Completo.md",
+      "use": "Casos, talleres y profundidad por bloque.",
+      "slides": [8, 91, 99],
+      "confidence": "media",
+      "requiresRefresh": true
+    },
+    {
+      "id": "vault-aecode-design",
+      "title": "AECODE Design System — Referencia compacta",
+      "type": "brand-system",
+      "location": "D:/AP/AP_Knowledge_OS/02_EMPRESAS/AECODE/07_AECODE-Presentaciones/Startup-100-Conceptos/brand/DESIGN.md",
+      "use": "Logo light, Manrope, paleta violeta/azul/verde, contraste y microinteracción.",
+      "slides": [1, 100],
+      "confidence": "alta",
+      "requiresRefresh": false
+    },
+    {
+      "id": "stanford-ai-index-2026",
+      "title": "2026 AI Index Report · Economy",
+      "type": "industry-report",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+      "slides": [4],
+      "confidence": "alta",
+      "requiresRefresh": true
+    },
+    {
+      "id": "mckinsey-state-ai-2025",
+      "title": "The state of AI in 2025",
+      "type": "industry-report",
+      "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+      "slides": [4],
+      "confidence": "alta",
+      "requiresRefresh": true
+    },
+    {
+      "id": "wef-future-jobs-2025",
+      "title": "The Future of Jobs Report 2025",
+      "type": "industry-report",
+      "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
+      "slides": [4],
+      "confidence": "alta",
+      "requiresRefresh": true
+    },
+    {
+      "id": "rics-ai-construction-2025",
+      "title": "Artificial Intelligence in Construction Report 2025",
+      "type": "industry-report",
+      "url": "https://www.rics.org/news-insights/artificial-intelligence-in-construction-report",
+      "slides": [5],
+      "confidence": "alta",
+      "requiresRefresh": true
+    },
+    {
+      "id": "autodesk-ai-pulse-2026",
+      "title": "2026 State of Design & Make: AI Pulse",
+      "type": "industry-report",
+      "url": "https://www.autodesk.com/design-make/articles/2026-ai-pulse",
+      "slides": [7],
+      "confidence": "alta",
+      "requiresRefresh": true
+    },
+    {
+      "id": "iea-energy-ai-2026",
+      "title": "Key Questions on Energy and AI",
+      "type": "industry-report",
+      "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+      "slides": [40],
+      "confidence": "alta",
+      "requiresRefresh": true
+    },
+    {
+      "id": "transformer-paper",
+      "title": "Attention Is All You Need",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "slides": [16, 62],
+      "confidence": "alta",
+      "requiresRefresh": false
+    },
+    {
+      "id": "official-model-docs",
+      "title": "Documentación oficial de modelos",
+      "type": "official-docs",
+      "urls": [
+        "https://developers.openai.com/api/docs/models/all",
+        "https://ai.google.dev/gemini-api/docs/models",
+        "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "https://docs.x.ai/developers/models",
+        "https://ai.meta.com/llama/get-started/"
+      ],
+      "slides": [50, 68, 69, 70, 71, 72, 73, 74],
+      "confidence": "alta",
+      "requiresRefresh": true
+    }
+  ]
+}

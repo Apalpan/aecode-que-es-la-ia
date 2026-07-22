@@ -2,7 +2,7 @@
   "name": "aecode-que-es-la-ia",
   "version": "1.0.0",
   "type": "module",
-  "description": "AECODE Session 0 for the Diploma in AI applied to Engineering and Construction",
+  "description": "AECODE Session 0: interactive 100-scene overview of AI applied to Engineering and Construction",
   "repository": {
     "type": "git",
     "url": "https://github.com/Apalpan/aecode-que-es-la-ia.git"
@@ -51,6 +51,8 @@
     "video:render:attention": "remotion render src/video/index.ts AECODE-IA-Self-Attention out/aecode-ia-self-attention.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "video:render:rag": "remotion render src/video/index.ts AECODE-IA-RAG out/aecode-ia-rag.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "video:render:aec": "remotion render src/video/index.ts AECODE-IA-Caso-AEC out/aecode-ia-caso-aec.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "video:render:classification": "remotion render src/video/index.ts AECODE-IA-Clasificacion out/aecode-ia-clasificacion.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "video:render:routing": "remotion render src/video/index.ts AECODE-IA-Model-Routing out/aecode-ia-model-routing.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "flashcards:render:intro": "remotion render src/video/index.ts AECODE-IA-Flashcards-Intro out/aecode-ia-flashcards-intro.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "flashcards:render:recap": "remotion render src/video/index.ts AECODE-IA-Flashcards-Recap out/aecode-ia-flashcards-recap.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "flashcards:still:intro": "remotion still src/video/index.ts AECODE-IA-Flashcards-Intro out/aecode-ia-flashcards-intro-cover.png --frame=90",
