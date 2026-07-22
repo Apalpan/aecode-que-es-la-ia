@@ -4,7 +4,9 @@ import { MASTERCLASS_SLIDES } from '../src/masterclass/data.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const docs = resolve(root, 'docs')
+const notesDir = resolve(root, 'notes')
 mkdirSync(docs, { recursive: true })
+mkdirSync(notesDir, { recursive: true })
 
 const groups = []
 for (const [index, slide] of MASTERCLASS_SLIDES.entries()) {
@@ -17,7 +19,7 @@ for (const [index, slide] of MASTERCLASS_SLIDES.entries()) {
 }
 
 const outline = [
-  '# Outline · IA: de patrones a decisiones',
+  '# Outline · De patrones a sistemas que actúan',
   '',
   `**${MASTERCLASS_SLIDES.length} slides · ${groups.length} bloques narrativos**`,
   '',
@@ -48,3 +50,10 @@ const notes = [
 
 writeFileSync(resolve(docs, 'OUTLINE.md'), `${outline.trimEnd()}\n`, 'utf8')
 writeFileSync(resolve(docs, 'SPEAKER_NOTES.md'), `${notes.trimEnd()}\n`, 'utf8')
+
+for (const [index, slide] of MASTERCLASS_SLIDES.entries()) {
+  const number = String(index + 1).padStart(3, '0')
+  const source = slide.source ? `\n\nFuente visible: ${slide.source}${slide.sourceUrl ? `\n${slide.sourceUrl}` : ''}` : ''
+  const content = `# Slide ${number} · ${slide.title}\n\n${slide.note}${source}\n`
+  writeFileSync(resolve(notesDir, `slide-${number}.md`), content, 'utf8')
+}

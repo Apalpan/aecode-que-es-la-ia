@@ -1,6 +1,6 @@
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from 'remotion'
 import { MasterclassScene } from '../../masterclass/MasterclassScene'
-import { MASTERCLASS_SCENES, MASTERCLASS_SLIDES } from '../../masterclass/data'
+import { MASTERCLASS_BLOCKS, MASTERCLASS_SCENES, MASTERCLASS_SLIDES } from '../../masterclass/data'
 
 function VideoScene({ index }: { index: number }) {
   const frame = useCurrentFrame()
@@ -20,4 +20,20 @@ export function AecodeIAMasterclass() {
 export function MasterclassClip({ slideId }: { slideId: string }) {
   const index = Math.max(0, MASTERCLASS_SLIDES.findIndex((slide) => slide.id === slideId))
   return <AbsoluteFill style={{ backgroundColor: '#F7F7FA' }}><VideoScene index={index} /></AbsoluteFill>
+}
+
+export function MasterclassBlock({ blockId }: { blockId: string }) {
+  const block = MASTERCLASS_BLOCKS.find((item) => item.id === blockId) ?? MASTERCLASS_BLOCKS[0]
+  const slides = MASTERCLASS_SLIDES.slice(block.startIndex, block.endIndex + 1)
+  let start = 0
+  return <AbsoluteFill style={{ backgroundColor: '#F7F7FA' }}>
+    {slides.map((slide, localIndex) => {
+      const from = start
+      start += slide.duration
+      const index = block.startIndex + localIndex
+      return <Sequence key={slide.id} name={`${String(index + 1).padStart(3, '0')} · ${slide.title}`} from={from} durationInFrames={slide.duration}>
+        <VideoScene index={index} />
+      </Sequence>
+    })}
+  </AbsoluteFill>
 }
