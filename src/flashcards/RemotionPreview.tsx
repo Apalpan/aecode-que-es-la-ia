@@ -31,9 +31,11 @@ class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boole
 function StaticPoster({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`motion-fallback${compact ? ' is-compact' : ''}`} role="img" aria-label="20 conceptos de IA organizados en cuatro niveles">
-      <span className="motion-fallback-kicker">20 conceptos · 4 niveles</span>
-      <strong>{compact ? 'Tu criterio es el resultado.' : 'Entender antes de automatizar.'}</strong>
-      <div className="motion-fallback-track" aria-hidden="true"><span /></div>
+      <span className="motion-fallback-kicker">{compact ? 'Diagnóstico AECODE' : 'Mapa de comprensión'}</span>
+      <strong>{compact ? 'Tu criterio es el resultado.' : 'Del modelo aislado al sistema que decide.'}</strong>
+      <div className="motion-fallback-system" aria-hidden="true">
+        {['Modelo', 'Contexto', 'Evidencia', 'Acción', 'Control'].map((item) => <span key={item}>{item}</span>)}
+      </div>
     </div>
   )
 }
@@ -42,6 +44,7 @@ export default function RemotionPreview({ variant, score = 0, levelScores = {} }
   const playerRef = useRef<PlayerRef>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const [reducedMotion, setReducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [playing, setPlaying] = useState(true)
 
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -54,8 +57,13 @@ export default function RemotionPreview({ variant, score = 0, levelScores = {} }
     const node = containerRef.current
     if (!node || reducedMotion) return
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) playerRef.current?.play()
-      else playerRef.current?.pause()
+      if (entry.isIntersecting) {
+        playerRef.current?.play()
+        setPlaying(true)
+      } else {
+        playerRef.current?.pause()
+        setPlaying(false)
+      }
     }, { threshold: 0.35 })
     observer.observe(node)
     return () => observer.disconnect()
@@ -69,26 +77,42 @@ export default function RemotionPreview({ variant, score = 0, levelScores = {} }
     avanzado: levelScores.avanzado ?? 0,
     experto: levelScores.experto ?? 0,
   }
+  const coverage = {
+    basico: levelScores.basico !== undefined,
+    intermedio: levelScores.intermedio !== undefined,
+    avanzado: levelScores.avanzado !== undefined,
+    experto: levelScores.experto !== undefined,
+  }
+
+  const togglePlayback = () => {
+    if (playing) playerRef.current?.pause()
+    else playerRef.current?.play()
+    setPlaying((current) => !current)
+  }
 
   return (
     <PreviewBoundary>
-      <div ref={containerRef} className="motion-stage" aria-label={variant === 'intro' ? 'Apertura animada del laboratorio' : 'Recap animado del resultado'}>
-        <Player
-          ref={playerRef}
-          component={FlashcardsCinematic}
-          durationInFrames={variant === 'intro' ? FLASHCARDS_INTRO_DURATION : FLASHCARDS_RECAP_DURATION}
-          compositionWidth={FLASHCARDS_WIDTH}
-          compositionHeight={FLASHCARDS_HEIGHT}
-          fps={FLASHCARDS_FPS}
-          inputProps={{ variant, score, levelScores: scores, assetBasePath: import.meta.env.BASE_URL }}
-          autoPlay
-          loop={variant === 'intro'}
-          controls
-          initiallyMuted
-          showVolumeControls={false}
-          allowFullscreen
-          style={{ width: '100%', height: '100%' }}
-        />
+      <div ref={containerRef} className="motion-stage" data-variant={variant} aria-label={variant === 'intro' ? 'Apertura animada del laboratorio' : 'Recap animado del resultado'}>
+        <div className="motion-player">
+          <Player
+            ref={playerRef}
+            component={FlashcardsCinematic}
+            durationInFrames={variant === 'intro' ? FLASHCARDS_INTRO_DURATION : FLASHCARDS_RECAP_DURATION}
+            compositionWidth={FLASHCARDS_WIDTH}
+            compositionHeight={FLASHCARDS_HEIGHT}
+            fps={FLASHCARDS_FPS}
+            inputProps={{ variant, score, levelScores: scores, levelCoverage: coverage, assetBasePath: import.meta.env.BASE_URL }}
+            autoPlay
+            loop={variant === 'intro'}
+            controls={false}
+            initiallyMuted
+            clickToPlay={false}
+            style={{ width: '100%', height: '100%' }}
+          />
+        </div>
+        <button className="motion-control" type="button" onClick={togglePlayback} aria-label={playing ? 'Pausar animación' : 'Reproducir animación'}>
+          <span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>{playing ? 'Pausar' : 'Reproducir'}
+        </button>
       </div>
     </PreviewBoundary>
   )
