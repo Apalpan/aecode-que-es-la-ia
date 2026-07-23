@@ -92,7 +92,7 @@ try {
     theme: document.documentElement.dataset.theme,
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
   }))
-  assert.match(home.title, /20 conceptos/)
+  assert.match(home.title, /No memorices siglas/)
   assert.equal(home.levels, 4)
   assert.equal(home.printCards, 20)
   assert.equal(home.theme, 'light')
@@ -197,8 +197,8 @@ try {
 
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false, hasTouch: false })
   await page.goto({ url: `${baseUrl}#/ia/1`, timeout: 15_000 })
-  await waitFor('.deck')
-  assert.match(await page.evaluate(() => document.querySelector('.nav-count')?.getAttribute('aria-label') ?? ''), /Diapositiva 1 de \d+/)
+  await waitFor('.mc-deck')
+  assert.match(await page.evaluate(() => document.querySelector('.mc-canvas')?.getAttribute('aria-label') ?? ''), /1 de 100:/)
   await screenshot('08-deck-preservado')
 
   const severeLogs = browserLogs.filter((log) => ['error', 'fatal'].includes(log.level))

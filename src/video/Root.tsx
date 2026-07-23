@@ -108,6 +108,7 @@ export const RemotionRoot: React.FC = () => {
         variant: "intro",
         score: 0,
         levelScores: { basico: 0, intermedio: 0, avanzado: 0, experto: 0 },
+        levelCoverage: { basico: true, intermedio: true, avanzado: true, experto: true },
       }}
     />
     <Composition
@@ -122,6 +123,7 @@ export const RemotionRoot: React.FC = () => {
         variant: "recap",
         score: 75,
         levelScores: { basico: 100, intermedio: 80, avanzado: 60, experto: 40 },
+        levelCoverage: { basico: true, intermedio: true, avanzado: true, experto: true },
       }}
     />
     </>

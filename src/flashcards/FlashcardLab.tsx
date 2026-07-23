@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react
 import type { ReactNode } from 'react'
 import AecodeLogo from '../deck/AecodeLogo'
 import { useTheme } from '../deck/theme'
+import { ConceptVisual } from './ConceptVisual'
 import { FLASHCARDS, LEVEL_META, cardById } from './data'
 import {
   completeSession,
@@ -19,6 +20,7 @@ import {
   weakCardIds,
 } from './session'
 import { LEVELS } from './types'
+import { ConceptAxis, LearningSystemMap, MasteryPath } from './SystemMap'
 import type {
   Confidence,
   Flashcard,
@@ -96,9 +98,11 @@ function LabHeader({ onPrint }: { onPrint: () => void }) {
 function MotionFallback({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`motion-fallback${compact ? ' is-compact' : ''}`} role="img" aria-label="20 conceptos de IA organizados en cuatro niveles">
-      <span className="motion-fallback-kicker">20 conceptos · 4 niveles</span>
-      <strong>{compact ? 'Tu criterio es el resultado.' : 'Entender antes de automatizar.'}</strong>
-      <div className="motion-fallback-track" aria-hidden="true"><span /></div>
+      <span className="motion-fallback-kicker">{compact ? 'Diagnóstico AECODE' : 'Mapa de comprensión'}</span>
+      <strong>{compact ? 'Tu criterio es el resultado.' : 'Del modelo aislado al sistema que decide.'}</strong>
+      <div className="motion-fallback-system" aria-hidden="true">
+        {['Modelo', 'Contexto', 'Evidencia', 'Acción', 'Control'].map((item) => <span key={item}>{item}</span>)}
+      </div>
     </div>
   )
 }
@@ -143,12 +147,13 @@ function ScopeCard({
 }) {
   const meta = LEVEL_META[scope]
   return (
-    <button className="level-card" data-selected={selected || undefined} type="button" onClick={onSelect} aria-pressed={selected}>
+    <button className="level-card" data-selected={selected || undefined} data-level={scope} type="button" onClick={onSelect} aria-pressed={selected}>
       <span className="level-number" aria-hidden="true">{String(LEVELS.indexOf(scope) + 1).padStart(2, '0')}</span>
       <span className="level-copy">
         <small>{meta.eyebrow}</small>
         <strong>{meta.label}</strong>
         <span>{meta.description}</span>
+        <span className="level-depth" aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <i key={index} />)}</span>
       </span>
       <span className="level-count">5</span>
     </button>
@@ -179,18 +184,22 @@ function HomeView({ state, setState }: { state: PersistentState; setState: (stat
     <main id="lab-main" className="lab-home">
       <section className="lab-hero">
         <div className="lab-hero-copy">
-          <span className="lab-eyebrow">AECODE · Aprendizaje verificable</span>
-          <h1>20 conceptos de IA.<br /><em>Una idea clara a la vez.</em></h1>
-          <p>Elige una alternativa, gira la tarjeta y comprende el porqué con ejemplos de ingeniería y construcción.</p>
+          <span className="lab-eyebrow">AECODE · Laboratorio de criterio</span>
+          <h1>No memorices siglas.<br /><em>Entiende el sistema.</em></h1>
+          <p>20 decisiones guiadas para conectar modelos, contexto, evidencia, herramientas y control humano con casos de ingeniería y construcción.</p>
           <div className="hero-metrics" aria-label="Resumen del laboratorio">
             <span><strong>20</strong> conceptos</span>
             <span><strong>4</strong> niveles</span>
-            <span><strong>15′</strong> por ruta</span>
+            <span><strong>20</strong> mapas mentales</span>
           </div>
         </div>
-        <Suspense fallback={<MotionFallback />}>
-          <CinematicPreview variant="intro" />
-        </Suspense>
+        <div className="cinematic-console">
+          <div className="cinematic-console-head" aria-hidden="true"><span>AECODE / IA SYSTEM LAB</span><b>Remotion · 24s</b></div>
+          <Suspense fallback={<MotionFallback />}>
+            <CinematicPreview variant="intro" />
+          </Suspense>
+          <p><span aria-hidden="true">↳</span> Una apertura que explica relaciones antes de evaluar conceptos.</p>
+        </div>
       </section>
 
       {resumable && (
@@ -203,10 +212,13 @@ function HomeView({ state, setState }: { state: PersistentState; setState: (stat
         </aside>
       )}
 
+      <LearningSystemMap />
+
       <section className="lab-config" aria-labelledby="config-title">
         <div className="config-heading">
-          <span className="lab-eyebrow">Configura la dinámica</span>
-          <h2 id="config-title">¿Cómo quieres practicar?</h2>
+          <span className="lab-eyebrow">Activa el laboratorio</span>
+          <h2 id="config-title">Elige cómo quieres tomar decisiones.</h2>
+          <p>Cada respuesta abre una explicación visual, analiza los distractores y traduce el concepto a una aplicación AEC.</p>
         </div>
 
         <div className="mode-switch" role="group" aria-label="Modo de práctica">
@@ -246,7 +258,7 @@ function HomeView({ state, setState }: { state: PersistentState; setState: (stat
       </section>
 
       <section className="learning-contract" aria-label="Qué entrega cada tarjeta">
-        <span>01 · Responde</span><span>02 · Comprende</span><span>03 · Declara confianza</span><span>04 · Refuerza</span>
+        <span>01 · Decide</span><span>02 · Visualiza</span><span>03 · Explica</span><span>04 · Transfiere a AEC</span>
       </section>
 
       <div className="home-utility">
@@ -305,10 +317,13 @@ function CardBack({
 
   return (
     <div className="card-back" aria-hidden="false">
-      <div className="analysis-result" data-correct={answer.correct || undefined}>
-        <span>{answer.correct ? 'Correcto' : 'Respuesta correcta'}</span>
-        <strong>{correct.id.toUpperCase()} · {correct.label}</strong>
-        {!answer.correct && <small>Elegiste: {selected ? `${selected.id.toUpperCase()} · ${selected.label}` : 'No lo sé todavía'}</small>}
+      <div className="analysis-lead">
+        <div className="analysis-result" data-correct={answer.correct || undefined}>
+          <span>{answer.correct ? 'Correcto' : 'Respuesta correcta'}</span>
+          <strong>{correct.id.toUpperCase()} · {correct.label}</strong>
+          {!answer.correct && <small>Elegiste: {selected ? `${selected.id.toUpperCase()} · ${selected.label}` : 'No lo sé todavía'}</small>}
+        </div>
+        <ConceptVisual cardId={card.id} />
       </div>
 
       <div className="analysis-grid">
@@ -434,7 +449,10 @@ function CardExperience({
       <div className="flip-card" data-flipped={revealed || undefined}>
         <div className="flip-card-inner">
           <div className="card-face card-front" aria-hidden={revealed}>
-            <span className="concept-index">Concepto {String(card.number).padStart(2, '0')}</span>
+            <div className="concept-heading-row">
+              <span className="concept-index">Concepto {String(card.number).padStart(2, '0')}</span>
+              <ConceptAxis cardNumber={card.number} />
+            </div>
             <h1>{card.concept}</h1>
             <p className="card-question">{card.question}</p>
             <div className="answer-list" role="group" aria-label="Alternativas">
@@ -535,6 +553,7 @@ function LevelResult({ score }: { score: LevelScore }) {
       <span>{LEVEL_META[score.level].eyebrow}</span>
       <strong>{LEVEL_META[score.level].label}</strong>
       <div><b className="tabular">{score.percentage}%</b><em>{masteryLabel(score.percentage)}</em></div>
+      <span className="result-level-meter" aria-hidden="true"><i style={{ transform: `scaleX(${score.percentage / 100})` }} /></span>
       <small>{score.correct}/{score.total} respuestas correctas</small>
     </article>
   )
@@ -587,6 +606,8 @@ function ResultsView({ state, setState }: { state: PersistentState; setState: (s
       <section className="results-levels" aria-label="Resultado por nivel">
         {levelScores.map((score) => <LevelResult key={score.level} score={score} />)}
       </section>
+
+      <MasteryPath scores={levelScores} />
 
       <section className="weak-concepts">
         <div>
