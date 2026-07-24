@@ -1,11 +1,23 @@
-# Slide 019 · Aprender la regla desde los datos
+# Slide 019 · Human-on-the-Loop — HOTL
 
-Objetivo: Abrir Machine Learning como un ciclo de decisión, no como una colección de algoritmos.
+Objetivo: comprender Human-on-the-Loop — HOTL y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: sistema que envía alertas de seguridad automáticamente; * supervisor que revisa falsos positivos y puede suspenderlo.
 
-Pregunta para la audiencia: ¿Qué decisión debe mejorar el modelo?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Empezar el proyecto por elegir algoritmo.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Transición: Primero traducimos negocio a una pregunta medible.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Human-out-of-the-Loop — HOOTL.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

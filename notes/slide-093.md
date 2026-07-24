@@ -1,11 +1,23 @@
-# Slide 093 · Pregunta → expediente vigente → respuesta citada
+# Slide 093 · Modelo multimodal
 
-Objetivo: Integrar BEP, EIR, normas, contratos y versiones en un flujo RAG con permisos.
+Objetivo: comprender Modelo multimodal y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: texto; * imagen; * voz; * video; * archivos; * interfaces; * datos estructurados.
 
-Pregunta para la audiencia: ¿Qué fuente debe prevalecer si dos documentos contradicen?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Permitir respuestas sin versión ni ubicación exacta.
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
 
-Transición: Otros datos permiten anticipar retrasos y costos.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Natural Language Processing — NLP.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

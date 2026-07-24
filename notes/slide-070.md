@@ -1,16 +1,23 @@
-# Slide 070 · Gemini conecta modelos, Workspace, investigación y medios
+# Slide 070 · Post-training e Instruction Tuning
 
-Objetivo: Ubicar Gemini API, Workspace, NotebookLM, Deep Research, modelos de imagen y video como superficies con propósitos distintos.
+Objetivo: comprender Post-training e Instruction Tuning y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: El post-training convierte un modelo base en un asistente que sigue instrucciones y formatos.
 
-Pregunta para la audiencia: ¿Qué ventaja aporta trabajar sobre documentos propios?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Asumir que una marca única implica el mismo modelo detrás.
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
 
-Transición: Anthropic prioriza otra combinación de agentes, contexto y empresa.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: Google AI for Developers, Models, actualizado julio de 2026.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuente visible: Google AI for Developers · 21-07-2026
-https://ai.google.dev/gemini-api/docs/models
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Alignment, RLHF y DPO.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

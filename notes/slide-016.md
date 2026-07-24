@@ -1,16 +1,23 @@
-# Slide 016 · De imitar conversación a sistemas multimodales
+# Slide 016 · Sistemas deterministas vs. probabilísticos
 
-Objetivo: Recorrer Turing, Dartmouth, perceptrón, sistemas expertos, deep learning y transformers como cambios de enfoque.
+Objetivo: comprender Sistemas deterministas vs. probabilísticos y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Un sistema determinista sigue reglas repetibles; uno probabilístico produce distribuciones y requiere umbrales de confianza.
 
-Pregunta para la audiencia: ¿Qué avance fue conceptual y cuál dependió de escala?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Narrar la historia como una marcha lineal sin retrocesos.
+Ejemplo AEC: Calcular IGV: determinista. Interpretar una cláusula ambigua: probabilístico.
 
-Transición: Los inviernos muestran por qué expectativas y capacidad se separan.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: Turing 1950; Dartmouth proposal 1955; Vaswani et al. 2017.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuente visible: Turing 1950 · Dartmouth 1955 · Vaswani et al. 2017
-https://arxiv.org/abs/1706.03762
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelo de IA vs. sistema de IA.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

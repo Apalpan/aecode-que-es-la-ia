@@ -1,16 +1,23 @@
-# Slide 040 · Las ideas esperaron al hardware
+# Slide 040 · Entrenamiento, validación y prueba
 
-Objetivo: Conectar GPU, datos, paralelismo y energía con el salto del deep learning.
+Objetivo: comprender Entrenamiento, validación y prueba y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Entrenamiento ajusta, validación selecciona y prueba estima el rendimiento final con datos no vistos.
 
-Pregunta para la audiencia: ¿Cuál es el costo oculto de una inferencia más compleja?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Presentar eficiencia por consulta como reducción automática del consumo total.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Transición: La escala se materializa en parámetros.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: IEA 2026: eficiencia por tarea cae, pero razonamiento, video y agentes consumen mucho más.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuente visible: IEA · Key Questions on Energy and AI 2026
-https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Métricas de evaluación.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

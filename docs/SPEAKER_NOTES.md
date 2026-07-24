@@ -4,1246 +4,3580 @@ Estas notas son las mismas que abre la presentación web con la tecla `N`.
 
 ## Apertura
 
-### 01 · De patrones a sistemas que actúan
+### 001 · Mapa maestro de IA moderna
 
-Objetivo: Presentar el mapa completo de la IA y la promesa de convertir conceptos en decisiones aplicables.
+Objetivo: presentar un mapa causal completo para comprender IA sin mezclar fundamentos, patrones, arquitectura y productos.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: 160 conceptos organizados en dieciséis bloques de diez; la secuencia avanza desde qué es la IA hasta cómo se gobierna.
 
-Pregunta para la audiencia: ¿Qué parte de la IA usan hoy sin comprender todavía?
+Pregunta para la audiencia: ¿En qué capa suelen comenzar hoy sus conversaciones sobre IA?
 
-Riesgo de interpretación: Confundir una sesión introductoria con una lista de herramientas.
+Riesgo de interpretación: convertir la sesión en un catálogo de herramientas.
 
-Transición: Separaremos el modelo del sistema que realmente produce valor.
+Transición: Inteligencia Artificial — IA.
 
-### 02 · El modelo no es el producto
+## 01 · Fundamentos y evolución
 
-Objetivo: Distinguir capacidad técnica de producto: el valor aparece al conectar datos, contexto, herramientas, evaluación, personas y proceso.
+### 002 · Inteligencia Artificial — IA
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender Inteligencia Artificial — IA y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Qué falta entre una respuesta brillante y un resultado confiable?
+Definición simple: Es el campo que diseña sistemas capaces de ejecutar tareas asociadas con la inteligencia: percibir, aprender, predecir, generar, planificar, decidir o actuar.
 
-Riesgo de interpretación: Creer que comprar acceso a un modelo equivale a implementar IA.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: Veremos primero por qué el mercado ya exige esa arquitectura.
+Ejemplo AEC: un sistema que analiza imágenes de obra, identifica trabajadores sin casco y genera una alerta.
 
-### 03 · Tres preguntas ordenan todo el recorrido
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Fijar tres preguntas: cómo aprende, cómo genera y cómo actúa un sistema de IA.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-Pregunta para la audiencia: ¿En cuál de las tres preguntas se concentra hoy su trabajo?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Responder con nombres de productos en lugar de mecanismos.
+Transición: Qué no es Inteligencia Artificial.
 
-Transición: Usaremos estas preguntas para leer el estado actual del mercado.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-### 04 · De experimento a infraestructura
+### 003 · Qué no es Inteligencia Artificial
 
-Objetivo: Leer adopción, agentes y cambio de habilidades como señales complementarias: uso amplio, escala todavía incompleta y presión real sobre el trabajo.
+Objetivo: comprender Qué no es Inteligencia Artificial y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: No todo software que calcula, automatiza o sigue reglas contiene un modelo que aprende o infiere.
 
-Pregunta para la audiencia: ¿Su organización está usando, integrando o escalando IA?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Tratar adopción declarada como evidencia de valor financiero.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Transición: La distancia entre usar y escalar explica la siguiente brecha.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: Stanford AI Index 2026; McKinsey State of AI 2025; WEF Future of Jobs 2025.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 05 · Usar IA es común. Escalarla todavía no.
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-Objetivo: Mostrar el embudo sectorial: no implementación, pilotos, uso regular y adopción transversal disminuyen con rapidez.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Automatización vs. IA.
 
-Pregunta para la audiencia: ¿Qué impide pasar del piloto al proceso operativo?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Comparar encuestas con poblaciones distintas como si fueran una sola serie.
+### 004 · Automatización vs. IA
 
-Transición: La productividad debe medirse más allá de velocidad.
+Objetivo: comprender Automatización vs. IA y ubicarlo en la capa correcta del sistema de IA.
 
-Fuentes: RICS Artificial Intelligence in Construction Report 2025, más de 2.200 profesionales.
+Definición simple: La automatización ejecuta pasos definidos; la IA infiere patrones, predice o genera bajo incertidumbre.
 
-### 06 · Más output no siempre significa más valor
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Definir productividad como balance entre throughput, calidad, revisión, retrabajo, costo, aprendizaje y riesgo.
+Ejemplo AEC: Automatización: enviar un reporte todos los lunes. IA: analizar el reporte, detectar riesgos y redactar recomendaciones. Sistema completo: analizar, verificar,…
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Qué métrica empeoraría si solo optimizamos velocidad?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Celebrar horas ahorradas mientras aumenta el costo de revisión.
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-Transición: El sector AEC ya muestra dónde puede capturarse valor.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 07 · La ventaja pasa de acceder a integrar
+Transición: Historia de la IA.
 
-Objetivo: Contrastar uso casi universal con productividad percibida y avance de sistemas agentivos en industrias Design & Make.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 005 · Historia de la IA
 
-Pregunta para la audiencia: ¿Qué proceso AEC está listo para integrar IA de extremo a extremo?
+Objetivo: comprender Historia de la IA y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Generalizar la muestra de líderes a toda empresa constructora.
+Definición simple: La IA evoluciona por ciclos de ideas, datos, cómputo y expectativas; no por una línea de progreso continuo.
 
-Transición: El diplomado organiza esa transición en una ruta progresiva.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Fuentes: Autodesk 2026 State of Design & Make: AI Pulse; 2.500 líderes globales.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-### 08 · Diez módulos. Una sola progresión.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Presentar el programa como acumulación de capacidades: comprender, producir, construir, automatizar, predecir y operar sistemas.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-Pregunta para la audiencia: ¿En qué capa está hoy cada participante?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Leer los módulos como cursos aislados.
+Transición: IA simbólica vs. IA conexionista.
 
-Transición: Antes de recorrerlos, necesitamos ordenar el territorio.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-## 01 · Mapa mental e historia
+### 006 · IA simbólica vs. IA conexionista
 
-### 09 · Primero, ordenar el territorio
+Objetivo: comprender IA simbólica vs. IA conexionista y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Abrir el bloque conceptual y reducir la confusión entre IA, automatización, analítica y modelos generativos.
+Definición simple: La IA simbólica usa reglas explícitas; la conexionista aprende representaciones desde datos. Los sistemas robustos combinan ambas.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Qué término suele usarse como sinónimo de todo?
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Riesgo de interpretación: Empezar por fórmulas antes de construir intuición.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: Comencemos por el paraguas completo.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 10 · IA contiene familias, no una sola tecnología
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-Objetivo: Explicar inclusión: IA contiene Machine Learning; este contiene Deep Learning; los modelos fundacionales se apoyan en redes profundas.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Taxonomía de la IA.
 
-Pregunta para la audiencia: ¿Un agente es otra capa del círculo o un sistema compuesto?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Presentar círculos como fronteras científicas rígidas.
+### 007 · Taxonomía de la IA
 
-Transición: Ahora separaremos IA real de etiquetas comerciales.
+Objetivo: comprender Taxonomía de la IA y ubicarlo en la capa correcta del sistema de IA.
 
-### 11 · No todo software que decide usa IA
+Definición simple: La jerarquía correcta separa campo, método, arquitectura, tarea, modelo y aplicación.
 
-Objetivo: Comparar reglas fijas, automatización, analítica e IA según si aprenden patrones, ejecutan lógica o describen datos.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Pregunta para la audiencia: ¿Un flujo que mueve archivos automáticamente es IA?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Descalificar la automatización: puede crear más valor que un modelo.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: La diferencia histórica clave es cómo se construye la regla.
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-### 12 · Reglas escritas versus reglas aprendidas
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Objetivo: Contrastar IA simbólica con aprendizaje estadístico usando el mismo problema de revisión técnica.
+Transición: ANI — Artificial Narrow Intelligence.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Pregunta para la audiencia: ¿Cuándo preferirían una regla verificable a un modelo?
+### 008 · ANI — Artificial Narrow Intelligence
 
-Riesgo de interpretación: Decir que un paradigma reemplazó por completo al otro.
+Objetivo: comprender ANI — Artificial Narrow Intelligence y ubicarlo en la capa correcta del sistema de IA.
 
-Transición: La programación también cambió de reglas a ejemplos.
+Definición simple: Es una IA especializada en una o varias tareas delimitadas.
 
-### 13 · Antes programábamos reglas; ahora programamos ejemplos
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Mostrar el desplazamiento desde lógica explícita hacia datos etiquetados, retroalimentación y contexto.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Qué ejemplos necesitaría un modelo para aprender un riesgo de retraso?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Suponer que los ejemplos eliminan la necesidad de reglas.
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-Transición: Formalmente, todo modelo sigue siendo una función.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 14 · Entrada → función → salida
+Transición: AGI — Artificial General Intelligence.
 
-Objetivo: Definir un modelo como una función parametrizada que transforma entradas en una salida probable.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 009 · AGI — Artificial General Intelligence
 
-Pregunta para la audiencia: ¿Cuál sería la entrada y la salida de un detector de EPP?
+Objetivo: comprender AGI — Artificial General Intelligence y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Confundir una fórmula compacta con transparencia total.
+Definición simple: Es una inteligencia artificial hipotética capaz de desenvolverse con flexibilidad en una amplia variedad de tareas intelectuales.
 
-Transición: Para crear valor, la función necesita datos, algoritmo y producto.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-### 15 · Dato, algoritmo, modelo y producto no son lo mismo
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Objetivo: Separar materia prima, procedimiento de aprendizaje, artefacto entrenado y experiencia operativa.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Pregunta para la audiencia: ¿Cuál de estas cuatro piezas suele faltar en una demo?
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-Riesgo de interpretación: Llamar modelo a cualquier interfaz conversacional.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Transición: Esta arquitectura se construyó durante ocho décadas.
+Transición: Superinteligencia y singularidad.
 
-### 16 · De imitar conversación a sistemas multimodales
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Objetivo: Recorrer Turing, Dartmouth, perceptrón, sistemas expertos, deep learning y transformers como cambios de enfoque.
+### 010 · Superinteligencia y singularidad
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender Superinteligencia y singularidad y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Qué avance fue conceptual y cuál dependió de escala?
+Definición simple: Superinteligencia y singularidad son hipótesis; deben separarse de capacidades disponibles y decisiones empresariales actuales.
 
-Riesgo de interpretación: Narrar la historia como una marcha lineal sin retrocesos.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: Los inviernos muestran por qué expectativas y capacidad se separan.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Fuentes: Turing 1950; Dartmouth proposal 1955; Vaswani et al. 2017.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-### 17 · Los inviernos de la IA fueron crisis de promesas
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Objetivo: Explicar que límites de cómputo, datos y expectativas redujeron inversión sin detener el desarrollo científico.
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Pregunta para la audiencia: ¿Qué promesa actual podría estar adelantada a la capacidad real?
+Transición: Human–Machine Continuum.
 
-Riesgo de interpretación: Presentar los inviernos como ausencia total de investigación.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Transición: Un momento posterior reveló que los modelos también podían sorprender.
+### 011 · Human–Machine Continuum
 
-### 18 · AlphaGo encontró la jugada que nadie esperaba
+Objetivo: comprender Human–Machine Continuum y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Contar la jugada 37 contra Lee Sedol: pareció un error y luego mostró una estrategia fuera de la intuición humana habitual.
+Definición simple: La relación humano–máquina es un continuo que va de herramienta a autonomía delimitada.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿La sorpresa demuestra comprensión o exploración estadística superior?
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Riesgo de interpretación: Antropomorfizar el sistema.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: Ahora veremos cómo aprende un patrón desde datos.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuentes: DeepMind, AlphaGo y Nature 2016.
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
 
-## 02 · Machine Learning
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 19 · Aprender la regla desde los datos
+Transición: IA predictiva.
 
-Objetivo: Abrir Machine Learning como un ciclo de decisión, no como una colección de algoritmos.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+## 02 · Formas de IA y relación humana
 
-Pregunta para la audiencia: ¿Qué decisión debe mejorar el modelo?
+### 012 · IA predictiva
 
-Riesgo de interpretación: Empezar el proyecto por elegir algoritmo.
+Objetivo: comprender IA predictiva y ubicarlo en la capa correcta del sistema de IA.
 
-Transición: Primero traducimos negocio a una pregunta medible.
+Definición simple: Utiliza patrones históricos para estimar un valor, categoría o evento futuro.
 
-### 20 · Problema → decisión → dato → target → métrica
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Convertir “evitar retrasos” en una predicción que llega a tiempo y dispara una acción concreta.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Qué decisión cambia si conocemos el riesgo una semana antes?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Optimizar una métrica que no cambia ninguna decisión.
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-Transición: La realidad, sin embargo, llega desordenada.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 21 · La realidad llega incompleta, sesgada y en formatos distintos
+Transición: IA generativa.
 
-Objetivo: Mostrar datos de obra fragmentados entre Excel, reportes, fotos y sistemas; preparar datos es parte del modelado.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 013 · IA generativa
 
-Pregunta para la audiencia: ¿Qué dato crítico no se captura hoy de forma consistente?
+Objetivo: comprender IA generativa y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Asumir que más registros equivalen a mejores datos.
+Definición simple: Produce contenido nuevo a partir de patrones aprendidos:.
 
-Transición: De esos registros extraemos variables y etiquetas.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-### 22 · Features entran. Labels enseñan.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Objetivo: Usar avance, PPC, RFIs y restricciones como features; retraso sí/no como label.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Pregunta para la audiencia: ¿La etiqueta representa realmente el resultado que importa?
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-Riesgo de interpretación: Usar una etiqueta cómoda pero operacionalmente irrelevante.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Transición: Las variables también pueden diseñarse.
+Transición: IA agéntica.
 
-### 23 · Una buena variable vuelve visible el patrón
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Objetivo: Transformar registros crudos en señales: tendencia, atraso acumulado, edad de RFI y variación de productividad.
+### 014 · IA agéntica
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender IA agéntica y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Qué variable resumiría mejor el deterioro de un frente?
+Definición simple: Combina modelos con objetivos, herramientas, memoria y ciclos de ejecución.
 
-Riesgo de interpretación: Introducir información futura dentro de las features.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: Con ejemplos etiquetados entramos al aprendizaje supervisado.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-### 24 · Aprender con respuestas conocidas
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Separar regresión y clasificación como dos salidas supervisadas: valor continuo o categoría.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-Pregunta para la audiencia: ¿Costo probable o riesgo alto/bajo: cuál necesita el proceso?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Pensar que supervisado significa supervisión humana durante cada predicción.
+Transición: Modelos discriminativos vs. generativos.
 
-Transición: Primero ajustaremos una línea.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-### 25 · Ajustar una línea es aprender un patrón
+### 015 · Modelos discriminativos vs. generativos
 
-Objetivo: Construir una relación aproximada entre área y costo, haciendo visibles puntos, residuales y línea.
+Objetivo: comprender Modelos discriminativos vs. generativos y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Un modelo discriminativo separa clases o predice resultados; uno generativo modela datos para crear nuevas muestras.
 
-Pregunta para la audiencia: ¿Qué variable importante falta en esta relación?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Interpretar correlación como causalidad.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Transición: Cuando la salida es una categoría usamos un umbral.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-### 26 · Una probabilidad se convierte en una decisión
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Objetivo: Mostrar probabilidades de retraso y cómo el umbral cambia falsos positivos y falsos negativos.
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Pregunta para la audiencia: ¿Qué error es más costoso: alertar de más o llegar tarde?
+Transición: Sistemas deterministas vs. probabilísticos.
 
-Riesgo de interpretación: Tratar 0,51 como certeza y 0,49 como ausencia de riesgo.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Transición: Sin etiquetas también podemos descubrir estructura.
+### 016 · Sistemas deterministas vs. probabilísticos
 
-### 27 · Agrupar sin conocer la respuesta
+Objetivo: comprender Sistemas deterministas vs. probabilísticos y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Visualizar incidencias que forman grupos por similitud sin etiquetas previas.
+Definición simple: Un sistema determinista sigue reglas repetibles; uno probabilístico produce distribuciones y requiere umbrales de confianza.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Qué grupos operativos podrían emerger en las RFIs?
+Ejemplo AEC: Calcular IGV: determinista. Interpretar una cláusula ambigua: probabilístico.
 
-Riesgo de interpretación: Asumir que cada cluster tiene una interpretación verdadera.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: Para decisiones secuenciales existe otra ruta.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 28 · Acción → entorno → recompensa → nueva política
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-Objetivo: Explicar un agente que prueba secuencias de planificación y recibe recompensa por plazo, costo y estabilidad.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Modelo de IA vs. sistema de IA.
 
-Pregunta para la audiencia: ¿Qué recompensa produciría una estrategia indeseada?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Confundir recompensa diseñada con objetivo humano completo.
+### 017 · Modelo de IA vs. sistema de IA
 
-Transición: Independientemente del método, algoritmo y modelo son distintos.
+Objetivo: comprender Modelo de IA vs. sistema de IA y ubicarlo en la capa correcta del sistema de IA.
 
-### 29 · El algoritmo aprende; el modelo conserva lo aprendido
+Definición simple: El modelo es un componente matemático; el sistema añade datos, interfaz, herramientas, políticas, evaluación y operación.
 
-Objetivo: Separar el procedimiento de entrenamiento del conjunto de parámetros resultante.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Pregunta para la audiencia: ¿Random Forest es el algoritmo o el modelo desplegado?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Usar ambos términos indistintamente en documentación técnica.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: El algoritmo necesita una señal de error.
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-### 30 · Aprender empieza por medir el error
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Objetivo: Mostrar una curva de pérdida que cae durante el entrenamiento y se estabiliza.
+Transición: Human-in-the-Loop — HITL.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Pregunta para la audiencia: ¿Qué comportamiento premia nuestra función de pérdida?
+### 018 · Human-in-the-Loop — HITL
 
-Riesgo de interpretación: Creer que pérdida baja garantiza utilidad de negocio.
+Objetivo: comprender Human-in-the-Loop — HITL y ubicarlo en la capa correcta del sistema de IA.
 
-Transición: El gradiente indica en qué dirección ajustar.
+Definición simple: El humano interviene antes de completar una acción crítica.
 
-### 31 · Pequeños ajustes recorren la superficie del error
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Explicar iteraciones de predicción, error, gradiente y actualización sin derivar matemáticamente.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Qué ocurre si el paso de aprendizaje es demasiado grande?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Presentar el descenso como una garantía de óptimo global.
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-Transición: La prueba final ocurre con datos que el modelo no vio.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 32 · Memorizar el pasado no basta
+Transición: Human-on-the-Loop — HOTL.
 
-Objetivo: Contrastar curva sobreajustada y patrón general; reservar train, validation y test para medir honestamente.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 019 · Human-on-the-Loop — HOTL
 
-Pregunta para la audiencia: ¿Cómo sabremos si funciona en el siguiente proyecto?
+Objetivo: comprender Human-on-the-Loop — HOTL y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Reportar solo el resultado de entrenamiento.
+Definición simple: sistema que envía alertas de seguridad automáticamente; * supervisor que revisa falsos positivos y puede suspenderlo.
 
-Transición: Las redes profundas amplían esta capacidad de representación.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-## 03 · Deep Learning
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-### 33 · Capas que aprenden representaciones
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Introducir Deep Learning como composición de transformaciones entrenables.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-Pregunta para la audiencia: ¿Qué significa realmente que una red sea profunda?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Llamar cerebro digital a una red neuronal.
+Transición: Human-out-of-the-Loop — HOOTL.
 
-Transición: Comencemos por cómo una imagen se vuelve señal.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-### 34 · De píxeles a bordes; de bordes a objetos
+### 020 · Human-out-of-the-Loop — HOOTL
 
-Objetivo: Mostrar jerarquía visual: píxel, borde, textura, parte y objeto.
+Objetivo: comprender Human-out-of-the-Loop — HOOTL y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: de bajo riesgo; * altamente repetitivas; * reversibles; * bien evaluadas; * con límites claros.
 
-Pregunta para la audiencia: ¿Qué rasgo distinguiría una grieta de una sombra?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Afirmar que cada capa tiene una interpretación única.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Transición: La unidad matemática básica es el perceptrón.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-### 35 · y = f(w · x + b)
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Objetivo: Desarmar entradas, pesos, sesgo, suma y activación con un ejemplo binario de riesgo.
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Pregunta para la audiencia: ¿Qué peso debería tener una RFI crítica?
+Transición: Ciclo de vida de un sistema de IA.
 
-Riesgo de interpretación: Interpretar pesos aislados como explicación causal.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Transición: Sin no linealidad, muchas capas colapsan en una sola.
+### 021 · Ciclo de vida de un sistema de IA
 
-### 36 · La no linealidad permite aprender fronteras complejas
+Objetivo: comprender Ciclo de vida de un sistema de IA y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Contrastar una frontera lineal con una curvada y explicar el papel de ReLU u otras activaciones.
+Definición simple: Un sistema de IA recorre problema, datos, diseño, evaluación, despliegue, monitoreo, corrección y retiro.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Qué patrón no podría separar una sola línea?
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Riesgo de interpretación: Atribuir toda la capacidad a la función de activación.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: Al conectar muchas unidades obtenemos una red.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 37 · Cada capa transforma la representación
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
 
-Objetivo: Seguir el pulso desde inputs, capas ocultas y salida.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Dato.
 
-Pregunta para la audiencia: ¿Qué información se pierde o se conserva en cada capa?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Equiparar profundidad con inteligencia garantizada.
+## 03 · Datos y aprendizaje
 
-Transición: La primera dirección del cálculo es el forward pass.
+### 022 · Dato
 
-### 38 · La señal avanza hasta producir una predicción
+Objetivo: comprender Dato y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Recorrer una inferencia completa con pesos ya definidos.
+Definición simple: Es una observación representada de manera procesable.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Dónde aparece la probabilidad final?
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-Riesgo de interpretación: Confundir inferencia con entrenamiento.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: Para aprender, el error debe regresar.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 39 · El error reparte responsabilidad hacia atrás
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-Objetivo: Mostrar la dirección inversa del error y la actualización coordinada de pesos.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Dataset.
 
-Pregunta para la audiencia: ¿Qué peso contribuyó más al error?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Decir que la red comprende por qué se equivocó.
+### 023 · Dataset
 
-Transición: Este cálculo esperó décadas por datos y hardware.
+Objetivo: comprender Dataset y ubicarlo en la capa correcta del sistema de IA.
 
-### 40 · Las ideas esperaron al hardware
+Definición simple: Es una colección organizada de ejemplos para entrenar, validar o evaluar.
 
-Objetivo: Conectar GPU, datos, paralelismo y energía con el salto del deep learning.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-Pregunta para la audiencia: ¿Cuál es el costo oculto de una inferencia más compleja?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Presentar eficiencia por consulta como reducción automática del consumo total.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: La escala se materializa en parámetros.
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-Fuentes: IEA 2026: eficiencia por tarea cae, pero razonamiento, video y agentes consumen mucho más.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 41 · Conocimiento comprimido en números ajustables
+Transición: Feature — característica.
 
-Objetivo: Explicar que los parámetros codifican regularidades distribuidas, no filas de una base de datos.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 024 · Feature — característica
 
-Pregunta para la audiencia: ¿Puede localizarse una norma exacta dentro de un peso?
+Objetivo: comprender Feature — característica y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Tratar parámetros como memoria documental recuperable.
+Definición simple: avance planificado; * avance real; * productividad; * clima; * restricciones; * personal; * entregas pendientes.
 
-Transición: Esa compresión puede generalizar o sobreajustarse.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-### 42 · Underfitting y overfitting fallan por razones opuestas
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-Objetivo: Comparar modelo demasiado simple, ajuste razonable y memoria del ruido.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Pregunta para la audiencia: ¿Qué síntoma observaríamos en validación?
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-Riesgo de interpretación: Resolver overfitting solo aumentando datos sin revisar sesgo.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Transición: Las representaciones también organizan significado.
+Transición: Label — etiqueta.
 
-### 43 · El significado se vuelve geometría
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Objetivo: Mostrar conceptos AEC cercanos en un espacio vectorial.
+### 025 · Label — etiqueta
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender Label — etiqueta y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Qué términos deberían quedar próximos a “retraso”?
+Definición simple: Es la respuesta que el modelo debe aprender.
 
-Riesgo de interpretación: Tomar distancia vectorial como significado humano completo.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: Esos vectores habitan espacios latentes de alta dimensión.
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-### 44 · La máquina organiza rasgos sin usar nuestras etiquetas
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Explicar un espacio comprimido donde dirección y distancia representan regularidades útiles.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-Pregunta para la audiencia: ¿Qué transición podría representar una dirección del espacio?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Visualizar dos dimensiones como si fueran el espacio real completo.
+Transición: Algoritmo vs. modelo.
 
-Transición: Con estas representaciones podemos generar nuevas muestras.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-## 04 · IA generativa
+### 026 · Algoritmo vs. modelo
 
-### 45 · Crear nuevas muestras
+Objetivo: comprender Algoritmo vs. modelo y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Separar modelos predictivos y generativos sin tratarlos como mundos aislados.
+Definición simple: El algoritmo define cómo aprender; el modelo es el patrón parametrizado que resulta del entrenamiento.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Su caso necesita estimar o producir?
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-Riesgo de interpretación: Llamar creatividad a cualquier variación estadística.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: Primero comparemos las preguntas que resuelven.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 46 · ¿Qué es? versus ¿qué podría producirse?
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-Objetivo: Contrastar detección de casco con generación de señalización propuesta.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Aprendizaje supervisado.
 
-Pregunta para la audiencia: ¿Dónde combinarían ambos enfoques en obra?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Suponer que generación produce una solución válida por sí sola.
+### 027 · Aprendizaje supervisado
 
-Transición: Los modelos generativos recombinan patrones aprendidos.
+Objetivo: comprender Aprendizaje supervisado y ubicarlo en la capa correcta del sistema de IA.
 
-### 47 · La IA generativa no crea desde la nada
+Definición simple: Utiliza ejemplos con entradas y respuestas correctas.
 
-Objetivo: Enseñar el ciclo datos, representación, distribución y muestra.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: miles de imágenes etiquetadas como “con casco” y “sin casco”.
 
-Pregunta para la audiencia: ¿Qué sesgos del corpus reaparecerán en la salida?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Reducir el proceso a copiar ejemplos exactos.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: En texto, la muestra se construye token por token.
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-### 48 · Una secuencia se construye decisión por decisión
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Objetivo: Mostrar probabilidades del siguiente token y repetición autoregresiva.
+Transición: Aprendizaje no supervisado.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Pregunta para la audiencia: ¿Qué cambia cuando añadimos una cláusula al contexto?
+### 028 · Aprendizaje no supervisado
 
-Riesgo de interpretación: Confundir probabilidad alta con verdad.
+Objetivo: comprender Aprendizaje no supervisado y ubicarlo en la capa correcta del sistema de IA.
 
-Transición: En imagen, otro mecanismo retira ruido progresivamente.
+Definición simple: Busca patrones sin etiquetas previamente definidas.
 
-### 49 · Construir una imagen retirando ruido
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Recorrer ruido, estructura, detalle y forma condicionada por instrucciones o referencias.
+Ejemplo AEC: agrupar proyectos según patrones de productividad sin definir antes las categorías.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Qué condición debe permanecer fija durante la edición?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Presentar denoising como recuperación de una imagen preexistente.
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-Transición: La imagen generativa ya funciona como un ecosistema de edición.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 50 · Generar, editar y controlar son capacidades distintas
+Transición: Aprendizaje autosupervisado.
 
-Objetivo: Clasificar modelos de imagen por generación, edición con referencia, velocidad, integración y control.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 029 · Aprendizaje autosupervisado
 
-Pregunta para la audiencia: ¿El caso requiere creatividad abierta o consistencia geométrica?
+Objetivo: comprender Aprendizaje autosupervisado y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Declarar un ganador universal por calidad estética.
+Definición simple: ocultar una palabra y reconstruirla; * predecir la siguiente parte de una secuencia; * relacionar dos vistas de una imagen.
 
-Transición: Estas capacidades convergen con texto, audio y video.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Fuentes: Google Gemini Models 2026; OpenAI Models 2026; Adobe Firefly.
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-### 51 · Texto, imagen, audio, video y geometría convergen
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Unir foto de obra, plano, especificación y pregunta en una sola tarea.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-Pregunta para la audiencia: ¿Qué modalidad aporta evidencia y cuál aporta contexto?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Asumir que multimodal significa precisión homogénea.
+Transición: Aprendizaje por refuerzo.
 
-Transición: Para controlar el resultado visual necesitamos una especificación.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-### 52 · El prompt visual es una especificación de escena
+### 030 · Aprendizaje por refuerzo
 
-Objetivo: Ordenar sujeto, entorno, composición, luz, material, cámara y restricciones.
+Objetivo: comprender Aprendizaje por refuerzo y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Un agente aprende mediante acciones, recompensas y penalizaciones.
 
-Pregunta para la audiencia: ¿Qué variable visual no puede quedar ambigua?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Escribir listas de adjetivos sin relaciones espaciales.
+Ejemplo AEC: optimizar una secuencia constructiva recompensando menor tiempo, costo y riesgo.
 
-Transición: En AEC la referencia y las invariantes son críticas.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-### 53 · Referencia → variaciones → control → lámina
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Objetivo: Mostrar un flujo de visualización que conserva geometría, ejes, niveles y accesos mientras explora lenguaje visual.
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Pregunta para la audiencia: ¿Qué parte debe bloquearse antes de generar?
+Transición: Transfer Learning.
 
-Riesgo de interpretación: Usar una imagen convincente como evidencia técnica.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Transición: Incluso con control, persisten fallas específicas.
+### 031 · Transfer Learning
 
-### 54 · Coherencia visual no garantiza coherencia técnica
+Objetivo: comprender Transfer Learning y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Enumerar geometría, texto, conteo, consistencia entre vistas y trazabilidad como fallas recurrentes.
+Definición simple: Es como especializar a un ingeniero con experiencia, no formarlo desde cero.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Qué error sería invisible para un cliente no técnico?
+Ejemplo AEC: partir de un modelo visual general y adaptarlo para detectar grietas.
 
-Riesgo de interpretación: Convertir limitaciones actuales en prohibiciones permanentes.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: La confianza exige procedencia y revisión.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 55 · Toda imagen profesional necesita procedencia
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
 
-Objetivo: Cerrar con fuentes, referencias, licencia, cambios, revisión y etiqueta de representación.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Regresión lineal.
 
-Pregunta para la audiencia: ¿Podría otra persona reconstruir cómo se produjo la imagen?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Creer que añadir una etiqueta elimina responsabilidad.
+## 04 · Machine Learning clásico
 
-Transición: Ahora entraremos al mecanismo que domina el lenguaje.
+### 032 · Regresión lineal
 
-## 05 · LLM y Transformers
+Objetivo: comprender Regresión lineal y ubicarlo en la capa correcta del sistema de IA.
 
-### 56 · Lenguaje como predicción contextual
+Definición simple: La regresión lineal aproxima una variable continua mediante una relación lineal entre entradas y salida.
 
-Objetivo: Abrir los Large Language Models como modelos de secuencia entrenados a gran escala.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: estimar horas de modelado según metros cuadrados.
 
-Pregunta para la audiencia: ¿Qué hace posible que una tarea de predicción produzca tantas capacidades?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Describir el modelo como buscador de frases.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: La primera unidad real no es la palabra.
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-### 57 · Un LLM modela distribuciones de secuencias
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Objetivo: Definir LLM por objetivo de entrenamiento, escala y arquitectura; no por interfaz de chat.
+Transición: Regresión polinomial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Pregunta para la audiencia: ¿ChatGPT es el modelo o el producto?
+### 033 · Regresión polinomial
 
-Riesgo de interpretación: Equiparar chatbot con LLM.
+Objetivo: comprender Regresión polinomial y ubicarlo en la capa correcta del sistema de IA.
 
-Transición: El texto primero se divide en tokens.
+Definición simple: La regresión polinomial incorpora potencias para representar curvaturas sin abandonar el enfoque de regresión.
 
-### 58 · La frase se convierte en piezas
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Seguir frase, tokens, IDs y entrada al modelo; aclarar que cada tokenizador segmenta distinto.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Un token equivale siempre a una palabra?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Usar la segmentación didáctica como representación exacta.
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-Transición: Cada ID se transforma en un vector.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 59 · ID → embedding → representación contextual
+Transición: Regresión logística.
 
-Objetivo: Separar ID discreto, embedding inicial y representación actualizada por contexto.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 034 · Regresión logística
 
-Pregunta para la audiencia: ¿La palabra “banco” ocupa siempre la misma posición contextual?
+Objetivo: comprender Regresión logística y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Confundir embedding estático con significado definitivo.
+Definición simple: Calcula una probabilidad, por ejemplo:.
 
-Transición: El orden también debe codificarse.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-### 60 · Las mismas palabras en otro orden dicen otra cosa
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Objetivo: Comparar dos secuencias y explicar información posicional.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Pregunta para la audiencia: ¿Qué cambia entre “obra no aprobada” y “obra aprobada”?
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-Riesgo de interpretación: Suponer que atención por sí sola conoce el orden.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Transición: Con posición y vectores aparece self-attention.
+Transición: Clasificación.
 
-### 61 · Cada token pregunta: ¿quién me importa?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Objetivo: Seleccionar “No” y observar cómo redistribuye la atención de “aprobar”.
+### 035 · Clasificación
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender Clasificación y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Qué palabra cambia el sentido de la instrucción?
+Definición simple: La clasificación asigna una entrada a una categoría o nivel de riesgo.
 
-Riesgo de interpretación: Interpretar cada peso de atención como explicación causal total.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: Varias cabezas observan relaciones diferentes.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-### 62 · Atención + residuales + normalización + MLP
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Construir un bloque Transformer y explicar que se repite muchas veces.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-Pregunta para la audiencia: ¿Qué componente mezcla información entre tokens?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Reducir Transformer únicamente a atención.
+Transición: Clustering.
 
-Transición: El aprendizaje comienza antes de recibir instrucciones humanas.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Fuentes: Vaswani et al., Attention Is All You Need, 2017.
+### 036 · Clustering
 
-### 63 · El texto se convierte en su propia señal de aprendizaje
+Objetivo: comprender Clustering y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Mostrar texto, ocultar siguiente token, predecir, comparar y ajustar pesos.
+Definición simple: Agrupa elementos semejantes sin etiquetas previas.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Dónde aparece la etiqueta en aprendizaje autosupervisado?
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Riesgo de interpretación: Decir que internet se almacena literalmente dentro del modelo.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: Luego el post-training orienta comportamiento.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 64 · Capacidad y comportamiento se entrenan en etapas distintas
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-Objetivo: Diferenciar SFT, preferencias, seguridad e instruction following.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Series temporales y forecasting.
 
-Pregunta para la audiencia: ¿Una respuesta educada implica mayor conocimiento?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Confundir alineación con ausencia de error.
+### 037 · Series temporales y forecasting
 
-Transición: En uso, el modelo vuelve a elegir el siguiente token.
+Objetivo: comprender Series temporales y forecasting y ubicarlo en la capa correcta del sistema de IA.
 
-### 65 · Generar es elegir y repetir
+Definición simple: Trabajan con datos ordenados en el tiempo.
 
-Objetivo: Mostrar distribución, selección, incorporación al contexto y nueva predicción.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Pregunta para la audiencia: ¿Qué ocurre si seleccionamos siempre el token más probable?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Tratar la distribución como una lista de hechos.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: El contexto usado durante inferencia no es memoria permanente.
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-### 66 · Contexto no es memoria permanente
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Objetivo: Separar mesa de trabajo, parámetros y memoria externa corporativa.
+Transición: Detección de anomalías.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Pregunta para la audiencia: ¿Dónde debería vivir una norma actualizable?
+### 038 · Detección de anomalías
 
-Riesgo de interpretación: Prometer que una conversación actualiza los pesos del modelo.
+Objetivo: comprender Detección de anomalías y ubicarlo en la capa correcta del sistema de IA.
 
-Transición: Esta arquitectura explica por qué el modelo puede alucinar.
+Definición simple: Identifica comportamientos alejados de lo normal.
 
-### 67 · Plausibilidad ≠ veracidad
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Vincular la alucinación con el objetivo de continuidad y presentar grounding, tools, citas, evals y revisión.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Qué afirmación exige fuente antes de actuar?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Afirmar que una sola técnica elimina alucinaciones.
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-Transición: Para aplicar criterio también debemos conocer el ecosistema.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-## 06 · Ecosistema
+Transición: Sistemas de recomendación.
 
-### 68 · El mercado se organiza por familias de trabajo
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Objetivo: Presentar familias actuales sin convertir la escena en un ranking: frontier, eficientes, open-weight, imagen, voz y agentes.
+### 039 · Sistemas de recomendación
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender Sistemas de recomendación y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Qué capacidad necesita realmente la tarea?
+Definición simple: Sugieren elementos relevantes según usuario, contenido o comportamiento.
 
-Riesgo de interpretación: Congelar una arquitectura a nombres que cambian cada mes.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: Veamos los principales ecosistemas como productos, no solo modelos.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Fuentes: Documentación oficial de OpenAI, Google, Anthropic, xAI y Meta; corte 21-07-2026.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-### 69 · ChatGPT, modelos, Codex y API son capas distintas
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Objetivo: Separar producto conversacional, familia de modelos, agente de código, herramientas y plataforma API.
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Pregunta para la audiencia: ¿Qué capa compra el usuario y cuál integra el desarrollador?
+Transición: Entrenamiento, validación y prueba.
 
-Riesgo de interpretación: Usar ChatGPT y GPT como sinónimos.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Transición: Google integra otra combinación de modelos, productividad y medios.
+### 040 · Entrenamiento, validación y prueba
 
-Fuentes: OpenAI Models y Model Guidance, consultados 21-07-2026.
+Objetivo: comprender Entrenamiento, validación y prueba y ubicarlo en la capa correcta del sistema de IA.
 
-### 70 · Gemini conecta modelos, Workspace, investigación y medios
+Definición simple: Entrenamiento ajusta, validación selecciona y prueba estima el rendimiento final con datos no vistos.
 
-Objetivo: Ubicar Gemini API, Workspace, NotebookLM, Deep Research, modelos de imagen y video como superficies con propósitos distintos.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Pregunta para la audiencia: ¿Qué ventaja aporta trabajar sobre documentos propios?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Asumir que una marca única implica el mismo modelo detrás.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: Anthropic prioriza otra combinación de agentes, contexto y empresa.
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-Fuentes: Google AI for Developers, Models, actualizado julio de 2026.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 71 · Claude combina conversación, código y trabajo agentivo
+Transición: Métricas de evaluación.
 
-Objetivo: Distinguir Claude como producto, modelos, Claude Code y despliegue empresarial.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 041 · Métricas de evaluación
 
-Pregunta para la audiencia: ¿Cuándo importa más contexto, latencia o autonomía?
+Objetivo: comprender Métricas de evaluación y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Convertir una fortaleza declarada por proveedor en evaluación universal.
+Definición simple: Una métrica convierte el desempeño en una señal; debe elegirse según el costo real de cada error.
 
-Transición: Otros productos cubren búsqueda, open-weight y copilotos.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Fuentes: Claude Platform Models Overview, consultado 21-07-2026.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-### 72 · Open-weight, búsqueda, copilotos y plataformas
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Clasificar xAI, Meta/Llama, Copilot y Perplexity por producto, despliegue, búsqueda y control.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
 
-Pregunta para la audiencia: ¿Necesitan un chatbot, un modelo o un sistema integrado?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Comparar productos completos solo con benchmarks del modelo.
+Transición: Neurona artificial.
 
-Transición: La elección correcta depende de la tarea.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-### 73 · No existe un ganador universal
+## 05 · Matemática de redes · I
 
-Objetivo: Comparar por investigación, código, documentos, privacidad, costo, latencia y tool use.
+### 042 · Neurona artificial
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender Neurona artificial y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Qué tres criterios pesan más en su proceso?
+Definición simple: Es una unidad matemática que recibe valores, los pondera y genera una salida.
 
-Riesgo de interpretación: Usar un benchmark agregado como decisión de compra.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: Un router puede automatizar parte de esta elección.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-### 74 · Cada tarea merece el modelo suficiente
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Mostrar clasificación de tarea y envío a modelo rápido, multimodal, razonador, local o especializado.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-Pregunta para la audiencia: ¿Qué tareas no necesitan el modelo más grande?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Optimizar costo sacrificando calidad crítica sin evals.
+Transición: Perceptrón.
 
-Transición: Elegido el modelo, la calidad depende de instrucciones y contexto.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-## 07 · Prompt y productividad
+### 043 · Perceptrón
 
-### 75 · Un prompt es una especificación operativa
+Objetivo: comprender Perceptrón y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Contrastar deseo ambiguo con objetivo, contexto, restricciones y verificación.
+Definición simple: Es uno de los primeros modelos de neurona artificial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Qué criterio permitiría rechazar una mala respuesta?
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Riesgo de interpretación: Confundir longitud con calidad.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: Las instrucciones también tienen jerarquía.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 76 · Las reglas superiores delimitan las inferiores
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-Objetivo: Explicar system, developer, user, assistant y tool como capas con prioridades y funciones.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Suma ponderada.
 
-Pregunta para la audiencia: ¿Qué ocurre si un documento intenta cambiar las reglas?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Mostrar la jerarquía como control perfecto contra ataques.
+### 044 · Suma ponderada
 
-Transición: Dentro de la capa del usuario, un prompt robusto tiene anatomía.
+Objetivo: comprender Suma ponderada y ubicarlo en la capa correcta del sistema de IA.
 
-### 77 · Objetivo + contexto + datos + tarea + criterio
+Definición simple: precio: peso 0.25; * plazo: 0.30; * experiencia: 0.25; * calidad: 0.20.
 
-Objetivo: Construir un prompt evaluable con objetivo, audiencia, datos, restricciones, formato y control de calidad.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Pregunta para la audiencia: ¿Qué dato evita una respuesta genérica?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Incluir proceso interno innecesario o datos sensibles.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: Los ejemplos pueden enseñar el patrón dentro del contexto.
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-### 78 · Zero-shot, one-shot y few-shot cambian la referencia
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Objetivo: Resolver la misma tarea sin ejemplo, con uno y con varios ejemplos contrastivos.
+Transición: Bias matemático.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Pregunta para la audiencia: ¿Qué ejemplo enseñaría mejor el estándar de calidad?
+### 045 · Bias matemático
 
-Riesgo de interpretación: Usar ejemplos inconsistentes o con errores.
+Objetivo: comprender Bias matemático y ubicarlo en la capa correcta del sistema de IA.
 
-Transición: El prompt es solo una pieza del contexto.
+Definición simple: Es un término que desplaza el umbral de activación.
 
-### 79 · El prompt es una pieza. El contexto es el sistema.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Integrar instrucciones, documentos, historial, memoria, herramientas, permisos y resultados intermedios.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Qué información debería excluirse del contexto?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Llenar la ventana sin priorizar relevancia.
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-Transición: Incluso con buen contexto, la generación puede variar.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 80 · Temperatura redistribuye opciones; no agrega verdad
+Transición: Función sigmoide.
 
-Objetivo: Comparar una distribución concentrada, equilibrada y abierta para informe técnico, ideación y copy.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 046 · Función sigmoide
 
-Pregunta para la audiencia: ¿Qué tarea necesita consistencia y cuál diversidad?
+Objetivo: comprender Función sigmoide y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Usar temperatura alta como sustituto de creatividad dirigida.
+Definición simple: La sigmoide transforma valores en un rango de cero a uno, útil para interpretar probabilidades binarias.
 
-Transición: La productividad emerge de un ciclo, no de una respuesta.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-### 81 · Capturar → organizar → generar → revisar → reutilizar
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Objetivo: Conectar Obsidian, fuentes, asistentes, plantillas y automatización como sistema acumulativo.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Pregunta para la audiencia: ¿Qué output de hoy puede convertirse en activo reutilizable?
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-Riesgo de interpretación: Automatizar contenido que nunca fue validado.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Transición: Diez prácticas concentran el mayor retorno.
+Transición: ReLU y GELU.
 
-### 82 · La calidad aumenta cuando separar, comparar y medir
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Objetivo: Agrupar diez técnicas en cinco pares: audiencia+objetivo, ejemplos+rubrics, generar+criticar, fuentes+archivos y plantilla+métrica.
+### 047 · ReLU y GELU
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender ReLU y GELU y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Qué par incorporarán primero?
+Definición simple: ReLU y GELU introducen no linealidad para que una red aprenda relaciones complejas.
 
-Riesgo de interpretación: Crear rituales complejos para tareas simples.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: El siguiente paso es convertir el trabajo en pipeline.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-## 08 · Sistemas y agentes
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-### 83 · Ingesta → transformación → modelo → verificación → entrega
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Objetivo: Mostrar entrada, contratos, procesamiento, evaluación, salida y monitoreo como cadena auditable.
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Pregunta para la audiencia: ¿En qué paso falla hoy su proceso?
+Transición: Perceptrón multicapa — MLP.
 
-Riesgo de interpretación: Poner el modelo en el centro y ocultar datos y controles.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Transición: El contrato de datos hace confiables las conexiones.
+### 048 · Perceptrón multicapa — MLP
 
-### 84 · Cada flecha necesita un formato verificable
+Objetivo: comprender Perceptrón multicapa — MLP y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Definir Extract, Transform, Load, schema, validación, error y owner con reportes diarios AEC.
+Definición simple: Un MLP encadena capas densas; cada una transforma la representación recibida.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Qué campo obligatorio suele faltar?
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Riesgo de interpretación: Confiar en texto libre cuando el proceso requiere estructura.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: Con datos preparados podemos recuperar evidencia.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 85 · Entregar el expediente antes de responder
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-Objetivo: Recorrer pregunta, embedding, búsqueda, fragmentos, contexto y respuesta con citas.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Deep Learning.
 
-Pregunta para la audiencia: ¿Qué documento vigente debería aparecer en el top-k?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Confundir retrieval con actualización de pesos.
+### 049 · Deep Learning
 
-Transición: La calidad depende de cómo se recupera.
+Objetivo: comprender Deep Learning y ubicarlo en la capa correcta del sistema de IA.
 
-### 86 · Chunking, metadata y reranking deciden la respuesta
+Definición simple: Es Machine Learning basado en redes profundas que aprenden representaciones jerárquicas.
 
-Objetivo: Explicar búsqueda léxica, semántica, híbrida, filtros y reranking con una tabla partida incorrectamente.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Pregunta para la audiencia: ¿Qué metadata evitaría mezclar versiones?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Culpar al LLM cuando el fragmento recuperado era incorrecto.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: RAG y fine-tuning resuelven problemas distintos.
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-### 87 · Prompt instruye. RAG informa. Fine-tuning especializa.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Objetivo: Comparar conocimiento dinámico, comportamiento estable e instrucción puntual.
+Transición: Forward Pass.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Pregunta para la audiencia: ¿Una norma cambiante debería ir a los pesos?
+### 050 · Forward Pass
 
-Riesgo de interpretación: Usar fine-tuning como base de datos confiable.
+Objetivo: comprender Forward Pass y ubicarlo en la capa correcta del sistema de IA.
 
-Transición: Con conocimiento y herramientas aparece el agente.
+Definición simple: Es el recorrido de los datos desde la entrada hasta la salida.
 
-### 88 · Objetivo + contexto + herramientas + estado + límites
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Distinguir agente de chatbot por capacidad de planificar, actuar, observar y continuar bajo políticas.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Qué herramienta necesita para cerrar la tarea?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Atribuir autonomía sin definir permisos ni stop criteria.
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-Transición: El bucle ReAct convierte intención en pasos.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-### 89 · Observar → razonar → actuar → evaluar
+Transición: Función de pérdida — Loss.
 
-Objetivo: Animar un ciclo de observación, acción estructurada, resultado y evaluación.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+### 051 · Función de pérdida — Loss
 
-Pregunta para la audiencia: ¿Qué evidencia permite continuar o detenerse?
+Objetivo: comprender Función de pérdida — Loss y ubicarlo en la capa correcta del sistema de IA.
 
-Riesgo de interpretación: Exponer razonamiento interno como requisito de auditoría.
+Definición simple: La función de pérdida cuantifica la distancia entre la predicción y el resultado esperado.
 
-Transición: MCP estandariza cómo se conectan herramientas.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-### 90 · Conectar herramientas amplía capacidad y superficie de riesgo
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Objetivo: Explicar host, cliente, servidor, herramientas y resultados; añadir permisos, presupuesto, timeout, logs y aprobación humana.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Pregunta para la audiencia: ¿Qué acción debe requerir aprobación explícita?
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
 
-Riesgo de interpretación: Presentar un protocolo como sustituto de gobernanza.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Transición: Ahora llevaremos el sistema al ciclo de vida AEC.
+Transición: Derivada y gradiente.
 
-## 09 · Aplicación AEC
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-### 91 · La IA cambia de función a lo largo del proyecto
+## 06 · Matemática de redes · II
 
-Objetivo: Mapear estrategia, diseño, ingeniería, preconstrucción, obra, entrega y operación con el tipo de IA adecuado.
+### 052 · Derivada y gradiente
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender Derivada y gradiente y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Dónde existe mejor combinación de dato, dolor y decisión?
+Definición simple: Una derivada indica cómo cambia una salida cuando cambia una entrada.
 
-Riesgo de interpretación: Buscar un único caso transversal para todas las etapas.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: Comencemos por diseño y preconstrucción.
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
 
-### 92 · Requisitos → alternativas → análisis → decisión
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Objetivo: Conectar análisis de sitio, requisitos, licitaciones, estimación y planificación con revisión humana.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
 
-Pregunta para la audiencia: ¿Qué alternativa puede generar la IA y qué criterio decide?
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Riesgo de interpretación: Confundir variedad de opciones con calidad de diseño.
+Transición: Descenso de gradiente.
 
-Transición: En documentación BIM, RAG aporta trazabilidad.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-### 93 · Pregunta → expediente vigente → respuesta citada
+### 053 · Descenso de gradiente
 
-Objetivo: Integrar BEP, EIR, normas, contratos y versiones en un flujo RAG con permisos.
+Objetivo: comprender Descenso de gradiente y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: El descenso de gradiente actualiza parámetros en la dirección que reduce la pérdida.
 
-Pregunta para la audiencia: ¿Qué fuente debe prevalecer si dos documentos contradicen?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Permitir respuestas sin versión ni ubicación exacta.
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
 
-Transición: Otros datos permiten anticipar retrasos y costos.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-### 94 · El modelo estima riesgo; el equipo decide la acción
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Objetivo: Mostrar inputs, probabilidad, umbral, acción preventiva y métrica de negocio.
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Pregunta para la audiencia: ¿Qué intervención cambia cuando el riesgo supera 0,60?
+Transición: Backpropagation.
 
-Riesgo de interpretación: Presentar predicción como certeza contractual.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Transición: La cámara añade otra fuente de evidencia.
+### 054 · Backpropagation
 
-### 95 · Detectar no es decidir
+Objetivo: comprender Backpropagation y ubicarlo en la capa correcta del sistema de IA.
 
-Objetivo: Distinguir clasificación, detección, segmentación y tracking; conectar evidencia con alerta y cierre.
+Definición simple: Calcula cuánto contribuyó cada parámetro al error.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Pregunta para la audiencia: ¿Qué falso positivo sería operacionalmente costoso?
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
 
-Riesgo de interpretación: Confundir bounding box con sistema de seguridad completo.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Transición: La generación visual resuelve otra clase de problema.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-### 96 · Diseño generativo optimiza; imagen generativa representa
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
 
-Objetivo: Separar búsqueda sobre variables y restricciones de producción visual condicionada.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Transición: Optimizadores.
 
-Pregunta para la audiencia: ¿El objetivo es mejorar desempeño o comunicar una opción?
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Riesgo de interpretación: Usar un render como resultado de optimización técnica.
+### 055 · Optimizadores
 
-Transición: Los agentes pueden conectar ambas capacidades con herramientas.
+Objetivo: comprender Optimizadores y ubicarlo en la capa correcta del sistema de IA.
 
-### 97 · Leer, consultar, ejecutar, verificar y registrar
+Definición simple: Definen cómo se actualizan los parámetros.
 
-Objetivo: Visualizar un agente que consulta BEP, ACC, base de datos, modelo y APIs antes de generar reporte y pedir aprobación.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
 
-Pregunta para la audiencia: ¿Qué acción sería irreversible?
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Riesgo de interpretación: Dar acceso amplio porque la demo funciona.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Transición: La implementación empieza por un problema y un baseline.
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
 
-### 98 · Problema → baseline → prototipo → evaluación → escala
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-Objetivo: Recorrer diez pasos agrupados: problema y baseline; datos y riesgo; prototipo y evals; integración y adopción; escala y monitoreo.
+Transición: Learning Rate.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Pregunta para la audiencia: ¿Cuál sería el baseline antes de automatizar?
+### 056 · Learning Rate
 
-Riesgo de interpretación: Medir éxito solo por uso o novedad.
+Objetivo: comprender Learning Rate y ubicarlo en la capa correcta del sistema de IA.
 
-Transición: El diplomado convierte este playbook en práctica y evidencia.
+Definición simple: Es el tamaño del paso de aprendizaje.
 
-### 99 · Aprender → practicar → demostrar → implementar
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Objetivo: Integrar casos reales, expertos, laboratorio, agente 24/7, WhatsApp, automatizaciones posclase, badges, XP, biblioteca, comunidad, evaluación y portafolio como un sistema.
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Pregunta para la audiencia: ¿Qué evidencia demostrará una habilidad al terminar?
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Riesgo de interpretación: Presentar beneficios como catálogo sin relación con aprendizaje.
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
 
-Transición: El cierre condensará la arquitectura completa.
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
 
-## Cierre
+Transición: Batch y epoch.
 
-### 100 · La ventaja es convertir conocimiento y contexto en un sistema que mejora
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
 
-Objetivo: Cerrar con cinco ideas: IA es el campo; ML aprende patrones; LLM predice tokens; contexto y evals crean utilidad; el valor aparece dentro de un proceso real.
+### 057 · Batch y epoch
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Objetivo: comprender Batch y epoch y ubicarlo en la capa correcta del sistema de IA.
 
-Pregunta para la audiencia: ¿Qué problema convertirán primero en un sistema medible?
+Definición simple: Un batch es el subconjunto procesado antes de actualizar; una epoch recorre el dataset completo.
 
-Riesgo de interpretación: Cerrar con una promesa abstracta sin siguiente acción.
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Transición: El recorrido continúa en los laboratorios y proyectos del diplomado.
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Overfitting.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 058 · Overfitting
+
+Objetivo: comprender Overfitting y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El modelo memoriza peculiaridades del entrenamiento y falla con datos nuevos.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Underfitting.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 059 · Underfitting
+
+Objetivo: comprender Underfitting y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El modelo es demasiado simple, tiene malas variables o no fue entrenado suficientemente.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Regularización y generalización.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 060 · Regularización y generalización
+
+Objetivo: comprender Regularización y generalización y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: La regularización evita que el modelo memorice en exceso.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Vanishing y Exploding Gradients.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 061 · Vanishing y Exploding Gradients
+
+Objetivo: comprender Vanishing y Exploding Gradients y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Gradientes demasiado pequeños detienen el aprendizaje; demasiado grandes vuelven inestable la actualización.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Inteligencia Artificial Generativa.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 07 · IA generativa y foundation models
+
+### 062 · Inteligencia Artificial Generativa
+
+Objetivo: comprender Inteligencia Artificial Generativa y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Aprende la distribución de los datos para producir contenido nuevo.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Foundation Model.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 063 · Foundation Model
+
+Objetivo: comprender Foundation Model y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Modelo entrenado a gran escala para servir como base de múltiples aplicaciones.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Frontier Model.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 064 · Frontier Model
+
+Objetivo: comprender Frontier Model y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Etiqueta industrial para modelos cercanos a la frontera disponible de capacidades.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Large Language Model — LLM.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 065 · Large Language Model — LLM
+
+Objetivo: comprender Large Language Model — LLM y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Modelo entrenado sobre grandes cantidades de lenguaje para predecir y generar secuencias de tokens.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Small Language Model — SLM.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 066 · Small Language Model — SLM
+
+Objetivo: comprender Small Language Model — SLM y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Modelo de lenguaje más pequeño y eficiente.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelo cerrado, open-weight y open source.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 067 · Modelo cerrado, open-weight y open source
+
+Objetivo: comprender Modelo cerrado, open-weight y open source y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Cerrado describe acceso restringido; open-weight publica pesos; open source requiere además licencias y componentes suficientes.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: GPT: Generative Pre-trained Transformer.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 068 · GPT: Generative Pre-trained Transformer
+
+Objetivo: comprender GPT: Generative Pre-trained Transformer y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Aprende primero conocimiento y patrones generales.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Pretraining.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 069 · Pretraining
+
+Objetivo: comprender Pretraining y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El modelo aprende inicialmente mediante grandes corpus y objetivos autosupervisados.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Post-training e Instruction Tuning.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 070 · Post-training e Instruction Tuning
+
+Objetivo: comprender Post-training e Instruction Tuning y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El post-training convierte un modelo base en un asistente que sigue instrucciones y formatos.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Alignment, RLHF y DPO.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 071 · Alignment, RLHF y DPO
+
+Objetivo: comprender Alignment, RLHF y DPO y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Alignment ajusta comportamiento a preferencias y políticas mediante feedback, comparaciones y optimización.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Token.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 08 · Tokens, Transformer y atención
+
+### 072 · Token
+
+Objetivo: comprender Token y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Unidad mínima con la que opera un modelo de lenguaje.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Tokenización.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 073 · Tokenización
+
+Objetivo: comprender Tokenización y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Proceso que convierte texto en tokens.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Vocabulario.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 074 · Vocabulario
+
+Objetivo: comprender Vocabulario y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Conjunto de tokens que conoce el tokenizador.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Embeddings.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 075 · Embeddings
+
+Objetivo: comprender Embeddings y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Vectores que representan significado o características.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Transformer.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 076 · Transformer
+
+Objetivo: comprender Transformer y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Arquitectura introducida en 2017 que utiliza atención en lugar de depender principalmente del procesamiento recurrente.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Attention.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 077 · Attention
+
+Objetivo: comprender Attention y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Mecanismo que pondera qué partes de la entrada son relevantes.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Self-Attention.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 078 · Self-Attention
+
+Objetivo: comprender Self-Attention y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Cada token observa los otros tokens de la secuencia para construir su significado contextual.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Query, Key y Value.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 079 · Query, Key y Value
+
+Objetivo: comprender Query, Key y Value y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Query: qué información busca. * Key: qué información ofrece. * Value: contenido que puede aportar.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Multi-Head Attention y posición.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 080 · Multi-Head Attention y posición
+
+Objetivo: comprender Multi-Head Attention y posición y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Varias cabezas atienden relaciones distintas; la información posicional conserva el orden de la secuencia.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Ventana de contexto y KV Cache.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 081 · Ventana de contexto y KV Cache
+
+Objetivo: comprender Ventana de contexto y KV Cache y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: La ventana limita los tokens visibles; KV Cache evita recalcular estados previos durante generación.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Logits.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 09 · Inferencia y razonamiento
+
+### 082 · Logits
+
+Objetivo: comprender Logits y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Son puntuaciones internas producidas para cada token candidato.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Softmax.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 083 · Softmax
+
+Objetivo: comprender Softmax y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Softmax transforma puntuaciones internas en una distribución de probabilidades.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Predicción del siguiente token.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 084 · Predicción del siguiente token
+
+Objetivo: comprender Predicción del siguiente token y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un LLM autoregresivo elige un token, lo agrega al contexto y repite el ciclo.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Decodificación, Temperature y Top-P.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 085 · Decodificación, Temperature y Top-P
+
+Objetivo: comprender Decodificación, Temperature y Top-P y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: La decodificación controla cómo se elige cada token; temperature y top-p equilibran estabilidad y diversidad.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Inferencia.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 086 · Inferencia
+
+Objetivo: comprender Inferencia y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Es usar un modelo entrenado sobre una entrada nueva.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Entrenamiento vs. inferencia.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 087 · Entrenamiento vs. inferencia
+
+Objetivo: comprender Entrenamiento vs. inferencia y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Entrenamiento modifica parámetros con grandes datos; inferencia usa parámetros ya aprendidos sobre entradas nuevas.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelos de razonamiento y Test-Time Compute.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 088 · Modelos de razonamiento y Test-Time Compute
+
+Objetivo: comprender Modelos de razonamiento y Test-Time Compute y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Los modelos de razonamiento dedican más cómputo durante inferencia para explorar, verificar y corregir.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: ¿La IA piensa?.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 089 · ¿La IA piensa?
+
+Objetivo: comprender ¿La IA piensa? y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: La IA puede ejecutar procesos que parecen razonamiento sin demostrar experiencia consciente o comprensión humana.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Mixture of Experts y Model Routing.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 090 · Mixture of Experts y Model Routing
+
+Objetivo: comprender Mixture of Experts y Model Routing y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: modelo económico: extracción; * modelo medio: redacción; * modelo avanzado: revisión; * modelo visual: imágenes; * modelo local: datos sensibles.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Latencia, throughput y TTFT.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 091 · Latencia, throughput y TTFT
+
+Objetivo: comprender Latencia, throughput y TTFT y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Latencia mide demora, throughput capacidad total y TTFT el tiempo hasta el primer token.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelo unimodal.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 10 · Multimodalidad y percepción
+
+### 092 · Modelo unimodal
+
+Objetivo: comprender Modelo unimodal y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Trabaja principalmente con una modalidad.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelo multimodal.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 093 · Modelo multimodal
+
+Objetivo: comprender Modelo multimodal y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: texto; * imagen; * voz; * video; * archivos; * interfaces; * datos estructurados.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Natural Language Processing — NLP.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 094 · Natural Language Processing — NLP
+
+Objetivo: comprender Natural Language Processing — NLP y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: clasificación; * resumen; * traducción; * extracción de entidades; * análisis de sentimiento; * respuesta a preguntas; * generación.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: OCR y Document AI.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 095 · OCR y Document AI
+
+Objetivo: comprender OCR y Document AI y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: OCR extrae texto visible; Document AI añade estructura, campos, tablas y relaciones.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Speech-to-Text — reconocimiento de voz.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 096 · Speech-to-Text — reconocimiento de voz
+
+Objetivo: comprender Speech-to-Text — reconocimiento de voz y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Speech-to-Text convierte voz en texto y debe manejar ruido, acentos, vocabulario y hablantes.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Text-to-Speech y agentes de voz.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 097 · Text-to-Speech y agentes de voz
+
+Objetivo: comprender Text-to-Speech y agentes de voz y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un agente de voz escucha, transcribe, razona, usa herramientas y responde de forma hablada.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Computer Vision.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 098 · Computer Vision
+
+Objetivo: comprender Computer Vision y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Computer Vision extrae información útil de imágenes o video para clasificar, localizar y medir.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Clasificación, detección, segmentación y tracking.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 099 · Clasificación, detección, segmentación y tracking
+
+Objetivo: comprender Clasificación, detección, segmentación y tracking y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Clasificación identifica, detección localiza, segmentación delimita píxeles y tracking sigue objetos en el tiempo.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelos de difusión y generación multimedia.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 100 · Modelos de difusión y generación multimedia
+
+Objetivo: comprender Modelos de difusión y generación multimedia y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Los modelos de difusión aprenden a revertir progresivamente un proceso de ruido.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Edge AI, sensores y sistemas de alertas.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 101 · Edge AI, sensores y sistemas de alertas
+
+Objetivo: comprender Edge AI, sensores y sistemas de alertas y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Edge AI ejecuta inferencia cerca del sensor para reducir demora, conectividad y exposición de datos.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Prompt Engineering.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 11 · Prompt, contexto, memoria y RAG
+
+### 102 · Prompt Engineering
+
+Objetivo: comprender Prompt Engineering y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Diseño sistemático de instrucciones para obtener resultados útiles y repetibles.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Anatomía de un prompt.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 103 · Anatomía de un prompt
+
+Objetivo: comprender Anatomía de un prompt y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un prompt robusto combina objetivo, contexto, datos, restricciones, formato, calidad y verificación.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: System Instruction.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 104 · System Instruction
+
+Objetivo: comprender System Instruction y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Es el contrato operativo del asistente.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Roles de mensajes.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 105 · Roles de mensajes
+
+Objetivo: comprender Roles de mensajes y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Los roles separan políticas, lógica de aplicación, solicitud, respuesta y resultados de herramientas.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Few-Shot Prompting.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 106 · Few-Shot Prompting
+
+Objetivo: comprender Few-Shot Prompting y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Es especialmente eficaz para:.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Structured Outputs.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 107 · Structured Outputs
+
+Objetivo: comprender Structured Outputs y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: json "nivel_riesgo": "alto", "responsable": "jefe_de_obra", "accion": "detener_actividad", "requiere_aprobacion": true.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Context Engineering.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 108 · Context Engineering
+
+Objetivo: comprender Context Engineering y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Context engineering diseña instrucciones, documentos, memoria, herramientas y estado disponibles para el modelo.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Memoria.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 109 · Memoria
+
+Objetivo: comprender Memoria y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: La memoria conserva estado útil en distintas escalas: trabajo, episodios, hechos, procedimientos y preferencias.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: RAG — Retrieval-Augmented Generation.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 110 · RAG — Retrieval-Augmented Generation
+
+Objetivo: comprender RAG — Retrieval-Augmented Generation y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Recupera información antes de generar.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Chunking, vector database, retrieval y reranking.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 111 · Chunking, vector database, retrieval y reranking
+
+Objetivo: comprender Chunking, vector database, retrieval y reranking y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Chunking divide, la base vectorial indexa, retrieval recupera y reranking prioriza la evidencia.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un asistente contractual recibe objetivo, contexto, fuentes, restricciones y formato verificable.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Diseñar la información que recibe el modelo y el formato que debe devolver.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Fine-Tuning.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 12 · Personalización y workspaces
+
+### 112 · Fine-Tuning
+
+Objetivo: comprender Fine-Tuning y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Ajusta parámetros del modelo con datos especializados.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: LoRA y PEFT.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 113 · LoRA y PEFT
+
+Objetivo: comprender LoRA y PEFT y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Familia de métodos que modifica una fracción reducida de parámetros.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: RAG vs. Fine-Tuning.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 114 · RAG vs. Fine-Tuning
+
+Objetivo: comprender RAG vs. Fine-Tuning y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: RAG actualiza conocimiento y muestra fuentes; fine-tuning cambia patrones de comportamiento de forma más estable.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: GPT personalizado.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 115 · GPT personalizado
+
+Objetivo: comprender GPT personalizado y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un GPT personalizado empaqueta instrucciones, conocimiento y acciones reutilizables dentro de ChatGPT.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Gem de Gemini.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 116 · Gem de Gemini
+
+Objetivo: comprender Gem de Gemini y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un Gem configura un especialista reutilizable en Gemini con instrucciones y contexto propio.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Proyectos y límites de memoria.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 117 · Proyectos y límites de memoria
+
+Objetivo: comprender Proyectos y límites de memoria y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un proyecto agrupa conversaciones, archivos e instrucciones; su memoria conserva solo lo que el producto admite.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Canvas.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 118 · Canvas
+
+Objetivo: comprender Canvas y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Canvas es un espacio de edición iterativa donde texto o código se revisan con asistencia contextual.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Chatbot.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 119 · Chatbot
+
+Objetivo: comprender Chatbot y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un chatbot ofrece una interfaz conversacional para responder preguntas.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Asistente.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 120 · Asistente
+
+Objetivo: comprender Asistente y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un asistente añade contexto, personalización y herramientas a la conversación.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Agente y workspace agéntico.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 121 · Agente y workspace agéntico
+
+Objetivo: comprender Agente y workspace agéntico y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un agente persigue objetivos mediante acciones; un workspace agéntico organiza contexto, herramientas y evidencia alrededor del trabajo.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workspace reutiliza instrucciones y documentos; RAG mantiene el conocimiento actualizado.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir la adaptación mínima que vuelva el comportamiento repetible.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Anatomía de un agente.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 13 · Arquitectura de agentes
+
+### 122 · Anatomía de un agente
+
+Objetivo: comprender Anatomía de un agente y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un agente necesita objetivo, modelo, estado, plan, herramientas, memoria, políticas, verificación y condición de finalización.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Objetivo, estado y plan.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 123 · Objetivo, estado y plan
+
+Objetivo: comprender Objetivo, estado y plan y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Objetivo define el resultado, estado registra lo ocurrido y plan ordena lo que falta.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Agent Loop.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 124 · Agent Loop
+
+Objetivo: comprender Agent Loop y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El agent loop observa, interpreta, planifica, actúa, verifica y corrige hasta terminar.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Tool Use y Function Calling.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 125 · Tool Use y Function Calling
+
+Objetivo: comprender Tool Use y Function Calling y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Function calling permite que el modelo seleccione una herramienta y produzca argumentos estructurados y validables.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Computer Use.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 126 · Computer Use
+
+Objetivo: comprender Computer Use y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Computer use permite que un agente opere interfaces visuales mediante percepción y acciones de cursor o teclado.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Skills.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 127 · Skills
+
+Objetivo: comprender Skills y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Una skill encapsula conocimiento, procedimiento y criterios para ejecutar una capacidad de forma reutilizable.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: MCP — Model Context Protocol.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 128 · MCP — Model Context Protocol
+
+Objetivo: comprender MCP — Model Context Protocol y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: MCP estandariza la conexión entre modelos, datos, herramientas y recursos externos.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Agente orquestador.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 129 · Agente orquestador
+
+Objetivo: comprender Agente orquestador y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un orquestador clasifica, delega, coordina dependencias, resuelve contradicciones y consolida resultados.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Sistema multiagente y Agent Swarm.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 130 · Sistema multiagente y Agent Swarm
+
+Objetivo: comprender Sistema multiagente y Agent Swarm y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un sistema multiagente distribuye trabajo entre agentes especializados y necesita coordinación y verificación.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Workflow determinista vs. workflow agéntico.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 131 · Workflow determinista vs. workflow agéntico
+
+Objetivo: comprender Workflow determinista vs. workflow agéntico y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Un workflow determinista fija pasos; uno agéntico elige dinámicamente acciones dentro de límites.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un agente consulta el cronograma, usa herramientas, valida cambios y solicita aprobación crítica.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Pasar de responder a observar, planificar, actuar, verificar y terminar.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: API.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 14 · Arquitectura de aplicaciones
+
+### 132 · API
+
+Objetivo: comprender API y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Contrato mediante el cual dos sistemas intercambian información.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Webhook y arquitectura por eventos.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 133 · Webhook y arquitectura por eventos
+
+Objetivo: comprender Webhook y arquitectura por eventos y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: nuevo correo; * alerta visual; * nuevo lead; * pago; * archivo cargado; * cambio en base de datos.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Python.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 134 · Python
+
+Objetivo: comprender Python y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Lenguaje central para IA por su ecosistema.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: HTML, CSS y JavaScript.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 135 · HTML, CSS y JavaScript
+
+Objetivo: comprender HTML, CSS y JavaScript y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: HTML estructura, CSS presenta y JavaScript controla interacción; juntos convierten capacidades de IA en una experiencia web.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: UX/UI para IA.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 136 · UX/UI para IA
+
+Objetivo: comprender UX/UI para IA y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: La UX de IA debe revelar estado, fuentes, confianza, acciones, errores y posibilidad de corrección.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Frontend.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 137 · Frontend
+
+Objetivo: comprender Frontend y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El frontend captura datos, comunica estado y convierte resultados del sistema en decisiones comprensibles.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Backend.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 138 · Backend
+
+Objetivo: comprender Backend y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El backend concentra lógica, autenticación, APIs, seguridad, agentes, colas y secretos.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Base de datos y base vectorial.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 139 · Base de datos y base vectorial
+
+Objetivo: comprender Base de datos y base vectorial y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: La base relacional guarda hechos y relaciones; la vectorial indexa representaciones para búsqueda semántica.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Supabase.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 140 · Supabase
+
+Objetivo: comprender Supabase y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Supabase reúne PostgreSQL, autenticación, archivos, tiempo real, funciones y búsqueda vectorial.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Arquitectura y Mermaid.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 141 · Arquitectura y Mermaid
+
+Objetivo: comprender Arquitectura y Mermaid y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: La arquitectura define componentes y contratos; Mermaid permite documentarlos como texto versionable.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Una app conecta interfaz, API, datos, modelo, permisos, observabilidad y fallback humano.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir capacidades de modelo en un producto seguro, trazable y usable.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: n8n.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 15 · Automatización, código y despliegue
+
+### 142 · n8n
+
+Objetivo: comprender n8n y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: n8n conecta eventos, APIs, modelos, agentes, datos y aprobaciones mediante workflows visuales.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Power Automate y Copilot Studio.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 143 · Power Automate y Copilot Studio
+
+Objetivo: comprender Power Automate y Copilot Studio y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Power Automate automatiza Microsoft 365; Copilot Studio permite construir asistentes y agentes empresariales.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Google Apps Script.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 144 · Google Apps Script
+
+Objetivo: comprender Google Apps Script y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Apps Script automatiza Google Workspace mediante JavaScript y servicios integrados.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Git y GitHub.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 145 · Git y GitHub
+
+Objetivo: comprender Git y GitHub y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Git versiona cambios; GitHub añade colaboración, revisión, automatización y trazabilidad.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: VS Code y GitHub Copilot.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 146 · VS Code y GitHub Copilot
+
+Objetivo: comprender VS Code y GitHub Copilot y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: VS Code integra edición y terminal; Copilot asiste la planificación y modificación de código.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Claude Code.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 147 · Claude Code
+
+Objetivo: comprender Claude Code y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Claude Code es un agente de programación que trabaja sobre repositorios y terminal.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Codex.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 148 · Codex
+
+Objetivo: comprender Codex y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Codex es un agente de software de OpenAI que puede inspeccionar, modificar, probar y entregar cambios.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Obsidian como sistema de contexto.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 149 · Obsidian como sistema de contexto
+
+Objetivo: comprender Obsidian como sistema de contexto y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Obsidian puede operar como sistema de contexto enlazado, trazable y reutilizable para humanos y agentes.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Despliegue, Vercel, serverless y contenedores.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 150 · Despliegue, Vercel, serverless y contenedores
+
+Objetivo: comprender Despliegue, Vercel, serverless y contenedores y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El despliegue empaqueta una aplicación para operar; serverless y contenedores ofrecen distintos controles de ejecución.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: CI/CD, pruebas, evals y observabilidad.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 151 · CI/CD, pruebas, evals y observabilidad
+
+Objetivo: comprender CI/CD, pruebas, evals y observabilidad y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: CI/CD automatiza entrega; pruebas y evals verifican comportamiento; observabilidad muestra qué ocurrió.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un workflow toma evidencia de obra, ejecuta validaciones, versiona cambios y despliega con pruebas.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Integrar herramientas, repositorios y operaciones para entregar valor sostenido.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Economía de tokens.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## 16 · Economía, estrategia y gobernanza
+
+### 152 · Economía de tokens
+
+Objetivo: comprender Economía de tokens y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El costo de IA depende de tokens, contexto, razonamiento, herramientas, reintentos, almacenamiento y operación.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un caso de IA se aprueba cuando el beneficio medible supera TCO, riesgo y costo de supervisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: TCO y costo por resultado.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 153 · TCO y costo por resultado
+
+Objetivo: comprender TCO y costo por resultado y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El TCO incluye desarrollo, APIs, infraestructura, personas, revisión, fallos, seguridad y mantenimiento.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un caso de IA se aprueba cuando el beneficio medible supera TCO, riesgo y costo de supervisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: ROI de IA.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 154 · ROI de IA
+
+Objetivo: comprender ROI de IA y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El ROI compara beneficio generado con inversión total y debe medirse por resultado, no por número de prompts.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: pasar de ocho horas a dos horas por reporte no significa seis horas de ahorro real si todavía se necesitan cuatro horas de revisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: AI First.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 155 · AI First
+
+Objetivo: comprender AI First y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: AI First revisa primero cómo la IA puede mejorar o rediseñar un proceso.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un caso de IA se aprueba cuando el beneficio medible supera TCO, riesgo y costo de supervisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: AI Native.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 156 · AI Native
+
+Objetivo: comprender AI Native y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: AI Native describe un producto o empresa concebido desde el origen alrededor de capacidades de IA.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un caso de IA se aprueba cuando el beneficio medible supera TCO, riesgo y costo de supervisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Alucinaciones y grounding.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 157 · Alucinaciones y grounding
+
+Objetivo: comprender Alucinaciones y grounding y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Una alucinación es una respuesta plausible sin respaldo; grounding la ancla en evidencia verificable.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un caso de IA se aprueba cuando el beneficio medible supera TCO, riesgo y costo de supervisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Sesgo y equidad.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 158 · Sesgo y equidad
+
+Objetivo: comprender Sesgo y equidad y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: El sesgo aparece cuando datos, objetivos o decisiones producen resultados sistemáticamente injustos.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un caso de IA se aprueba cuando el beneficio medible supera TCO, riesgo y costo de supervisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Privacidad, seguridad y ética.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 159 · Privacidad, seguridad y ética
+
+Objetivo: comprender Privacidad, seguridad y ética y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Privacidad, seguridad y ética limitan qué datos usar, cómo protegerlos y qué decisiones delegar.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un caso de IA se aprueba cuando el beneficio medible supera TCO, riesgo y costo de supervisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Gobernanza, explicabilidad y auditoría.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 160 · Gobernanza, explicabilidad y auditoría
+
+Objetivo: comprender Gobernanza, explicabilidad y auditoría y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Gobernanza asigna responsables, niveles de riesgo, evaluaciones, documentación, incidentes y retiro.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un caso de IA se aprueba cuando el beneficio medible supera TCO, riesgo y costo de supervisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Benchmarking, madurez y ventaja compuesta.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+### 161 · Benchmarking, madurez y ventaja compuesta
+
+Objetivo: comprender Benchmarking, madurez y ventaja compuesta y ubicarlo en la capa correcta del sistema de IA.
+
+Definición simple: Benchmarking compara capacidades; la madurez integra procesos; la ventaja compuesta acumula datos, aprendizaje y distribución.
+
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
+
+Ejemplo AEC: Un caso de IA se aprueba cuando el beneficio medible supera TCO, riesgo y costo de supervisión.
+
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Decidir qué escalar con métricas, responsables, controles y retorno.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: síntesis y aplicación.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+## Síntesis
+
+### 162 · El modelo no es el producto. El sistema completo crea el resultado.
+
+Objetivo: consolidar el mapa de 160 conceptos en una regla de diseño aplicable.
+
+Qué señalar: el valor aparece cuando datos, modelo, contexto, herramientas, evaluación, operación y criterio humano forman un sistema.
+
+Pregunta para la audiencia: ¿Qué sistema concreto rediseñarán primero?
+
+Riesgo de interpretación: terminar con comprensión conceptual sin seleccionar una decisión o proceso medible.
+
+Transición: pasar del mapa a un caso AEC con owner, métrica, evidencia y control.

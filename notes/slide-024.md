@@ -1,11 +1,23 @@
-# Slide 024 · Aprender con respuestas conocidas
+# Slide 024 · Feature — característica
 
-Objetivo: Separar regresión y clasificación como dos salidas supervisadas: valor continuo o categoría.
+Objetivo: comprender Feature — característica y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: avance planificado; * avance real; * productividad; * clima; * restricciones; * personal; * entregas pendientes.
 
-Pregunta para la audiencia: ¿Costo probable o riesgo alto/bajo: cuál necesita el proceso?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Pensar que supervisado significa supervisión humana durante cada predicción.
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-Transición: Primero ajustaremos una línea.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Label — etiqueta.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

@@ -1,16 +1,23 @@
-# Slide 068 · El mercado se organiza por familias de trabajo
+# Slide 068 · GPT: Generative Pre-trained Transformer
 
-Objetivo: Presentar familias actuales sin convertir la escena en un ranking: frontier, eficientes, open-weight, imagen, voz y agentes.
+Objetivo: comprender GPT: Generative Pre-trained Transformer y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Aprende primero conocimiento y patrones generales.
 
-Pregunta para la audiencia: ¿Qué capacidad necesita realmente la tarea?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Congelar una arquitectura a nombres que cambian cada mes.
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
 
-Transición: Veamos los principales ecosistemas como productos, no solo modelos.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: Documentación oficial de OpenAI, Google, Anthropic, xAI y Meta; corte 21-07-2026.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuente visible: Fuentes oficiales de proveedores · corte 21-07-2026
-https://developers.openai.com/api/docs/models/all
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Pretraining.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

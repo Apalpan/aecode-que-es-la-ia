@@ -198,13 +198,36 @@ try {
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false, hasTouch: false })
   await page.goto({ url: `${baseUrl}#/ia/1`, timeout: 15_000 })
   await waitFor('.mc-deck')
-  assert.match(await page.evaluate(() => document.querySelector('.mc-canvas')?.getAttribute('aria-label') ?? ''), /1 de 100:/)
+  assert.match(await page.evaluate(() => document.querySelector('.mc-canvas')?.getAttribute('aria-label') ?? ''), /1 de 162:/)
   await screenshot('08-deck-preservado')
+  await clickAria('Siguiente')
+  assert.match(await page.evaluate(() => document.querySelector('.mc-canvas')?.getAttribute('aria-label') ?? ''), /2 de 162: Inteligencia Artificial/)
+  await page.evaluate(() => {
+    const button = document.querySelector('.mc-count')
+    if (!(button instanceof HTMLButtonElement)) throw new Error('No existe el índice de masterclass.')
+    button.click()
+  })
+  await waitFor('.mc-overview-panel')
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.mc-modules button').length), 16)
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.mc-layer-filters button').length), 5)
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.mc-index-list li').length), 162)
+  await page.evaluate(() => {
+    const input = document.querySelector('.mc-overview-head input')
+    if (!(input instanceof HTMLInputElement)) throw new Error('No existe búsqueda del índice.')
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+    setter?.call(input, 'RAG')
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await delay()
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.mc-index-list li').length > 0), true)
+  await screenshot('08b-masterclass-overview')
+  await clickAria('Cerrar índice')
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.mc-overview'))), false)
 
   const severeLogs = browserLogs.filter((log) => ['error', 'fatal'].includes(log.level))
   assert.deepEqual(severeLogs, [])
 
-  console.log('QA web OK · temas, impresión, práctica, error, no sé, persistencia, resultados, aula 16:9, 320/375/tablet, reduced motion, datos corruptos y deck existente.')
+  console.log('QA web OK · laboratorio completo + masterclass 162 escenas, 16 bloques, búsqueda y navegación.')
 } finally {
   await page.close().catch(() => undefined)
   await browser.close({ silent: true }).catch(() => undefined)

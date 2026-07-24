@@ -1,7 +1,8 @@
 /* The shared web/video renderer receives a preloaded local logo URL. */
 /* eslint-disable @remotion/warn-native-media-tag */
 import type { CSSProperties, ReactNode } from 'react'
-import type { Accent, MasterclassSlide } from './data'
+import { Interactive } from 'remotion'
+import { KNOWLEDGE_LAYERS, type Accent, type KnowledgeLayer, type MasterclassSlide } from './data'
 
 const C = {
   bg: '#F7F7FA', paper: '#FFFFFF', ink: '#202231', muted: '#62677D', faint: '#A4A8B8',
@@ -457,13 +458,191 @@ function Visual({ slide, p }: { slide:MasterclassSlide; p:number }) {
   }
 }
 
-export function MasterclassScene({ slide, progress, index, total, logoSrc }: { slide:MasterclassSlide; progress:number; index:number; total:number; logoSrc:string }) {
-  const p=clamp(progress)
+function StudioRegion({ children, enabled, name, style }: {
+  children: ReactNode
+  enabled: boolean
+  name: string
+  style: CSSProperties
+}) {
+  if (enabled) return <Interactive.Div name={name} style={style}>{children}</Interactive.Div>
+  return <div style={style}>{children}</div>
+}
+
+const layerOrder: KnowledgeLayer[] = ['principle', 'pattern', 'architecture', 'product']
+
+function LayerLegend({ active, p }: { active?: KnowledgeLayer; p: number }) {
+  return <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+    {layerOrder.map((layer, index) => {
+      const meta = KNOWLEDGE_LAYERS[layer]
+      const activeLayer = layer === active
+      const t = tone[meta.accent]
+      return <div key={layer} style={{
+        minWidth: activeLayer ? 150 : 12,
+        height: 32,
+        padding: activeLayer ? '0 13px' : 0,
+        display: 'grid',
+        placeItems: 'center',
+        borderRadius: 999,
+        overflow: 'hidden',
+        background: activeLayer ? t.soft : C.line,
+        border: `1px solid ${activeLayer ? `${t.main}55` : 'transparent'}`,
+        color: t.main,
+        fontSize: 13,
+        fontWeight: 900,
+        letterSpacing: '.08em',
+        textTransform: 'uppercase',
+        opacity: phase(p, .04 + index * .035, .35 + index * .035),
+      }}>{activeLayer ? meta.short : ''}</div>
+    })}
+  </div>
+}
+
+function BlockProgress({ blockNumber = 1, p }: { blockNumber?: number; p: number }) {
+  return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(16, 1fr)', gap: 5, width: 470 }}>
+    {Array.from({ length: 16 }, (_, index) => {
+      const current = index + 1 === blockNumber
+      const passed = index + 1 < blockNumber
+      return <span key={index} style={{
+        height: current ? 7 : 4,
+        alignSelf: 'center',
+        borderRadius: 8,
+        background: current ? C.violet : passed ? `${C.violet}55` : C.line,
+        transformOrigin: 'left',
+        transform: `scaleX(${phase(p, .02 + index * .012, .25 + index * .012)})`,
+      }} />
+    })}
+  </div>
+}
+
+function InsightRail({ slide, p }: { slide: MasterclassSlide; p: number }) {
+  const t = tone[slide.accent ?? 'violet']
+  const cards = [
+    { label: 'Criterio de decisión', value: slide.criterion ?? 'Ubica el concepto en la capa correcta antes de elegir una herramienta.' },
+    { label: 'Aplicación AEC', value: slide.aecExample ?? 'Conecta entrada, transformación, resultado y responsable humano.' },
+  ]
+  return <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, height: '100%' }}>
+    {cards.map((card, index) => <div key={card.label} style={{
+      position: 'relative',
+      padding: '21px 26px 20px 30px',
+      borderRadius: 22,
+      overflow: 'hidden',
+      background: index === 0 ? 'rgba(255,255,255,.94)' : t.soft,
+      border: `1px solid ${index === 0 ? C.line : `${t.main}38`}`,
+      boxShadow: '0 16px 40px rgba(32,34,49,.06)',
+      ...enter(p, .52 + index * .08),
+    }}>
+      <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 5, background: index === 0 ? C.ink : t.main }} />
+      <span style={{ display: 'block', color: index === 0 ? C.muted : t.main, fontSize: 13, fontWeight: 950, letterSpacing: '.13em', textTransform: 'uppercase' }}>{card.label}</span>
+      <p style={{ margin: '9px 0 0', color: C.ink, fontSize: 19, lineHeight: 1.34, fontWeight: 720 }}>{card.value}</p>
+    </div>)}
+  </div>
+}
+
+function CoverMap({ p }: { p: number }) {
+  const layers: Array<{ name: string; detail: string; accent: Accent }> = [
+    { name: 'Principios', detail: 'por qué funciona', accent: 'violet' },
+    { name: 'Patrones', detail: 'cómo resolverlo', accent: 'blue' },
+    { name: 'Arquitectura', detail: 'cómo confiar', accent: 'green' },
+    { name: 'Productos', detail: 'con qué ejecutarlo', accent: 'amber' },
+  ]
+  return <div style={{ position: 'relative', width: 650, height: 670 }}>
+    <SystemOrb p={p} />
+    {layers.map((layer, index) => {
+      const t = tone[layer.accent]
+      return <div key={layer.name} style={{
+        position: 'absolute',
+        left: index % 2 === 0 ? 2 : 386,
+        top: index < 2 ? 22 : 570,
+        width: 258,
+        padding: '18px 20px',
+        borderRadius: 20,
+        background: 'rgba(255,255,255,.92)',
+        border: `1px solid ${t.main}42`,
+        boxShadow: '0 18px 45px rgba(32,34,49,.08)',
+        ...enter(p, .32 + index * .07),
+      }}>
+        <strong style={{ display: 'block', color: t.main, fontSize: 21 }}>{layer.name}</strong>
+        <span style={{ display: 'block', marginTop: 5, color: C.muted, fontSize: 15, fontWeight: 700 }}>{layer.detail}</span>
+      </div>
+    })}
+  </div>
+}
+
+export function MasterclassScene({
+  slide,
+  progress,
+  index,
+  total,
+  logoSrc,
+  studioInteractive = false,
+  showLayerRail = true,
+  showSource = true,
+  motionScale = 1,
+}: {
+  slide: MasterclassSlide
+  progress: number
+  index: number
+  total: number
+  logoSrc: string
+  studioInteractive?: boolean
+  showLayerRail?: boolean
+  showSource?: boolean
+  motionScale?: number
+}) {
+  const p=clamp(progress * motionScale)
   const t=tone[slide.accent??'violet']
   if(slide.visual==='divider') return <div style={shellStyle}><Backdrop p={p} accent={slide.accent}/><Divider slide={slide} p={p}/></div>
-  if(slide.visual==='cover') return <div style={shellStyle}><Backdrop p={p} accent="violet"/><img src={logoSrc} alt="AECODE" style={{position:'absolute',left:90,top:70,width:210,height:'auto',...enter(p,.02)}}/><div style={{position:'absolute',left:90,top:245,width:1080,...enter(p,.08)}}><div style={{color:C.violet,fontSize:24,fontWeight:850,letterSpacing:'.16em',textTransform:'uppercase'}}>{slide.eyebrow}</div><h1 style={{margin:'30px 0 0',fontSize:108,lineHeight:.93,letterSpacing:'-.068em',fontWeight:770,color:C.ink}}>De patrones<br/><span style={{background:`linear-gradient(90deg,${C.violet},${C.blue},${C.green})`,WebkitBackgroundClip:'text',color:'transparent'}}>a sistemas que actúan.</span></h1><p style={{width:900,marginTop:38,fontSize:29,lineHeight:1.42,color:C.muted,fontWeight:620}}>{slide.lead}</p></div><div style={{position:'absolute',right:85,top:145,width:590,height:720}}><SystemOrb p={p}/></div></div>
-  if(slide.visual==='closing') return <div style={shellStyle}><Backdrop p={p} accent="violet"/><img src={logoSrc} alt="AECODE" style={{position:'absolute',left:90,top:70,width:210,height:'auto',...enter(p,.02)}}/><div style={{position:'absolute',inset:'150px 100px 110px',display:'grid',placeItems:'center',textAlign:'center',...enter(p,.08)}}><div><span style={{color:C.violet,fontSize:24,fontWeight:850,letterSpacing:'.16em'}}>LA IDEA CENTRAL</span><h1 style={{maxWidth:1450,margin:'28px auto 0',fontSize:91,lineHeight:1.02,letterSpacing:'-.055em',fontWeight:760,color:C.ink}}>{slide.title}</h1><p style={{maxWidth:1180,margin:'38px auto 0',fontSize:31,lineHeight:1.45,color:C.muted,fontWeight:640}}>{slide.lead}</p><span style={{display:'block',width:180,height:6,borderRadius:9,margin:'50px auto 0',background:`linear-gradient(90deg,${C.violet},${C.blue},${C.green})`,transform:`scaleX(${phase(p,.55,.9)})`}}/></div></div></div>
-  return <div style={shellStyle}><Backdrop p={p} accent={slide.accent}/><img src={logoSrc} alt="AECODE" style={{position:'absolute',left:82,top:62,width:170,height:'auto',opacity:.96}}/><div style={{position:'absolute',right:86,top:68,color:C.faint,fontSize:18,fontWeight:850,letterSpacing:'.12em'}}>{String(index+1).padStart(2,'0')} / {String(total).padStart(2,'0')}</div><div style={{position:'absolute',left:86,right:86,top:142,bottom:72}}><div style={enter(p,.01)}><div style={{color:t.main,fontSize:20,fontWeight:900,letterSpacing:'.15em',textTransform:'uppercase'}}>{slide.eyebrow} · {slide.module}</div><h1 style={{maxWidth:1540,margin:'16px 0 0',fontSize:70,lineHeight:1.02,letterSpacing:'-.052em',fontWeight:760,color:C.ink,textWrap:'balance'}}>{slide.title}</h1>{slide.lead&&<p style={{maxWidth:1250,marginTop:16,fontSize:25,lineHeight:1.38,color:C.muted,fontWeight:620}}>{slide.lead}</p>}</div><div style={{position:'absolute',left:0,right:0,top:235,bottom:0}}><Visual slide={slide} p={p}/></div></div>{slide.source&&<div style={{position:'absolute',left:86,bottom:34,maxWidth:1460,color:C.faint,fontSize:15,fontWeight:680}}>Fuente: {slide.source}</div>}</div>
+  if(slide.visual==='cover') return <div style={shellStyle}>
+    <Backdrop p={p} accent="violet"/>
+    <StudioRegion enabled={studioInteractive} name="Portada · Marca" style={{position:'absolute',left:90,top:68,width:220,height:74,...enter(p,.02)}}>
+      <img src={logoSrc} alt="AECODE" style={{width:210,height:'auto'}}/>
+    </StudioRegion>
+    <StudioRegion enabled={studioInteractive} name="Portada · Título y promesa" style={{position:'absolute',left:90,top:214,width:1050,...enter(p,.08)}}>
+      <div style={{color:C.violet,fontSize:23,fontWeight:900,letterSpacing:'.17em',textTransform:'uppercase'}}>{slide.eyebrow}</div>
+      <h1 style={{margin:'28px 0 0',fontSize:103,lineHeight:.92,letterSpacing:'-.066em',fontWeight:780,color:C.ink}}>Mapa maestro<br/><span style={{background:`linear-gradient(90deg,${C.violet},${C.blue},${C.green})`,WebkitBackgroundClip:'text',color:'transparent'}}>de IA moderna.</span></h1>
+      <p style={{width:930,marginTop:36,fontSize:29,lineHeight:1.42,color:C.muted,fontWeight:650}}>{slide.lead}</p>
+      <div style={{display:'flex',gap:12,marginTop:34}}>{['160 conceptos','16 bloques','4 capas'].map((item, itemIndex)=><span key={item} style={{padding:'12px 16px',borderRadius:999,background:itemIndex===0?C.ink:C.paper,color:itemIndex===0?'#fff':C.violet,border:`1px solid ${itemIndex===0?C.ink:C.line}`,fontSize:16,fontWeight:900,...enter(p,.38+itemIndex*.06)}}>{item}</span>)}</div>
+    </StudioRegion>
+    <StudioRegion enabled={studioInteractive} name="Portada · Mapa de cuatro capas" style={{position:'absolute',right:86,top:144,width:650,height:680}}>
+      <CoverMap p={p}/>
+    </StudioRegion>
+    <div style={{position:'absolute',left:90,right:90,bottom:54,display:'flex',alignItems:'center',gap:22,color:C.faint,fontSize:15,fontWeight:800,letterSpacing:'.08em'}}><span>PRINCIPIOS</span><i style={{flex:1,height:1,background:C.line}}/><span>PATRONES</span><i style={{flex:1,height:1,background:C.line}}/><span>ARQUITECTURA</span><i style={{flex:1,height:1,background:C.line}}/><span>PRODUCTOS</span></div>
+  </div>
+  if(slide.visual==='closing') return <div style={shellStyle}>
+    <Backdrop p={p} accent="violet"/>
+    <StudioRegion enabled={studioInteractive} name="Cierre · Marca" style={{position:'absolute',left:90,top:70,width:220,height:74,...enter(p,.02)}}><img src={logoSrc} alt="AECODE" style={{width:210,height:'auto'}}/></StudioRegion>
+    <StudioRegion enabled={studioInteractive} name="Cierre · Tesis" style={{position:'absolute',inset:'145px 100px 130px',display:'grid',placeItems:'center',textAlign:'center',...enter(p,.08)}}>
+      <div>
+        <span style={{color:C.violet,fontSize:23,fontWeight:900,letterSpacing:'.17em'}}>LA IDEA CENTRAL</span>
+        <h1 style={{maxWidth:1480,margin:'30px auto 0',fontSize:88,lineHeight:1.02,letterSpacing:'-.055em',fontWeight:770,color:C.ink}}>{slide.title}</h1>
+        <p style={{maxWidth:1260,margin:'38px auto 0',fontSize:31,lineHeight:1.45,color:C.muted,fontWeight:650}}>{slide.lead}</p>
+        <div style={{display:'flex',justifyContent:'center',gap:11,marginTop:48}}>{layerOrder.map((layer, layerIndex)=>{const meta=KNOWLEDGE_LAYERS[layer];const layerTone=tone[meta.accent];return <span key={layer} style={{padding:'13px 18px',borderRadius:999,background:layerTone.soft,color:layerTone.main,border:`1px solid ${layerTone.main}36`,fontSize:16,fontWeight:900,...enter(p,.42+layerIndex*.07)}}>{meta.short}</span>})}</div>
+        <span style={{display:'block',width:200,height:6,borderRadius:9,margin:'48px auto 0',background:`linear-gradient(90deg,${C.violet},${C.blue},${C.green})`,transform:`scaleX(${phase(p,.62,.94)})`}}/>
+      </div>
+    </StudioRegion>
+  </div>
+  return <div style={shellStyle}>
+    <Backdrop p={p} accent={slide.accent}/>
+    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Marca`} style={{position:'absolute',left:82,top:54,width:176,height:62}}>
+      <img src={logoSrc} alt="AECODE" style={{width:170,height:'auto',opacity:.96}}/>
+    </StudioRegion>
+    <div style={{position:'absolute',left:304,top:73}}><BlockProgress blockNumber={slide.blockNumber} p={p}/></div>
+    {showLayerRail && <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Capa`} style={{position:'absolute',right:330,top:59}}><LayerLegend active={slide.layer} p={p}/></StudioRegion>}
+    <div style={{position:'absolute',right:86,top:68,color:C.faint,fontSize:16,fontWeight:900,letterSpacing:'.11em'}}>CONCEPTO {String(slide.conceptNumber ?? index+1).padStart(3,'0')} / 160</div>
+    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Título`} style={{position:'absolute',left:86,right:86,top:132,height:190,...enter(p,.01)}}>
+      <div style={{color:t.main,fontSize:18,fontWeight:950,letterSpacing:'.145em',textTransform:'uppercase'}}>{slide.eyebrow} · {slide.module}</div>
+      <h1 style={{maxWidth:1540,margin:'14px 0 0',fontSize:65,lineHeight:1.01,letterSpacing:'-.052em',fontWeight:770,color:C.ink,textWrap:'balance'}}>{slide.title}</h1>
+      {slide.lead&&<p style={{maxWidth:1510,marginTop:13,fontSize:23,lineHeight:1.34,color:C.muted,fontWeight:650}}>{slide.lead}</p>}
+    </StudioRegion>
+    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Diagrama`} style={{position:'absolute',left:44,right:44,top:326,height:430,overflow:'hidden'}}>
+      <div style={{width:'113.64%',marginLeft:'-6.82%',transform:'scale(.88)',transformOrigin:'top center'}}><Visual slide={slide} p={p}/></div>
+    </StudioRegion>
+    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Criterio y aplicación`} style={{position:'absolute',left:86,right:86,bottom:76,height:152}}>
+      <InsightRail slide={slide} p={p}/>
+    </StudioRegion>
+    {showSource&&slide.source&&<div style={{position:'absolute',left:86,bottom:31,maxWidth:1460,color:C.faint,fontSize:14,fontWeight:700}}>Fuente editorial: {slide.source}</div>}
+    <div style={{position:'absolute',right:86,bottom:31,color:C.faint,fontSize:14,fontWeight:800}}>Escena {String(index+1).padStart(3,'0')} / {String(total).padStart(3,'0')}</div>
+  </div>
 }
 
 const shellStyle: CSSProperties={position:'relative',width:1920,height:1080,overflow:'hidden',background:C.bg,fontFamily:'Manrope, Inter, Arial, sans-serif',color:C.ink}

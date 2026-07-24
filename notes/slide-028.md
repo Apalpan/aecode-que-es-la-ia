@@ -1,11 +1,23 @@
-# Slide 028 · Acción → entorno → recompensa → nueva política
+# Slide 028 · Aprendizaje no supervisado
 
-Objetivo: Explicar un agente que prueba secuencias de planificación y recibe recompensa por plazo, costo y estabilidad.
+Objetivo: comprender Aprendizaje no supervisado y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Busca patrones sin etiquetas previamente definidas.
 
-Pregunta para la audiencia: ¿Qué recompensa produciría una estrategia indeseada?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Confundir recompensa diseñada con objetivo humano completo.
+Ejemplo AEC: agrupar proyectos según patrones de productividad sin definir antes las categorías.
 
-Transición: Independientemente del método, algoritmo y modelo son distintos.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Aprendizaje autosupervisado.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

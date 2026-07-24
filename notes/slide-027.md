@@ -1,11 +1,23 @@
-# Slide 027 · Agrupar sin conocer la respuesta
+# Slide 027 · Aprendizaje supervisado
 
-Objetivo: Visualizar incidencias que forman grupos por similitud sin etiquetas previas.
+Objetivo: comprender Aprendizaje supervisado y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Utiliza ejemplos con entradas y respuestas correctas.
 
-Pregunta para la audiencia: ¿Qué grupos operativos podrían emerger en las RFIs?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Asumir que cada cluster tiene una interpretación verdadera.
+Ejemplo AEC: miles de imágenes etiquetadas como “con casco” y “sin casco”.
 
-Transición: Para decisiones secuenciales existe otra ruta.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Aprendizaje no supervisado.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

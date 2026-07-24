@@ -1,11 +1,23 @@
-# Slide 095 · Detectar no es decidir
+# Slide 095 · OCR y Document AI
 
-Objetivo: Distinguir clasificación, detección, segmentación y tracking; conectar evidencia con alerta y cierre.
+Objetivo: comprender OCR y Document AI y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: OCR extrae texto visible; Document AI añade estructura, campos, tablas y relaciones.
 
-Pregunta para la audiencia: ¿Qué falso positivo sería operacionalmente costoso?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Confundir bounding box con sistema de seguridad completo.
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
 
-Transición: La generación visual resuelve otra clase de problema.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Speech-to-Text — reconocimiento de voz.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

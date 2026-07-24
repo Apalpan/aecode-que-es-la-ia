@@ -1,11 +1,23 @@
-# Slide 008 · Diez módulos. Una sola progresión.
+# Slide 008 · ANI — Artificial Narrow Intelligence
 
-Objetivo: Presentar el programa como acumulación de capacidades: comprender, producir, construir, automatizar, predecir y operar sistemas.
+Objetivo: comprender ANI — Artificial Narrow Intelligence y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Es una IA especializada en una o varias tareas delimitadas.
 
-Pregunta para la audiencia: ¿En qué capa está hoy cada participante?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Leer los módulos como cursos aislados.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Transición: Antes de recorrerlos, necesitamos ordenar el territorio.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: AGI — Artificial General Intelligence.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

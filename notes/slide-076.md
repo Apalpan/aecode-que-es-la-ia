@@ -1,11 +1,23 @@
-# Slide 076 · Las reglas superiores delimitan las inferiores
+# Slide 076 · Transformer
 
-Objetivo: Explicar system, developer, user, assistant y tool como capas con prioridades y funciones.
+Objetivo: comprender Transformer y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Arquitectura introducida en 2017 que utiliza atención en lugar de depender principalmente del procesamiento recurrente.
 
-Pregunta para la audiencia: ¿Qué ocurre si un documento intenta cambiar las reglas?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Mostrar la jerarquía como control perfecto contra ataques.
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
 
-Transición: Dentro de la capa del usuario, un prompt robusto tiene anatomía.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Attention.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

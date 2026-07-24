@@ -1,11 +1,23 @@
-# Slide 003 · Tres preguntas ordenan todo el recorrido
+# Slide 003 · Qué no es Inteligencia Artificial
 
-Objetivo: Fijar tres preguntas: cómo aprende, cómo genera y cómo actúa un sistema de IA.
+Objetivo: comprender Qué no es Inteligencia Artificial y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: No todo software que calcula, automatiza o sigue reglas contiene un modelo que aprende o infiere.
 
-Pregunta para la audiencia: ¿En cuál de las tres preguntas se concentra hoy su trabajo?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Responder con nombres de productos en lugar de mecanismos.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Transición: Usaremos estas preguntas para leer el estado actual del mercado.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Automatización vs. IA.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

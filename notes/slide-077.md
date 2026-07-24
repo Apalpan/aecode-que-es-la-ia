@@ -1,11 +1,23 @@
-# Slide 077 · Objetivo + contexto + datos + tarea + criterio
+# Slide 077 · Attention
 
-Objetivo: Construir un prompt evaluable con objetivo, audiencia, datos, restricciones, formato y control de calidad.
+Objetivo: comprender Attention y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Mecanismo que pondera qué partes de la entrada son relevantes.
 
-Pregunta para la audiencia: ¿Qué dato evita una respuesta genérica?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Incluir proceso interno innecesario o datos sensibles.
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
 
-Transición: Los ejemplos pueden enseñar el patrón dentro del contexto.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Self-Attention.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

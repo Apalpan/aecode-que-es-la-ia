@@ -1,11 +1,11 @@
-# Slide 001 · De patrones a sistemas que actúan
+# Slide 001 · Mapa maestro de IA moderna
 
-Objetivo: Presentar el mapa completo de la IA y la promesa de convertir conceptos en decisiones aplicables.
+Objetivo: presentar un mapa causal completo para comprender IA sin mezclar fundamentos, patrones, arquitectura y productos.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Qué señalar: 160 conceptos organizados en dieciséis bloques de diez; la secuencia avanza desde qué es la IA hasta cómo se gobierna.
 
-Pregunta para la audiencia: ¿Qué parte de la IA usan hoy sin comprender todavía?
+Pregunta para la audiencia: ¿En qué capa suelen comenzar hoy sus conversaciones sobre IA?
 
-Riesgo de interpretación: Confundir una sesión introductoria con una lista de herramientas.
+Riesgo de interpretación: convertir la sesión en un catálogo de herramientas.
 
-Transición: Separaremos el modelo del sistema que realmente produce valor.
+Transición: Inteligencia Artificial — IA.

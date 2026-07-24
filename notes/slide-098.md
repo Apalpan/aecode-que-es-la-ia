@@ -1,11 +1,23 @@
-# Slide 098 · Problema → baseline → prototipo → evaluación → escala
+# Slide 098 · Computer Vision
 
-Objetivo: Recorrer diez pasos agrupados: problema y baseline; datos y riesgo; prototipo y evals; integración y adopción; escala y monitoreo.
+Objetivo: comprender Computer Vision y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Computer Vision extrae información útil de imágenes o video para clasificar, localizar y medir.
 
-Pregunta para la audiencia: ¿Cuál sería el baseline antes de automatizar?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Medir éxito solo por uso o novedad.
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
 
-Transición: El diplomado convierte este playbook en práctica y evidencia.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Clasificación, detección, segmentación y tracking.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

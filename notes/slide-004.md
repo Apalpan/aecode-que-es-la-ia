@@ -1,16 +1,23 @@
-# Slide 004 · De experimento a infraestructura
+# Slide 004 · Automatización vs. IA
 
-Objetivo: Leer adopción, agentes y cambio de habilidades como señales complementarias: uso amplio, escala todavía incompleta y presión real sobre el trabajo.
+Objetivo: comprender Automatización vs. IA y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: La automatización ejecuta pasos definidos; la IA infiere patrones, predice o genera bajo incertidumbre.
 
-Pregunta para la audiencia: ¿Su organización está usando, integrando o escalando IA?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Tratar adopción declarada como evidencia de valor financiero.
+Ejemplo AEC: Automatización: enviar un reporte todos los lunes. IA: analizar el reporte, detectar riesgos y redactar recomendaciones. Sistema completo: analizar, verificar,…
 
-Transición: La distancia entre usar y escalar explica la siguiente brecha.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: Stanford AI Index 2026; McKinsey State of AI 2025; WEF Future of Jobs 2025.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuente visible: Stanford AI Index 2026 · McKinsey 2025 · WEF 2025
-https://hai.stanford.edu/ai-index/2026-ai-index-report
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Historia de la IA.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

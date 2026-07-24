@@ -1,16 +1,23 @@
-# Slide 018 · AlphaGo encontró la jugada que nadie esperaba
+# Slide 018 · Human-in-the-Loop — HITL
 
-Objetivo: Contar la jugada 37 contra Lee Sedol: pareció un error y luego mostró una estrategia fuera de la intuición humana habitual.
+Objetivo: comprender Human-in-the-Loop — HITL y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: El humano interviene antes de completar una acción crítica.
 
-Pregunta para la audiencia: ¿La sorpresa demuestra comprensión o exploración estadística superior?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Antropomorfizar el sistema.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Transición: Ahora veremos cómo aprende un patrón desde datos.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: DeepMind, AlphaGo y Nature 2016.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuente visible: DeepMind · AlphaGo · Nature 2016
-https://deepmind.google/discover/blog/alphago-the-story-so-far/
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Human-on-the-Loop — HOTL.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

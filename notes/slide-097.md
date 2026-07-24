@@ -1,11 +1,23 @@
-# Slide 097 · Leer, consultar, ejecutar, verificar y registrar
+# Slide 097 · Text-to-Speech y agentes de voz
 
-Objetivo: Visualizar un agente que consulta BEP, ACC, base de datos, modelo y APIs antes de generar reporte y pedir aprobación.
+Objetivo: comprender Text-to-Speech y agentes de voz y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Un agente de voz escucha, transcribe, razona, usa herramientas y responde de forma hablada.
 
-Pregunta para la audiencia: ¿Qué acción sería irreversible?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Dar acceso amplio porque la demo funciona.
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
 
-Transición: La implementación empieza por un problema y un baseline.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Computer Vision.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

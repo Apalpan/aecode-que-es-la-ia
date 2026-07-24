@@ -1,11 +1,23 @@
-# Slide 036 · La no linealidad permite aprender fronteras complejas
+# Slide 036 · Clustering
 
-Objetivo: Contrastar una frontera lineal con una curvada y explicar el papel de ReLU u otras activaciones.
+Objetivo: comprender Clustering y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Agrupa elementos semejantes sin etiquetas previas.
 
-Pregunta para la audiencia: ¿Qué patrón no podría separar una sola línea?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Atribuir toda la capacidad a la función de activación.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Transición: Al conectar muchas unidades obtenemos una red.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Series temporales y forecasting.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

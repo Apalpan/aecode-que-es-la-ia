@@ -1,11 +1,23 @@
-# Slide 092 · Requisitos → alternativas → análisis → decisión
+# Slide 092 · Modelo unimodal
 
-Objetivo: Conectar análisis de sitio, requisitos, licitaciones, estimación y planificación con revisión humana.
+Objetivo: comprender Modelo unimodal y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Trabaja principalmente con una modalidad.
 
-Pregunta para la audiencia: ¿Qué alternativa puede generar la IA y qué criterio decide?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Confundir variedad de opciones con calidad de diseño.
+Ejemplo AEC: Cámaras y sensores detectan EPP, avance o anomalías y generan evidencia para un supervisor.
 
-Transición: En documentación BIM, RAG aporta trazabilidad.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Conectar texto, imagen, audio, video y sensores con decisiones verificables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelo multimodal.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

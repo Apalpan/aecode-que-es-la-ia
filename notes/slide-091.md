@@ -1,11 +1,23 @@
-# Slide 091 · La IA cambia de función a lo largo del proyecto
+# Slide 091 · Latencia, throughput y TTFT
 
-Objetivo: Mapear estrategia, diseño, ingeniería, preconstrucción, obra, entrega y operación con el tipo de IA adecuado.
+Objetivo: comprender Latencia, throughput y TTFT y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Latencia mide demora, throughput capacidad total y TTFT el tiempo hasta el primer token.
 
-Pregunta para la audiencia: ¿Dónde existe mejor combinación de dato, dolor y decisión?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Buscar un único caso transversal para todas las etapas.
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
 
-Transición: Comencemos por diseño y preconstrucción.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelo unimodal.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

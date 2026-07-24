@@ -1,11 +1,23 @@
-# Slide 047 · La IA generativa no crea desde la nada
+# Slide 047 · ReLU y GELU
 
-Objetivo: Enseñar el ciclo datos, representación, distribución y muestra.
+Objetivo: comprender ReLU y GELU y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: ReLU y GELU introducen no linealidad para que una red aprenda relaciones complejas.
 
-Pregunta para la audiencia: ¿Qué sesgos del corpus reaparecerán en la salida?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Reducir el proceso a copiar ejemplos exactos.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Transición: En texto, la muestra se construye token por token.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Perceptrón multicapa — MLP.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

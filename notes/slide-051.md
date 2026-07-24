@@ -1,11 +1,23 @@
-# Slide 051 · Texto, imagen, audio, video y geometría convergen
+# Slide 051 · Función de pérdida — Loss
 
-Objetivo: Unir foto de obra, plano, especificación y pregunta en una sola tarea.
+Objetivo: comprender Función de pérdida — Loss y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: La función de pérdida cuantifica la distancia entre la predicción y el resultado esperado.
 
-Pregunta para la audiencia: ¿Qué modalidad aporta evidencia y cuál aporta contexto?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Asumir que multimodal significa precisión homogénea.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Transición: Para controlar el resultado visual necesitamos una especificación.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Derivada y gradiente.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

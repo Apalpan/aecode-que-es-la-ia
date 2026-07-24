@@ -1,11 +1,23 @@
-# Slide 086 · Chunking, metadata y reranking deciden la respuesta
+# Slide 086 · Inferencia
 
-Objetivo: Explicar búsqueda léxica, semántica, híbrida, filtros y reranking con una tabla partida incorrectamente.
+Objetivo: comprender Inferencia y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Es usar un modelo entrenado sobre una entrada nueva.
 
-Pregunta para la audiencia: ¿Qué metadata evitaría mezclar versiones?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Culpar al LLM cuando el fragmento recuperado era incorrecto.
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
 
-Transición: RAG y fine-tuning resuelven problemas distintos.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Entrenamiento vs. inferencia.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

@@ -1,11 +1,23 @@
-# Slide 058 · La frase se convierte en piezas
+# Slide 058 · Overfitting
 
-Objetivo: Seguir frase, tokens, IDs y entrada al modelo; aclarar que cada tokenizador segmenta distinto.
+Objetivo: comprender Overfitting y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: El modelo memoriza peculiaridades del entrenamiento y falla con datos nuevos.
 
-Pregunta para la audiencia: ¿Un token equivale siempre a una palabra?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Usar la segmentación didáctica como representación exacta.
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
 
-Transición: Cada ID se transforma en un vector.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Underfitting.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

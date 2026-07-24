@@ -2,7 +2,7 @@
   "name": "aecode-que-es-la-ia",
   "version": "1.0.0",
   "type": "module",
-  "description": "AECODE Session 0: interactive 100-scene overview of AI applied to Engineering and Construction",
+  "description": "AECODE masterclass: 160 AI concepts in 16 interactive, Remotion-ready learning blocks for AEC",
   "repository": {
     "type": "git",
     "url": "https://github.com/Apalpan/aecode-que-es-la-ia.git"
@@ -40,7 +40,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/video src/masterclass && tsc --noEmit",
-    "check": "npm run masterclass:validate && npm run flashcards:validate && npm run lint && npm run build",
+    "check": "npm run masterclass:generate && npm run masterclass:validate && npm run flashcards:validate && npm run lint && npm run build",
+    "masterclass:generate": "node scripts/generate-masterclass-data.mjs",
     "masterclass:validate": "node scripts/validate-masterclass.mjs",
     "flashcards:validate": "node scripts/validate-flashcards.mjs",
     "qa:flashcards-browser": "node scripts/qa-flashcards-browser.mjs",

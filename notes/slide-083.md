@@ -1,11 +1,23 @@
-# Slide 083 · Ingesta → transformación → modelo → verificación → entrega
+# Slide 083 · Softmax
 
-Objetivo: Mostrar entrada, contratos, procesamiento, evaluación, salida y monitoreo como cadena auditable.
+Objetivo: comprender Softmax y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Softmax transforma puntuaciones internas en una distribución de probabilidades.
 
-Pregunta para la audiencia: ¿En qué paso falla hoy su proceso?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Poner el modelo en el centro y ocultar datos y controles.
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
 
-Transición: El contrato de datos hace confiables las conexiones.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Predicción del siguiente token.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

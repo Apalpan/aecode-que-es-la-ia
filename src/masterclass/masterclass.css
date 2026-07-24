@@ -21,9 +21,9 @@ html[data-deck='masterclass'], html[data-deck='masterclass'] body { width: 100%;
 .mc-notes button { position: absolute; right: 16px; top: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f2f3f7; font-size: 25px; cursor: pointer; }
 .mc-notes > span { color: #4a3ac1; font-size: 12px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
 .mc-notes h2 { margin: 12px 46px 0 0; font-size: 24px; }
-.mc-notes p { margin-top: 18px; color: #62677d; font-size: 17px; line-height: 1.55; }
+.mc-notes p { margin-top: 18px; max-height: 58vh; overflow: auto; white-space: pre-wrap; color: #62677d; font-size: 16px; line-height: 1.55; }
 .mc-overview { position: fixed; inset: 0; z-index: 30; padding: 22px; display: grid; place-items: center; background: rgba(237,240,246,.78); backdrop-filter: blur(24px); }
-.mc-overview-panel { width: min(1280px, 100%); height: min(860px, 94vh); display: grid; grid-template-rows: auto auto 1fr; overflow: hidden; border: 1px solid rgba(32,34,49,.12); border-radius: 34px; background: rgba(255,255,255,.96); box-shadow: 0 40px 120px rgba(32,34,49,.18); }
+.mc-overview-panel { width: min(1340px, 100%); height: min(900px, 94vh); display: grid; grid-template-rows: auto auto auto 1fr; overflow: hidden; border: 1px solid rgba(32,34,49,.12); border-radius: 34px; background: rgba(255,255,255,.96); box-shadow: 0 40px 120px rgba(32,34,49,.18); }
 .mc-overview-head { display: grid; grid-template-columns: 1fr minmax(260px, 430px) auto; align-items: center; gap: 24px; padding: 30px 34px 18px; }
 .mc-overview-head span { color: #4a3ac1; font-size: 12px; font-weight: 900; letter-spacing: .16em; }
 .mc-overview-head h2 { margin-top: 4px; font-size: 32px; }
@@ -31,7 +31,12 @@ html[data-deck='masterclass'], html[data-deck='masterclass'] body { width: 100%;
 .mc-overview-head > button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: #f1f2f6; font-size: 26px; cursor: pointer; }
 .mc-modules { display: flex; gap: 8px; padding: 0 34px 20px; overflow-x: auto; }
 .mc-modules button { flex: 0 0 auto; min-height: 42px; padding: 0 15px; border: 1px solid #d9dce7; border-radius: 999px; background: #fff; color: #62677d; font: 750 13px Manrope,sans-serif; cursor: pointer; }
+.mc-modules button span { margin-right: 8px; color: #4a3ac1; font-size: 11px; font-weight: 950; letter-spacing: .08em; }
 .mc-modules button:hover { border-color: #4a3ac1; color: #4a3ac1; }
+.mc-layer-filters { display: flex; align-items: center; gap: 8px; padding: 0 34px 16px; }
+.mc-layer-filters button { min-height: 38px; padding: 0 14px; border: 1px solid transparent; border-radius: 999px; background: #f4f5f8; color: #73788b; font: 800 12px Manrope,sans-serif; cursor: pointer; }
+.mc-layer-filters button:hover, .mc-layer-filters button.active { border-color: #c7c2ec; background: #edeafe; color: #4a3ac1; }
+.mc-layer-filters > span { margin-left: auto; color: #8b90a3; font-size: 12px; font-weight: 800; }
 .mc-index-list { list-style: none; margin: 0; padding: 8px 24px 30px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 14px; overflow: auto; }
 .mc-index-list li { min-width: 0; }
 .mc-index-list button { width: 100%; min-height: 66px; display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px 15px; border: 1px solid transparent; border-radius: 16px; background: transparent; color: #202231; text-align: left; cursor: pointer; }
@@ -49,6 +54,8 @@ html[data-deck='masterclass'], html[data-deck='masterclass'] body { width: 100%;
   .mc-overview-head { grid-template-columns: 1fr auto; padding: 22px 18px 14px; gap: 12px; }
   .mc-overview-head input { grid-column: 1 / -1; grid-row: 2; }
   .mc-modules { padding-inline: 18px; }
+  .mc-layer-filters { padding-inline: 18px; overflow-x: auto; }
+  .mc-layer-filters > span { display: none; }
   .mc-index-list { grid-template-columns: 1fr; padding-inline: 12px; }
   .mc-index-list small { display: none; }
 }
