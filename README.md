@@ -1,6 +1,6 @@
 # AECODE · De patrones a sistemas que actúan
 
-Masterclass interactiva de 100 escenas para la Sesión 0 del Diplomado de Inteligencia Artificial aplicada al sector AEC. Una sola fuente editorial alimenta la presentación web, las notas del expositor y el video programático.
+Masterclass interactiva con 160 conceptos para la Sesión 0 del Diplomado de Inteligencia Artificial aplicada al sector AEC. Una sola fuente editorial alimenta la presentación web, las notas del expositor y el video programático.
 
 ## Experiencia
 
@@ -9,18 +9,19 @@ Masterclass interactiva de 100 escenas para la Sesión 0 del Diplomado de Inteli
 - Notas del presentador con `N`; índice con `G`; pantalla completa con `F`.
 - Repetir la animación con `R`; pausar o activar movimiento con `P`.
 - Sistema visual AECODE light: logo transparente, Manrope, violeta/azul/verde y malla tecnológica sutil.
-- 18 escenas pedagógicas principales y visualizaciones originales para explicar clasificación, pérdida, embeddings, atención, difusión, RAG, agentes, routing y flujos AEC.
+- 160 escenas conceptuales diagramadas, más portada y síntesis, con definición, criterio de decisión, aplicación AEC y notas didácticas.
+- Edición directa de regiones clave en Remotion Studio: marca, título, diagrama, capa y banda de aplicación.
 - Laboratorio de flashcards preservado en `#/flashcards`.
 
 No incluye biografía del instructor, etiquetas internas de producción ni mensajes promocionales genéricos.
 
 ## Recorrido
 
-La secuencia prioriza comprensión antes que exhaustividad:
+La secuencia separa cuatro capas —principios, patrones, arquitectura y productos— y avanza en dieciséis bloques:
 
-`mercado → mapa mental → ML → deep learning → IA generativa → LLM → modelos → prompting → sistemas → AEC`
+`qué es la IA → cómo aprende → matemática → generación → tokens y atención → inferencia → multimodalidad → contexto y RAG → agentes → aplicaciones → despliegue → ROI y gobernanza`
 
-El contenido conecta los 100 conceptos del vault con el temario vigente del diplomado, casos AEC y el loop de aprendizaje verificable de AECODE.
+El contenido conecta los 160 conceptos aportados con casos AEC y el loop de aprendizaje verificable de AECODE.
 
 - [Outline completo](docs/OUTLINE.md)
 - [Notas del presentador](docs/SPEAKER_NOTES.md)
@@ -62,15 +63,17 @@ npm run video:render:routing
 
 Composiciones:
 
-- `AECODE-Diplomado-IA-Sesion0` · master completo · 1920×1080 · 30 fps · 11:40.
-- `AECODE-IA-Bloque-01` a `AECODE-IA-Bloque-10` · recorrido modular.
+- `AECODE-Diplomado-IA-Sesion0` · master completo · 1920×1080 · 30 fps · 16:32.
+- `AECODE-IA-Bloque-01` a `AECODE-IA-Bloque-16` · recorridos modulares de diez conceptos.
 - Clips independientes: tokens, clasificación, loss, self-attention, RAG, model routing y caso AEC.
 
 ## Arquitectura
 
 ```text
 src/masterclass/
-  data.ts                 contenido, notas, bloques, duraciones y fuentes
+  source/                 fuente editorial aportada por Alejandro
+  concepts.generated.ts   catálogo normalizado de 160 conceptos
+  data.ts                 narrativa, notas, bloques, capas y duraciones
   MasterclassScene.tsx    renderer visual compartido web/video
   MasterclassDeck.tsx     interacción web
   masterclass.css         experiencia fullscreen y responsive
@@ -85,7 +88,7 @@ research/
   content-map.md
   vault-index.md
 notes/
-  slide-001.md … slide-100.md
+  slide-001.md … slide-162.md
 ```
 
 ## Publicación

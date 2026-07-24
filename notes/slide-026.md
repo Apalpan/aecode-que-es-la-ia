@@ -1,11 +1,23 @@
-# Slide 026 · Una probabilidad se convierte en una decisión
+# Slide 026 · Algoritmo vs. modelo
 
-Objetivo: Mostrar probabilidades de retraso y cómo el umbral cambia falsos positivos y falsos negativos.
+Objetivo: comprender Algoritmo vs. modelo y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: El algoritmo define cómo aprender; el modelo es el patrón parametrizado que resulta del entrenamiento.
 
-Pregunta para la audiencia: ¿Qué error es más costoso: alertar de más o llegar tarde?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Tratar 0,51 como certeza y 0,49 como ausencia de riesgo.
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-Transición: Sin etiquetas también podemos descubrir estructura.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Aprendizaje supervisado.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

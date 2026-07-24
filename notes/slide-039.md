@@ -1,11 +1,23 @@
-# Slide 039 · El error reparte responsabilidad hacia atrás
+# Slide 039 · Sistemas de recomendación
 
-Objetivo: Mostrar la dirección inversa del error y la actualización coordinada de pesos.
+Objetivo: comprender Sistemas de recomendación y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Sugieren elementos relevantes según usuario, contenido o comportamiento.
 
-Pregunta para la audiencia: ¿Qué peso contribuyó más al error?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Decir que la red comprende por qué se equivocó.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Transición: Este cálculo esperó décadas por datos y hardware.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Entrenamiento, validación y prueba.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

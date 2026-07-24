@@ -1,11 +1,23 @@
-# Slide 048 · Una secuencia se construye decisión por decisión
+# Slide 048 · Perceptrón multicapa — MLP
 
-Objetivo: Mostrar probabilidades del siguiente token y repetición autoregresiva.
+Objetivo: comprender Perceptrón multicapa — MLP y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Un MLP encadena capas densas; cada una transforma la representación recibida.
 
-Pregunta para la audiencia: ¿Qué cambia cuando añadimos una cláusula al contexto?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Confundir probabilidad alta con verdad.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Transición: En imagen, otro mecanismo retira ruido progresivamente.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Deep Learning.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

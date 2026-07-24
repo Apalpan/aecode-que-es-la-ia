@@ -1,11 +1,23 @@
-# Slide 010 · IA contiene familias, no una sola tecnología
+# Slide 010 · Superinteligencia y singularidad
 
-Objetivo: Explicar inclusión: IA contiene Machine Learning; este contiene Deep Learning; los modelos fundacionales se apoyan en redes profundas.
+Objetivo: comprender Superinteligencia y singularidad y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Superinteligencia y singularidad son hipótesis; deben separarse de capacidades disponibles y decisiones empresariales actuales.
 
-Pregunta para la audiencia: ¿Un agente es otra capa del círculo o un sistema compuesto?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Presentar círculos como fronteras científicas rígidas.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Transición: Ahora separaremos IA real de etiquetas comerciales.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Human–Machine Continuum.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

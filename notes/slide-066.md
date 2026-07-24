@@ -1,11 +1,23 @@
-# Slide 066 · Contexto no es memoria permanente
+# Slide 066 · Small Language Model — SLM
 
-Objetivo: Separar mesa de trabajo, parámetros y memoria externa corporativa.
+Objetivo: comprender Small Language Model — SLM y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Modelo de lenguaje más pequeño y eficiente.
 
-Pregunta para la audiencia: ¿Dónde debería vivir una norma actualizable?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Prometer que una conversación actualiza los pesos del modelo.
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
 
-Transición: Esta arquitectura explica por qué el modelo puede alucinar.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelo cerrado, open-weight y open source.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

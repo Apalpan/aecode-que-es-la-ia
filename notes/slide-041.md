@@ -1,11 +1,23 @@
-# Slide 041 · Conocimiento comprimido en números ajustables
+# Slide 041 · Métricas de evaluación
 
-Objetivo: Explicar que los parámetros codifican regularidades distribuidas, no filas de una base de datos.
+Objetivo: comprender Métricas de evaluación y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Una métrica convierte el desempeño en una señal; debe elegirse según el costo real de cada error.
 
-Pregunta para la audiencia: ¿Puede localizarse una norma exacta dentro de un peso?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Tratar parámetros como memoria documental recuperable.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Transición: Esa compresión puede generalizar o sobreajustarse.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Neurona artificial.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

@@ -1,11 +1,23 @@
-# Slide 012 · Reglas escritas versus reglas aprendidas
+# Slide 012 · IA predictiva
 
-Objetivo: Contrastar IA simbólica con aprendizaje estadístico usando el mismo problema de revisión técnica.
+Objetivo: comprender IA predictiva y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Utiliza patrones históricos para estimar un valor, categoría o evento futuro.
 
-Pregunta para la audiencia: ¿Cuándo preferirían una regla verificable a un modelo?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Decir que un paradigma reemplazó por completo al otro.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Transición: La programación también cambió de reglas a ejemplos.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: IA generativa.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

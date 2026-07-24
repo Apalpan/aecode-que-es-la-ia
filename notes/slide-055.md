@@ -1,11 +1,23 @@
-# Slide 055 · Toda imagen profesional necesita procedencia
+# Slide 055 · Optimizadores
 
-Objetivo: Cerrar con fuentes, referencias, licencia, cambios, revisión y etiqueta de representación.
+Objetivo: comprender Optimizadores y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Definen cómo se actualizan los parámetros.
 
-Pregunta para la audiencia: ¿Podría otra persona reconstruir cómo se produjo la imagen?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Creer que añadir una etiqueta elimina responsabilidad.
+Ejemplo AEC: Las curvas de entrenamiento revelan cuándo el modelo aprende, memoriza o deja de mejorar.
 
-Transición: Ahora entraremos al mecanismo que domina el lenguaje.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Entender cómo el error modifica parámetros y determina generalización.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Learning Rate.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

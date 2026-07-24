@@ -1,11 +1,23 @@
-# Slide 067 · Plausibilidad ≠ veracidad
+# Slide 067 · Modelo cerrado, open-weight y open source
 
-Objetivo: Vincular la alucinación con el objetivo de continuidad y presentar grounding, tools, citas, evals y revisión.
+Objetivo: comprender Modelo cerrado, open-weight y open source y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Cerrado describe acceso restringido; open-weight publica pesos; open source requiere además licencias y componentes suficientes.
 
-Pregunta para la audiencia: ¿Qué afirmación exige fuente antes de actuar?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Afirmar que una sola técnica elimina alucinaciones.
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
 
-Transición: Para aplicar criterio también debemos conocer el ecosistema.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: GPT: Generative Pre-trained Transformer.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

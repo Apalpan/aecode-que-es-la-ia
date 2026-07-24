@@ -1,11 +1,23 @@
-# Slide 011 · No todo software que decide usa IA
+# Slide 011 · Human–Machine Continuum
 
-Objetivo: Comparar reglas fijas, automatización, analítica e IA según si aprenden patrones, ejecutan lógica o describen datos.
+Objetivo: comprender Human–Machine Continuum y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: La relación humano–máquina es un continuo que va de herramienta a autonomía delimitada.
 
-Pregunta para la audiencia: ¿Un flujo que mueve archivos automáticamente es IA?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Descalificar la automatización: puede crear más valor que un modelo.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Transición: La diferencia histórica clave es cómo se construye la regla.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: IA predictiva.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

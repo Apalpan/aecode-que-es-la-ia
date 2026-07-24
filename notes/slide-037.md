@@ -1,11 +1,23 @@
-# Slide 037 · Cada capa transforma la representación
+# Slide 037 · Series temporales y forecasting
 
-Objetivo: Seguir el pulso desde inputs, capas ocultas y salida.
+Objetivo: comprender Series temporales y forecasting y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Trabajan con datos ordenados en el tiempo.
 
-Pregunta para la audiencia: ¿Qué información se pierde o se conserva en cada capa?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Equiparar profundidad con inteligencia garantizada.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Transición: La primera dirección del cálculo es el forward pass.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Detección de anomalías.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

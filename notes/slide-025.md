@@ -1,11 +1,23 @@
-# Slide 025 · Ajustar una línea es aprender un patrón
+# Slide 025 · Label — etiqueta
 
-Objetivo: Construir una relación aproximada entre área y costo, haciendo visibles puntos, residuales y línea.
+Objetivo: comprender Label — etiqueta y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Es la respuesta que el modelo debe aprender.
 
-Pregunta para la audiencia: ¿Qué variable importante falta en esta relación?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Interpretar correlación como causalidad.
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-Transición: Cuando la salida es una categoría usamos un umbral.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Algoritmo vs. modelo.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

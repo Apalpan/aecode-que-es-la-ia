@@ -1,11 +1,23 @@
-# Slide 022 · Features entran. Labels enseñan.
+# Slide 022 · Dato
 
-Objetivo: Usar avance, PPC, RFIs y restricciones como features; retraso sí/no como label.
+Objetivo: comprender Dato y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Es una observación representada de manera procesable.
 
-Pregunta para la audiencia: ¿La etiqueta representa realmente el resultado que importa?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Usar una etiqueta cómoda pero operacionalmente irrelevante.
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-Transición: Las variables también pueden diseñarse.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Dataset.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

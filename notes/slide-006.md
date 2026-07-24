@@ -1,11 +1,23 @@
-# Slide 006 · Más output no siempre significa más valor
+# Slide 006 · IA simbólica vs. IA conexionista
 
-Objetivo: Definir productividad como balance entre throughput, calidad, revisión, retrabajo, costo, aprendizaje y riesgo.
+Objetivo: comprender IA simbólica vs. IA conexionista y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: La IA simbólica usa reglas explícitas; la conexionista aprende representaciones desde datos. Los sistemas robustos combinan ambas.
 
-Pregunta para la audiencia: ¿Qué métrica empeoraría si solo optimizamos velocidad?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Celebrar horas ahorradas mientras aumenta el costo de revisión.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Transición: El sector AEC ya muestra dónde puede capturarse valor.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Taxonomía de la IA.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

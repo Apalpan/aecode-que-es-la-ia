@@ -19,14 +19,14 @@ for (const [index, slide] of MASTERCLASS_SLIDES.entries()) {
 }
 
 const outline = [
-  '# Outline · De patrones a sistemas que actúan',
+  '# Outline · Mapa maestro de IA moderna',
   '',
-  `**${MASTERCLASS_SLIDES.length} slides · ${groups.length} bloques narrativos**`,
+  '**160 conceptos · 16 bloques pedagógicos · portada + síntesis**',
   '',
   ...groups.flatMap((group) => [
     `## ${group.name}`,
     '',
-    ...group.slides.map((slide) => `${String(slide.index).padStart(2, '0')}. **${slide.title}** — ${slide.eyebrow}`),
+    ...group.slides.map((slide) => `${String(slide.index).padStart(3, '0')}. **${slide.title}** — ${slide.eyebrow}`),
     '',
   ]),
 ].join('\n')
@@ -40,7 +40,7 @@ const notes = [
     `## ${group.name}`,
     '',
     ...group.slides.flatMap((slide) => [
-      `### ${String(slide.index).padStart(2, '0')} · ${slide.title}`,
+      `### ${String(slide.index).padStart(3, '0')} · ${slide.title}`,
       '',
       slide.note,
       '',

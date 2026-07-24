@@ -1,16 +1,23 @@
-# Slide 071 · Claude combina conversación, código y trabajo agentivo
+# Slide 071 · Alignment, RLHF y DPO
 
-Objetivo: Distinguir Claude como producto, modelos, Claude Code y despliegue empresarial.
+Objetivo: comprender Alignment, RLHF y DPO y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Alignment ajusta comportamiento a preferencias y políticas mediante feedback, comparaciones y optimización.
 
-Pregunta para la audiencia: ¿Cuándo importa más contexto, latencia o autonomía?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Convertir una fortaleza declarada por proveedor en evaluación universal.
+Ejemplo AEC: Un modelo fundacional redacta un informe; el sistema aporta documentos, permisos y revisión.
 
-Transición: Otros productos cubren búsqueda, open-weight y copilotos.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: Claude Platform Models Overview, consultado 21-07-2026.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuente visible: Anthropic Claude Platform · 21-07-2026
-https://platform.claude.com/docs/en/about-claude/models/overview
+Criterio de decisión: Separar modelo base, adaptación y comportamiento del producto final.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Token.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

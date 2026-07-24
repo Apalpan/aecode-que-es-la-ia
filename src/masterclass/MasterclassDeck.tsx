@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { MASTERCLASS_BLOCKS, MASTERCLASS_SLIDES } from './data'
+import { KNOWLEDGE_LAYERS, MASTERCLASS_BLOCKS, MASTERCLASS_SLIDES, type KnowledgeLayer } from './data'
 import { MasterclassScene } from './MasterclassScene'
 import './masterclass.css'
 
@@ -32,6 +32,7 @@ export default function MasterclassDeck({ initialSlide = 1 }: { initialSlide?: n
   const [replayKey, setReplayKey] = useState(0)
   const [motionPaused, setMotionPaused] = useState(false)
   const [query, setQuery] = useState('')
+  const [layerFilter, setLayerFilter] = useState<KnowledgeLayer | 'all'>('all')
   const touch = useRef<{ x: number; y: number } | null>(null)
   const indexRef = useRef(index); indexRef.current = index
   const progress = useSceneProgress(index, replayKey, motionPaused)
@@ -79,11 +80,13 @@ export default function MasterclassDeck({ initialSlide = 1 }: { initialSlide?: n
     return () => window.removeEventListener('keydown', onKey)
   }, [go, next, previous])
 
-  const modules = useMemo(() => MASTERCLASS_BLOCKS.map((block) => ({ name: block.title, index: block.startIndex })), [])
+  const modules = useMemo(() => MASTERCLASS_BLOCKS.map((block) => ({ name: block.title, index: block.startIndex, number: block.number })), [])
 
   const filtered = MASTERCLASS_SLIDES.map((slide, i) => ({ slide, i })).filter(({ slide }) => {
     const needle = query.trim().toLocaleLowerCase('es')
-    return !needle || `${slide.title} ${slide.eyebrow} ${slide.module}`.toLocaleLowerCase('es').includes(needle)
+    const matchesQuery = !needle || `${slide.title} ${slide.eyebrow} ${slide.module} ${slide.definition ?? ''}`.toLocaleLowerCase('es').includes(needle)
+    const matchesLayer = layerFilter === 'all' || slide.layer === layerFilter
+    return matchesQuery && matchesLayer
   })
 
   const slide = MASTERCLASS_SLIDES[index]
@@ -111,7 +114,7 @@ export default function MasterclassDeck({ initialSlide = 1 }: { initialSlide?: n
 
       <aside className="mc-rail" aria-label="Controles de presentación">
         <button onClick={previous} disabled={index === 0} aria-label="Anterior">↑</button>
-        <button className="mc-count" onClick={() => setOverview(true)} aria-label="Abrir índice">{String(index + 1).padStart(2, '0')}<small>{MASTERCLASS_SLIDES.length}</small></button>
+        <button className="mc-count" onClick={() => setOverview(true)} aria-label="Abrir índice">{String(index + 1).padStart(3, '0')}<small>{MASTERCLASS_SLIDES.length}</small></button>
         <button onClick={next} disabled={index === MASTERCLASS_SLIDES.length - 1} aria-label="Siguiente">↓</button>
         <button onClick={() => setReplayKey((value) => value + 1)} aria-label="Repetir animación">R</button>
         <button onClick={() => setMotionPaused((value) => !value)} aria-label={motionPaused ? 'Activar animaciones' : 'Pausar animaciones'} aria-pressed={motionPaused}>{motionPaused ? '▶' : 'Ⅱ'}</button>
@@ -125,9 +128,14 @@ export default function MasterclassDeck({ initialSlide = 1 }: { initialSlide?: n
 
       {overview && <div className="mc-overview" role="dialog" aria-modal="true" aria-label="Índice de la presentación" onClick={() => setOverview(false)}>
         <div className="mc-overview-panel" onClick={(event) => event.stopPropagation()}>
-          <div className="mc-overview-head"><div><span>MASTERCLASS IA</span><h2>{MASTERCLASS_SLIDES.length} escenas</h2></div><input autoFocus type="search" value={query} onChange={(event) => setQuery(event.currentTarget.value)} placeholder="Buscar concepto…" aria-label="Buscar concepto"/><button onClick={() => setOverview(false)} aria-label="Cerrar índice">×</button></div>
-          <nav className="mc-modules" aria-label="Bloques">{modules.map((module) => <button key={module.name} onClick={() => { go(module.index); setOverview(false) }}>{module.name}</button>)}</nav>
-          <ol className="mc-index-list">{filtered.map(({ slide: item, i }) => <li key={item.id}><button className={i === index ? 'active' : ''} onClick={() => { go(i); setOverview(false) }}><span>{String(i + 1).padStart(2, '0')}</span><b>{item.title}</b><small>{item.module}</small></button></li>)}</ol>
+          <div className="mc-overview-head"><div><span>MAPA MAESTRO IA</span><h2>160 conceptos · 16 bloques</h2></div><input autoFocus type="search" value={query} onChange={(event) => setQuery(event.currentTarget.value)} placeholder="Buscar concepto, definición o bloque…" aria-label="Buscar concepto"/><button onClick={() => setOverview(false)} aria-label="Cerrar índice">×</button></div>
+          <nav className="mc-modules" aria-label="Bloques">{modules.map((module) => <button key={module.name} title={`Bloque ${module.number}`} onClick={() => { go(module.index); setOverview(false) }}><span>{String(module.number).padStart(2,'0')}</span>{module.name}</button>)}</nav>
+          <nav className="mc-layer-filters" aria-label="Filtrar por capa">
+            <button className={layerFilter === 'all' ? 'active' : ''} onClick={() => setLayerFilter('all')}>Todas</button>
+            {(Object.keys(KNOWLEDGE_LAYERS) as KnowledgeLayer[]).map((layer) => <button key={layer} className={layerFilter === layer ? 'active' : ''} onClick={() => setLayerFilter(layer)}>{KNOWLEDGE_LAYERS[layer].short}</button>)}
+            <span>{filtered.length} escenas</span>
+          </nav>
+          <ol className="mc-index-list">{filtered.map(({ slide: item, i }) => <li key={item.id}><button className={i === index ? 'active' : ''} onClick={() => { go(i); setOverview(false) }}><span>{item.conceptNumber ? String(item.conceptNumber).padStart(3, '0') : i === 0 ? 'IN' : 'OUT'}</span><b>{item.title}</b><small>{item.layer ? KNOWLEDGE_LAYERS[item.layer].short : item.module}</small></button></li>)}</ol>
         </div>
       </div>}
     </div>

@@ -1,11 +1,23 @@
-# Slide 085 · Entregar el expediente antes de responder
+# Slide 085 · Decodificación, Temperature y Top-P
 
-Objetivo: Recorrer pregunta, embedding, búsqueda, fragmentos, contexto y respuesta con citas.
+Objetivo: comprender Decodificación, Temperature y Top-P y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: La decodificación controla cómo se elige cada token; temperature y top-p equilibran estabilidad y diversidad.
 
-Pregunta para la audiencia: ¿Qué documento vigente debería aparecer en el top-k?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Confundir retrieval con actualización de pesos.
+Ejemplo AEC: Un modelo entrenado analiza un caso nuevo equilibrando calidad, latencia y costo por resultado.
 
-Transición: La calidad depende de cómo se recupera.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Comprender cómo un modelo entrenado produce una respuesta bajo restricciones de costo y tiempo.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Inferencia.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

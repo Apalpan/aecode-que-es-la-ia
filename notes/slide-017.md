@@ -1,11 +1,23 @@
-# Slide 017 · Los inviernos de la IA fueron crisis de promesas
+# Slide 017 · Modelo de IA vs. sistema de IA
 
-Objetivo: Explicar que límites de cómputo, datos y expectativas redujeron inversión sin detener el desarrollo científico.
+Objetivo: comprender Modelo de IA vs. sistema de IA y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: El modelo es un componente matemático; el sistema añade datos, interfaz, herramientas, políticas, evaluación y operación.
 
-Pregunta para la audiencia: ¿Qué promesa actual podría estar adelantada a la capacidad real?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Presentar los inviernos como ausencia total de investigación.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Transición: Un momento posterior reveló que los modelos también podían sorprender.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Human-in-the-Loop — HITL.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

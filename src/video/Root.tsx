@@ -1,6 +1,6 @@
 import "./index.css";
 import { Composition } from "remotion";
-import { AecodeIAMasterclass, MasterclassBlock, MasterclassClip } from "./Masterclass/MasterclassVideo";
+import { AecodeIAMasterclass, MasterclassBlock, MasterclassClip, masterclassPresentationSchema } from "./Masterclass/MasterclassVideo";
 import { getMasterclassBlockDuration, MASTERCLASS_BLOCKS, MASTERCLASS_DURATION, MASTERCLASS_FPS, MASTERCLASS_HEIGHT, MASTERCLASS_SLIDES, MASTERCLASS_WIDTH } from "../masterclass/data";
 import {
   FLASHCARDS_FPS,
@@ -22,6 +22,12 @@ export const RemotionRoot: React.FC = () => {
       fps={MASTERCLASS_FPS}
       width={MASTERCLASS_WIDTH}
       height={MASTERCLASS_HEIGHT}
+      schema={masterclassPresentationSchema}
+      defaultProps={{
+        showLayerRail: true,
+        showSource: true,
+        motionScale: 1,
+      }}
     />
     <Composition
       id="AECODE-IA-Tokens"

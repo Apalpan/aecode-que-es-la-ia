@@ -1,11 +1,23 @@
-# Slide 073 · No existe un ganador universal
+# Slide 073 · Tokenización
 
-Objetivo: Comparar por investigación, código, documentos, privacidad, costo, latencia y tool use.
+Objetivo: comprender Tokenización y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Proceso que convierte texto en tokens.
 
-Pregunta para la audiencia: ¿Qué tres criterios pesan más en su proceso?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Usar un benchmark agregado como decisión de compra.
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
 
-Transición: Un router puede automatizar parte de esta elección.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Vocabulario.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

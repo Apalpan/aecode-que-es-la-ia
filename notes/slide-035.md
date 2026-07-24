@@ -1,11 +1,23 @@
-# Slide 035 · y = f(w · x + b)
+# Slide 035 · Clasificación
 
-Objetivo: Desarmar entradas, pesos, sesgo, suma y activación con un ejemplo binario de riesgo.
+Objetivo: comprender Clasificación y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: La clasificación asigna una entrada a una categoría o nivel de riesgo.
 
-Pregunta para la audiencia: ¿Qué peso debería tener una RFI crítica?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Interpretar pesos aislados como explicación causal.
+Ejemplo AEC: Un equipo estima atraso, costo o anomalías y elige la métrica que protege la decisión.
 
-Transición: Sin no linealidad, muchas capas colapsan en una sola.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Traducir problemas de negocio en tareas medibles y modelos evaluables.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Clustering.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

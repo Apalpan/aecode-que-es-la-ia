@@ -1,16 +1,23 @@
-# Slide 007 · La ventaja pasa de acceder a integrar
+# Slide 007 · Taxonomía de la IA
 
-Objetivo: Contrastar uso casi universal con productividad percibida y avance de sistemas agentivos en industrias Design & Make.
+Objetivo: comprender Taxonomía de la IA y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: La jerarquía correcta separa campo, método, arquitectura, tarea, modelo y aplicación.
 
-Pregunta para la audiencia: ¿Qué proceso AEC está listo para integrar IA de extremo a extremo?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Generalizar la muestra de líderes a toda empresa constructora.
+Ejemplo AEC: Una revisión de seguridad combina una regla normativa, visión computacional y validación humana.
 
-Transición: El diplomado organiza esa transición en una ruta progresiva.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: Autodesk 2026 State of Design & Make: AI Pulse; 2.500 líderes globales.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuente visible: Autodesk AI Pulse 2026 · n=2.500 líderes
-https://www.autodesk.com/design-make/articles/2026-ai-pulse
+Criterio de decisión: Distinguir IA, automatización y modelos antes de hablar de herramientas.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: ANI — Artificial Narrow Intelligence.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

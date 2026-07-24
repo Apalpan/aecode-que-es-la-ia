@@ -1,11 +1,23 @@
-# Slide 014 · Entrada → función → salida
+# Slide 014 · IA agéntica
 
-Objetivo: Definir un modelo como una función parametrizada que transforma entradas en una salida probable.
+Objetivo: comprender IA agéntica y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Combina modelos con objetivos, herramientas, memoria y ciclos de ejecución.
 
-Pregunta para la audiencia: ¿Cuál sería la entrada y la salida de un detector de EPP?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Confundir una fórmula compacta con transparencia total.
+Ejemplo AEC: Una alerta de riesgo predice, explica y escala al responsable según el impacto de la decisión.
 
-Transición: Para crear valor, la función necesita datos, algoritmo y producto.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Elegir el grado de autonomía según impacto, evidencia y supervisión.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Modelos discriminativos vs. generativos.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

@@ -1,11 +1,23 @@
-# Slide 078 · Zero-shot, one-shot y few-shot cambian la referencia
+# Slide 078 · Self-Attention
 
-Objetivo: Resolver la misma tarea sin ejemplo, con uno y con varios ejemplos contrastivos.
+Objetivo: comprender Self-Attention y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Cada token observa los otros tokens de la secuencia para construir su significado contextual.
 
-Pregunta para la audiencia: ¿Qué ejemplo enseñaría mejor el estándar de calidad?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Usar ejemplos inconsistentes o con errores.
+Ejemplo AEC: Una RFI extensa se tokeniza y la atención relaciona cláusulas separadas por varias páginas.
 
-Transición: El prompt es solo una pieza del contexto.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Ver cómo el lenguaje se representa, contextualiza y transforma.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Query, Key y Value.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

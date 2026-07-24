@@ -1,11 +1,23 @@
-# Slide 023 · Una buena variable vuelve visible el patrón
+# Slide 023 · Dataset
 
-Objetivo: Transformar registros crudos en señales: tendencia, atraso acumulado, edad de RFI y variación de productividad.
+Objetivo: comprender Dataset y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Es una colección organizada de ejemplos para entrenar, validar o evaluar.
 
-Pregunta para la audiencia: ¿Qué variable resumiría mejor el deterioro de un frente?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Introducir información futura dentro de las features.
+Ejemplo AEC: El historial de avance se convierte en features, labels y particiones de entrenamiento verificables.
 
-Transición: Con ejemplos etiquetados entramos al aprendizaje supervisado.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
+
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
+
+Criterio de decisión: Convertir observaciones en señales y objetivos que un modelo pueda aprender.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Feature — característica.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE

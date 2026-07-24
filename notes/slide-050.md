@@ -1,16 +1,23 @@
-# Slide 050 · Generar, editar y controlar son capacidades distintas
+# Slide 050 · Forward Pass
 
-Objetivo: Clasificar modelos de imagen por generación, edición con referencia, velocidad, integración y control.
+Objetivo: comprender Forward Pass y ubicarlo en la capa correcta del sistema de IA.
 
-Qué señalar: sigue la construcción visual de izquierda a derecha y detente en el cambio de estado; la animación representa causalidad, no decoración.
+Definición simple: Es el recorrido de los datos desde la entrada hasta la salida.
 
-Pregunta para la audiencia: ¿El caso requiere creatividad abierta o consistencia geométrica?
+Qué señalar: sigue la construcción visual de izquierda a derecha; cada cambio representa una relación causal, no decoración.
 
-Riesgo de interpretación: Declarar un ganador universal por calidad estética.
+Ejemplo AEC: Una red aprende señales de productividad a partir de variables ponderadas y activaciones.
 
-Transición: Estas capacidades convergen con texto, audio y video.
+Pregunta para la audiencia: ¿Dónde aparece este concepto en un proceso real de diseño, construcción u operación?
 
-Fuentes: Google Gemini Models 2026; OpenAI Models 2026; Adobe Firefly.
+Mini ejercicio: identifica la entrada, la transformación, la salida y el responsable humano en el ejemplo.
 
-Fuente visible: Fuentes oficiales de OpenAI, Google y Adobe · corte 21-07-2026
-https://ai.google.dev/gemini-api/docs/models
+Criterio de decisión: Comprender cómo una red transforma entradas mediante pesos y activaciones.
+
+Riesgo de interpretación: confundir el concepto con una marca, una interfaz o una promesa comercial.
+
+Transición: Función de pérdida — Loss.
+
+Fuente editorial: Mapa maestro de IA moderna aportado por Alejandro; revisión editorial atribuida a Grok por el usuario y síntesis visual AECODE.
+
+Fuente visible: Mapa maestro de IA moderna · AECODE
