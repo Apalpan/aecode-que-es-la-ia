@@ -38,5 +38,5 @@ export default function App() {
     )
   }
 
-  return <MasterclassDeck initialSlide={currentSlide(hash)} />
+  return <MasterclassDeck key={hash} initialSlide={currentSlide(hash)} initialRoute={hash} />
 }

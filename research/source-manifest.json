@@ -1,6 +1,16 @@
 {
-  "accessedDate": "2026-07-21",
+  "accessedDate": "2026-07-28",
   "sources": [
+    {
+      "id": "local-ia-160-narrative",
+      "title": "IA 160 slides · narrativa de aprendizaje AECODE GEN+",
+      "type": "user-provided-pptx",
+      "location": "user-provided PPTX (not committed)",
+      "use": "Estructura pedagógica de analogía, aplicación/demo, guion docente y transferencia; no se reutilizó su diseño visual.",
+      "slides": [20, 40, 60, 80, 100, 120, 140, 160],
+      "confidence": "alta",
+      "requiresRefresh": false
+    },
     {
       "id": "local-temario-ed3",
       "title": "AECODE Diplomado AI - 2026 ED3",

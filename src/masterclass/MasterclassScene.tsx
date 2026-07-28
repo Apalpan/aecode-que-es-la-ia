@@ -1,18 +1,74 @@
 /* The shared web/video renderer receives a preloaded local logo URL. */
 /* eslint-disable @remotion/warn-native-media-tag */
 import type { CSSProperties, ReactNode } from 'react'
-import { Interactive } from 'remotion'
-import { KNOWLEDGE_LAYERS, type Accent, type KnowledgeLayer, type MasterclassSlide } from './data'
+import { Interactive, useRemotionEnvironment } from 'remotion'
+import { KNOWLEDGE_LAYERS, type Accent, type KnowledgeLayer, type MasterclassSlide, type VisualKind } from './data'
 
 const C = {
-  bg: '#F7F7FA', paper: '#FFFFFF', ink: '#202231', muted: '#62677D', faint: '#A4A8B8',
-  line: '#D9DCE7', violet: '#4A3AC1', blue: '#4465EE', green: '#17A96B', amber: '#D8941F', red: '#D95050',
-  lavender: '#EDEAFE', sky: '#E9EEFF', mint: '#E7F7EF', sand: '#FBF0DE', rose: '#FCECEC',
+  bg: '#FBFAFE', paper: '#FFFFFF', ink: '#0E101D', muted: '#4E5169', faint: '#757993',
+  line: '#E9E9EC', violet: '#7837DD', blue: '#3659C9', green: '#3D813F', amber: '#E4A025', red: '#E0575B',
+  lavender: '#F6F1FF', sky: '#EBF2FF', mint: '#F2F8E7', sand: '#FFF8E8', rose: '#FEF1F1',
 }
 
 const tone: Record<Accent, { main: string; soft: string }> = {
   violet: { main: C.violet, soft: C.lavender }, blue: { main: C.blue, soft: C.sky },
-  green: { main: C.green, soft: C.mint }, amber: { main: C.amber, soft: C.sand }, red: { main: C.red, soft: C.rose },
+  green: { main: C.green, soft: C.mint }, amber: { main: C.violet, soft: C.lavender }, red: { main: C.red, soft: C.rose },
+}
+
+type PresentationMode = 'theory' | 'bridge' | 'technical'
+
+const technicalVisuals = new Set<VisualKind>([
+  'tokens', 'perceptron', 'network', 'backprop', 'embeddings', 'latent',
+  'attention', 'transformer', 'diffusion', 'pipeline', 'api', 'rag', 'vectors',
+  'rag-tune', 'mcp', 'system-map', 'aec-rag', 'vision', 'matrix', 'layers',
+  'loss', 'threshold', 'routing', 'document',
+])
+
+const bridgeVisuals = new Set<VisualKind>([
+  'market', 'chess', 'quote', 'journey', 'alignment', 'hallucination',
+  'multimodal', 'evals', 'prompt', 'shots', 'context', 'guardrails', 'agent',
+  'react', 'hitl', 'multiagent', 'maturity', 'aec-cycle', 'roi',
+  'tool-landscape', 'vibe', 'diploma-loop', 'passport', 'takeaways',
+])
+
+const presentationModeFor = (visual: VisualKind): PresentationMode => {
+  if (technicalVisuals.has(visual)) return 'technical'
+  if (bridgeVisuals.has(visual)) return 'bridge'
+  return 'theory'
+}
+
+const presentationModes: Record<PresentationMode, {
+  label: string
+  intent: string
+  accent: string
+  surface: string
+  border: string
+  fontFamily: string
+}> = {
+  theory: {
+    label: 'Teoría',
+    intent: 'comprender',
+    accent: C.violet,
+    surface: 'rgba(255,255,255,.88)',
+    border: C.line,
+    fontFamily: 'Inter, Arial, sans-serif',
+  },
+  bridge: {
+    label: 'Puente',
+    intent: 'participar',
+    accent: C.blue,
+    surface: `linear-gradient(135deg, rgba(255,255,255,.94), ${C.lavender})`,
+    border: `${C.violet}2E`,
+    fontFamily: 'Inter, Arial, sans-serif',
+  },
+  technical: {
+    label: 'Diagrama técnico',
+    intent: 'operar',
+    accent: C.violet,
+    surface: C.lavender,
+    border: `${C.violet}38`,
+    fontFamily: '"JetBrains Mono", "SFMono-Regular", Consolas, monospace',
+  },
 }
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n))
@@ -20,7 +76,7 @@ const phase = (p: number, start = 0, end = 1) => clamp((p - start) / Math.max(0.
 const ease = (n: number) => 1 - Math.pow(1 - clamp(n), 3)
 const enter = (p: number, delay = 0): CSSProperties => {
   const v = ease(phase(p, delay, Math.min(1, delay + 0.24)))
-  return { opacity: v, transform: `translate3d(0, ${(1 - v) * 28}px, 0) scale(${0.985 + v * 0.015})` }
+  return { opacity: v, translate: `0 ${(1 - v) * 18}px` }
 }
 
 const lineDraw = (p: number, delay = 0): CSSProperties => {
@@ -32,10 +88,10 @@ function Node({ children, x, y, p, delay = 0, accent = 'violet', strong = false,
   children: ReactNode; x: number; y: number; p: number; delay?: number; accent?: Accent; strong?: boolean; width?: number
 }) {
   const t = tone[accent]
-  return <div style={{ position: 'absolute', left: x, top: y, width, minHeight: 72, padding: '17px 20px', borderRadius: 24,
+  return <div style={{ position: 'absolute', left: x, top: y, width, minHeight: 72, padding: '15px 18px', borderRadius: 18,
     display: 'grid', placeItems: 'center', textAlign: 'center', color: strong ? '#fff' : C.ink,
     background: strong ? t.main : 'rgba(255,255,255,.94)', border: `1px solid ${strong ? t.main : C.line}`,
-    boxShadow: strong ? `0 24px 52px ${t.main}35` : '0 18px 44px rgba(32,34,49,.08)', fontSize: 22, fontWeight: 760,
+    boxShadow: strong ? `0 16px 34px ${t.main}25` : '0 12px 28px rgba(30,20,60,.055)', fontSize: 21, fontWeight: 650,
     ...enter(p, delay) }}>{children}</div>
 }
 
@@ -55,14 +111,21 @@ function Flow({ items, p, accent = 'violet', compact = false }: { items: string[
 }
 
 function Divider({ slide, p }: { slide: MasterclassSlide; p: number }) {
-  const t = tone[slide.accent ?? 'violet']
-  return <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>
-    <div style={{ position: 'absolute', width: 760, height: 760, borderRadius: '50%', border: `1px solid ${t.main}33`, transform: `scale(${.82 + p * .18})` }} />
-    <div style={{ position: 'absolute', width: 520, height: 520, borderRadius: '50%', background: t.soft, opacity: .8, transform: `scale(${.72 + p * .28})` }} />
-    <div style={{ position: 'relative', textAlign: 'center', ...enter(p, .05) }}>
-      <div style={{ color: t.main, fontSize: 26, fontWeight: 850, letterSpacing: '.18em', textTransform: 'uppercase' }}>{slide.eyebrow}</div>
-      <h1 style={{ width: 1120, margin: '24px 0 0', color: C.ink, fontSize: 92, lineHeight: .98, letterSpacing: '-.055em', fontWeight: 760 }}>{slide.title}</h1>
-      <span style={{ display: 'inline-block', width: 150, height: 5, marginTop: 42, borderRadius: 10, background: `linear-gradient(90deg,${t.main},${C.green})`, transformOrigin: 'left', transform: `scaleX(${phase(p,.25,.75)})` }} />
+  return <div style={{ position: 'absolute', inset: 0, padding: '92px 104px 84px', display: 'grid', gridTemplateRows: 'auto 1fr auto' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 24, ...enter(p, .02) }}>
+      <span style={{ color: C.blue, fontFamily: 'Inter, Arial, sans-serif', fontSize: 16, fontWeight: 700, letterSpacing: '.22em', textTransform: 'uppercase' }}>{slide.eyebrow}</span>
+      <i style={{ flex: 1, height: 1, background: C.line }} />
+      <span style={{ color: C.faint, fontFamily: 'Inter, Arial, sans-serif', fontSize: 15, fontWeight: 600, letterSpacing: '.12em' }}>AECODE · IA</span>
+    </div>
+    <div style={{ alignSelf: 'center', maxWidth: 1510, ...enter(p, .08) }}>
+      <span style={{ display: 'block', color: C.violet, fontSize: 22, fontWeight: 650, letterSpacing: '.11em', textTransform: 'uppercase' }}>Ruta de aprendizaje</span>
+      <h1 style={{ margin: '30px 0 0', color: C.ink, fontSize: 100, lineHeight: .98, letterSpacing: '-.058em', fontWeight: 480, textWrap: 'balance' }}>{slide.title}</h1>
+      {slide.lead && <p style={{ maxWidth: 1120, margin: '38px 0 0', color: C.muted, fontSize: 29, lineHeight: 1.45, fontWeight: 450 }}>{slide.lead}</p>}
+    </div>
+    <div style={{ display: 'grid', gridTemplateColumns: '170px 1fr 260px', gap: 24, alignItems: 'center', ...enter(p, .28) }}>
+      <strong style={{ color: C.violet, fontSize: 64, fontWeight: 480, letterSpacing: '-.05em' }}>{String(slide.blockNumber ?? '').padStart(2, '0')}</strong>
+      <span style={{ height: 2, background: `linear-gradient(90deg, ${C.violet}, ${C.blue}, transparent)`, transformOrigin: 'left', transform: `scaleX(${phase(p,.3,.8)})` }} />
+      <span style={{ color: C.muted, fontSize: 18, fontWeight: 600, textAlign: 'right' }}>10 conceptos · una decisión observable</span>
     </div>
   </div>
 }
@@ -71,7 +134,7 @@ function Market({ items, p }: { items: string[]; p: number }) {
   const fallback = ['88% · organizaciones usan IA', '39% · habilidades cambiarán', '2,5× · ROI en Perú']
   const stats = (items.length ? items : fallback).slice(0, 3).map((item, i) => {
     const [value, ...label] = item.split(' · ')
-    return [value, label.join(' · '), [C.violet, C.blue, C.green][i]]
+    return [value, label.join(' · '), [C.violet, C.blue, C.ink][i]]
   })
   return <div style={{ position: 'relative', height: 470 }}>
     <svg viewBox="0 0 1280 470" style={{ position: 'absolute', inset: 0 }}>
@@ -94,8 +157,8 @@ function Timeline({ items, p }: { items: string[]; p: number }) {
       const x = 42 + i * (1180 / Math.max(1, items.length - 1)), y = 312 - i * (240 / Math.max(1, items.length - 1))
       const [year, label] = item.split(' · ')
       return <div key={item} style={{ position:'absolute', left:x, top:y, ...enter(p,.1+i*.08) }}>
-        <span style={{ width: 20, height: 20, borderRadius: '50%', display: 'block', background: i === items.length - 1 ? C.green : C.violet, boxShadow: `0 0 0 10px ${i === items.length - 1 ? C.mint : C.lavender}` }} />
-        <strong style={{ display:'block', marginTop:18, color:i === items.length - 1 ? C.green : C.ink, fontSize:25 }}>{year}</strong>
+        <span style={{ width: 20, height: 20, borderRadius: '50%', display: 'block', background: i === items.length - 1 ? C.blue : C.violet, boxShadow: `0 0 0 10px ${i === items.length - 1 ? C.sky : C.lavender}` }} />
+        <strong style={{ display:'block', marginTop:18, color:i === items.length - 1 ? C.blue : C.ink, fontSize:25 }}>{year}</strong>
         <span style={{ display:'block', marginTop:3, color:C.muted, fontSize:18, width:150 }}>{label}</span>
       </div>
     })}
@@ -146,9 +209,9 @@ function Branches({ items, p }: { items: string[]; p: number }) {
   return <div style={{position:'relative',height:455,width:1240,margin:'0 auto'}}>
     <Node x={0} y={175} p={p} delay={.02} strong width={190}>DATOS</Node>
     <svg viewBox="0 0 1240 455" style={{position:'absolute',inset:0}}>
-      {ys.map((y,i)=><path key={y} d={`M190 212 C390 212 430 ${y+42} 650 ${y+42} H1050`} fill="none" stroke={[C.violet,C.blue,C.green][i]} strokeWidth="4" strokeLinecap="round" style={lineDraw(p,.1+i*.08)}/>) }
+      {ys.map((y,i)=><path key={y} d={`M190 212 C390 212 430 ${y+42} 650 ${y+42} H1050`} fill="none" stroke={[C.violet,C.blue,C.ink][i]} strokeWidth="4" strokeLinecap="round" style={lineDraw(p,.1+i*.08)}/>) }
     </svg>
-    {items.map((item,i)=><Node key={item} x={760} y={ys[i]} p={p} delay={.25+i*.12} accent={(['violet','blue','green'] as Accent[])[i]} width={360}>{item}</Node>)}
+    {items.map((item,i)=><Node key={item} x={760} y={ys[i]} p={p} delay={.25+i*.12} accent={(['violet','blue','violet'] as Accent[])[i]} width={360}>{item}</Node>)}
   </div>
 }
 
@@ -464,7 +527,14 @@ function StudioRegion({ children, enabled, name, style }: {
   name: string
   style: CSSProperties
 }) {
-  if (enabled) return <Interactive.Div name={name} style={style}>{children}</Interactive.Div>
+  const { isRendering } = useRemotionEnvironment()
+  if (enabled && !isRendering) {
+    const { opacity, transform, translate, scale, rotate, ...editableStyle } = style
+    const motionStyle: CSSProperties = { opacity, transform, translate, scale, rotate }
+    return <Interactive.Div name={name} style={editableStyle}>
+      <div style={{ width: '100%', height: '100%', ...motionStyle }}>{children}</div>
+    </Interactive.Div>
+  }
   return <div style={style}>{children}</div>
 }
 
@@ -475,21 +545,20 @@ function LayerLegend({ active, p }: { active?: KnowledgeLayer; p: number }) {
     {layerOrder.map((layer, index) => {
       const meta = KNOWLEDGE_LAYERS[layer]
       const activeLayer = layer === active
-      const t = tone[meta.accent]
       return <div key={layer} style={{
-        minWidth: activeLayer ? 150 : 12,
-        height: 32,
-        padding: activeLayer ? '0 13px' : 0,
+        minWidth: activeLayer ? 142 : 8,
+        height: 28,
+        padding: activeLayer ? '0 12px' : 0,
         display: 'grid',
         placeItems: 'center',
         borderRadius: 999,
         overflow: 'hidden',
-        background: activeLayer ? t.soft : C.line,
-        border: `1px solid ${activeLayer ? `${t.main}55` : 'transparent'}`,
-        color: t.main,
-        fontSize: 13,
-        fontWeight: 900,
-        letterSpacing: '.08em',
+        background: activeLayer ? C.lavender : C.line,
+        border: `1px solid ${activeLayer ? `${C.violet}3D` : 'transparent'}`,
+        color: C.violet,
+        fontSize: 12,
+        fontWeight: 700,
+        letterSpacing: '.1em',
         textTransform: 'uppercase',
         opacity: phase(p, .04 + index * .035, .35 + index * .035),
       }}>{activeLayer ? meta.short : ''}</div>
@@ -498,15 +567,15 @@ function LayerLegend({ active, p }: { active?: KnowledgeLayer; p: number }) {
 }
 
 function BlockProgress({ blockNumber = 1, p }: { blockNumber?: number; p: number }) {
-  return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(16, 1fr)', gap: 5, width: 470 }}>
+  return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(16, 1fr)', gap: 4, width: 430 }}>
     {Array.from({ length: 16 }, (_, index) => {
       const current = index + 1 === blockNumber
       const passed = index + 1 < blockNumber
       return <span key={index} style={{
-        height: current ? 7 : 4,
+        height: current ? 5 : 3,
         alignSelf: 'center',
         borderRadius: 8,
-        background: current ? C.violet : passed ? `${C.violet}55` : C.line,
+        background: current ? C.violet : passed ? `${C.violet}42` : C.line,
         transformOrigin: 'left',
         transform: `scaleX(${phase(p, .02 + index * .012, .25 + index * .012)})`,
       }} />
@@ -514,8 +583,46 @@ function BlockProgress({ blockNumber = 1, p }: { blockNumber?: number; p: number
   </div>
 }
 
+function ModeStamp({ mode, p }: { mode: PresentationMode; p: number }) {
+  const meta = presentationModes[mode]
+  return <div style={{
+    position: 'absolute',
+    zIndex: 4,
+    right: 18,
+    top: 16,
+    minWidth: mode === 'technical' ? 212 : 164,
+    padding: '10px 13px',
+    display: 'grid',
+    gridTemplateColumns: '28px 1fr',
+    gap: 10,
+    alignItems: 'center',
+    borderRadius: mode === 'technical' ? 10 : 999,
+    background: mode === 'technical' ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,.86)',
+    border: `1px solid ${meta.border}`,
+    boxShadow: mode === 'technical' ? `4px 4px 0 ${C.violet}14` : 'none',
+    fontFamily: meta.fontFamily,
+    ...enter(p, .14),
+  }}>
+    <span style={{
+      display: 'grid',
+      placeItems: 'center',
+      width: 28,
+      height: 28,
+      borderRadius: mode === 'technical' ? 7 : '50%',
+      background: mode === 'bridge' ? C.sky : C.lavender,
+      color: meta.accent,
+      fontSize: 11,
+      fontWeight: 800,
+      letterSpacing: '.08em',
+    }}>{mode === 'technical' ? '</>' : String(mode === 'theory' ? 1 : 2).padStart(2, '0')}</span>
+    <span>
+      <strong style={{ display: 'block', color: C.ink, fontSize: 12, fontWeight: 760, letterSpacing: '.1em', textTransform: 'uppercase' }}>{meta.label}</strong>
+      <small style={{ display: 'block', marginTop: 2, color: meta.accent, fontSize: 11, fontWeight: 650, letterSpacing: '.08em' }}>{meta.intent}</small>
+    </span>
+  </div>
+}
+
 function InsightRail({ slide, p }: { slide: MasterclassSlide; p: number }) {
-  const t = tone[slide.accent ?? 'violet']
   const cards = [
     { label: 'Criterio de decisión', value: slide.criterion ?? 'Ubica el concepto en la capa correcta antes de elegir una herramienta.' },
     { label: 'Aplicación AEC', value: slide.aecExample ?? 'Conecta entrada, transformación, resultado y responsable humano.' },
@@ -523,17 +630,16 @@ function InsightRail({ slide, p }: { slide: MasterclassSlide; p: number }) {
   return <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, height: '100%' }}>
     {cards.map((card, index) => <div key={card.label} style={{
       position: 'relative',
-      padding: '21px 26px 20px 30px',
-      borderRadius: 22,
+      padding: '18px 24px 18px 28px',
+      borderRadius: 16,
       overflow: 'hidden',
-      background: index === 0 ? 'rgba(255,255,255,.94)' : t.soft,
-      border: `1px solid ${index === 0 ? C.line : `${t.main}38`}`,
-      boxShadow: '0 16px 40px rgba(32,34,49,.06)',
+      background: index === 0 ? C.paper : C.lavender,
+      border: `1px solid ${index === 0 ? C.line : `${C.violet}2E`}`,
       ...enter(p, .52 + index * .08),
     }}>
-      <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 5, background: index === 0 ? C.ink : t.main }} />
-      <span style={{ display: 'block', color: index === 0 ? C.muted : t.main, fontSize: 13, fontWeight: 950, letterSpacing: '.13em', textTransform: 'uppercase' }}>{card.label}</span>
-      <p style={{ margin: '9px 0 0', color: C.ink, fontSize: 19, lineHeight: 1.34, fontWeight: 720 }}>{card.value}</p>
+      <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, background: index === 0 ? C.ink : C.violet }} />
+      <span style={{ display: 'block', color: index === 0 ? C.muted : C.violet, fontSize: 12, fontWeight: 750, letterSpacing: '.15em', textTransform: 'uppercase' }}>{card.label}</span>
+      <p style={{ margin: '8px 0 0', color: C.ink, fontSize: 18, lineHeight: 1.34, fontWeight: 560 }}>{card.value}</p>
     </div>)}
   </div>
 }
@@ -542,29 +648,29 @@ function CoverMap({ p }: { p: number }) {
   const layers: Array<{ name: string; detail: string; accent: Accent }> = [
     { name: 'Principios', detail: 'por qué funciona', accent: 'violet' },
     { name: 'Patrones', detail: 'cómo resolverlo', accent: 'blue' },
-    { name: 'Arquitectura', detail: 'cómo confiar', accent: 'green' },
-    { name: 'Productos', detail: 'con qué ejecutarlo', accent: 'amber' },
+    { name: 'Arquitectura', detail: 'cómo confiar', accent: 'violet' },
+    { name: 'Productos', detail: 'con qué ejecutarlo', accent: 'blue' },
   ]
-  return <div style={{ position: 'relative', width: 650, height: 670 }}>
-    <SystemOrb p={p} />
+  return <div style={{ position: 'relative', width: 650, height: 620, padding: 28, borderRadius: 28, background: 'rgba(255,255,255,.76)', border: `1px solid ${C.line}`, boxShadow: '0 18px 44px rgba(30,20,60,.065)' }}>
+    <div style={{ position: 'absolute', inset: 28, borderRadius: 22, background: `linear-gradient(145deg, ${C.lavender}, ${C.paper} 54%, ${C.sky})`, opacity: .9, transform: `scale(${.97 + phase(p,.02,.6)*.03})` }} />
+    <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, height: '100%', alignContent: 'center' }}>
     {layers.map((layer, index) => {
       const t = tone[layer.accent]
       return <div key={layer.name} style={{
-        position: 'absolute',
-        left: index % 2 === 0 ? 2 : 386,
-        top: index < 2 ? 22 : 570,
-        width: 258,
-        padding: '18px 20px',
-        borderRadius: 20,
-        background: 'rgba(255,255,255,.92)',
-        border: `1px solid ${t.main}42`,
-        boxShadow: '0 18px 45px rgba(32,34,49,.08)',
-        ...enter(p, .32 + index * .07),
+        minHeight: 180,
+        padding: '28px 26px',
+        borderRadius: 18,
+        background: index === 0 ? C.violet : 'rgba(255,255,255,.9)',
+        border: `1px solid ${index === 0 ? C.violet : C.line}`,
+        boxShadow: index === 0 ? `0 16px 36px ${C.violet}24` : 'none',
+        ...enter(p, .24 + index * .08),
       }}>
-        <strong style={{ display: 'block', color: t.main, fontSize: 21 }}>{layer.name}</strong>
-        <span style={{ display: 'block', marginTop: 5, color: C.muted, fontSize: 15, fontWeight: 700 }}>{layer.detail}</span>
+        <span style={{ display: 'block', color: index === 0 ? 'rgba(255,255,255,.68)' : C.faint, fontSize: 12, fontWeight: 700, letterSpacing: '.16em' }}>0{index + 1}</span>
+        <strong style={{ display: 'block', marginTop: 32, color: index === 0 ? '#fff' : t.main, fontSize: 27, fontWeight: 540 }}>{layer.name}</strong>
+        <span style={{ display: 'block', marginTop: 8, color: index === 0 ? 'rgba(255,255,255,.78)' : C.muted, fontSize: 16, fontWeight: 500 }}>{layer.detail}</span>
       </div>
     })}
+    </div>
   </div>
 }
 
@@ -590,69 +696,81 @@ export function MasterclassScene({
   motionScale?: number
 }) {
   const p=clamp(progress * motionScale)
-  const t=tone[slide.accent??'violet']
   if(slide.visual==='divider') return <div style={shellStyle}><Backdrop p={p} accent={slide.accent}/><Divider slide={slide} p={p}/></div>
   if(slide.visual==='cover') return <div style={shellStyle}>
     <Backdrop p={p} accent="violet"/>
-    <StudioRegion enabled={studioInteractive} name="Portada · Marca" style={{position:'absolute',left:90,top:68,width:220,height:74,...enter(p,.02)}}>
-      <img src={logoSrc} alt="AECODE" style={{width:210,height:'auto'}}/>
+    <StudioRegion enabled={studioInteractive} name="Portada · Marca" style={{position:'absolute',left:94,top:62,width:190,height:66,...enter(p,.02)}}>
+      <img src={logoSrc} alt="AECODE" style={{width:178,height:'auto'}}/>
     </StudioRegion>
-    <StudioRegion enabled={studioInteractive} name="Portada · Título y promesa" style={{position:'absolute',left:90,top:214,width:1050,...enter(p,.08)}}>
-      <div style={{color:C.violet,fontSize:23,fontWeight:900,letterSpacing:'.17em',textTransform:'uppercase'}}>{slide.eyebrow}</div>
-      <h1 style={{margin:'28px 0 0',fontSize:103,lineHeight:.92,letterSpacing:'-.066em',fontWeight:780,color:C.ink}}>Mapa maestro<br/><span style={{background:`linear-gradient(90deg,${C.violet},${C.blue},${C.green})`,WebkitBackgroundClip:'text',color:'transparent'}}>de IA moderna.</span></h1>
-      <p style={{width:930,marginTop:36,fontSize:29,lineHeight:1.42,color:C.muted,fontWeight:650}}>{slide.lead}</p>
-      <div style={{display:'flex',gap:12,marginTop:34}}>{['160 conceptos','16 bloques','4 capas'].map((item, itemIndex)=><span key={item} style={{padding:'12px 16px',borderRadius:999,background:itemIndex===0?C.ink:C.paper,color:itemIndex===0?'#fff':C.violet,border:`1px solid ${itemIndex===0?C.ink:C.line}`,fontSize:16,fontWeight:900,...enter(p,.38+itemIndex*.06)}}>{item}</span>)}</div>
+    <StudioRegion enabled={studioInteractive} name="Portada · Título y promesa" style={{position:'absolute',left:94,top:206,width:1030,...enter(p,.08)}}>
+      <div style={{color:C.blue,fontFamily:'Inter, Arial, sans-serif',fontSize:17,fontWeight:700,letterSpacing:'.22em',textTransform:'uppercase'}}>{slide.eyebrow}</div>
+      <h1 style={{margin:'30px 0 0',fontSize:100,lineHeight:.98,letterSpacing:'-.065em',fontWeight:450,color:C.ink}}>Mapa maestro<br/><span style={{background:`linear-gradient(90deg,${C.violet},${C.blue})`,WebkitBackgroundClip:'text',color:'transparent'}}>de IA moderna</span></h1>
+      <p style={{width:920,marginTop:38,fontSize:27,lineHeight:1.5,color:C.muted,fontWeight:450}}>{slide.lead}</p>
+      <div style={{display:'flex',gap:10,marginTop:36}}>{['160 conceptos','16 bloques','4 capas'].map((item, itemIndex)=><span key={item} style={{padding:'12px 17px',borderRadius:12,background:itemIndex===0?C.violet:C.paper,color:itemIndex===0?'#fff':C.ink,border:`1px solid ${itemIndex===0?C.violet:C.line}`,fontSize:15,fontWeight:650,...enter(p,.38+itemIndex*.06)}}>{item}</span>)}</div>
     </StudioRegion>
-    <StudioRegion enabled={studioInteractive} name="Portada · Mapa de cuatro capas" style={{position:'absolute',right:86,top:144,width:650,height:680}}>
+    <StudioRegion enabled={studioInteractive} name="Portada · Mapa de cuatro capas" style={{position:'absolute',right:92,top:178,width:650,height:620}}>
       <CoverMap p={p}/>
     </StudioRegion>
-    <div style={{position:'absolute',left:90,right:90,bottom:54,display:'flex',alignItems:'center',gap:22,color:C.faint,fontSize:15,fontWeight:800,letterSpacing:'.08em'}}><span>PRINCIPIOS</span><i style={{flex:1,height:1,background:C.line}}/><span>PATRONES</span><i style={{flex:1,height:1,background:C.line}}/><span>ARQUITECTURA</span><i style={{flex:1,height:1,background:C.line}}/><span>PRODUCTOS</span></div>
+    <div style={{position:'absolute',left:94,right:94,bottom:54,display:'grid',gridTemplateColumns:'auto 1fr auto',alignItems:'center',gap:24,color:C.faint,fontFamily:'Inter, Arial, sans-serif',fontSize:13,fontWeight:650,letterSpacing:'.14em'}}><span>APRENDE</span><i style={{height:1,background:`linear-gradient(90deg,${C.violet},${C.blue},transparent)`}}/><span>APLICA · EVIDENCIA · VERIFICA</span></div>
   </div>
   if(slide.visual==='closing') return <div style={shellStyle}>
     <Backdrop p={p} accent="violet"/>
-    <StudioRegion enabled={studioInteractive} name="Cierre · Marca" style={{position:'absolute',left:90,top:70,width:220,height:74,...enter(p,.02)}}><img src={logoSrc} alt="AECODE" style={{width:210,height:'auto'}}/></StudioRegion>
-    <StudioRegion enabled={studioInteractive} name="Cierre · Tesis" style={{position:'absolute',inset:'145px 100px 130px',display:'grid',placeItems:'center',textAlign:'center',...enter(p,.08)}}>
+    <StudioRegion enabled={studioInteractive} name="Cierre · Marca" style={{position:'absolute',left:94,top:62,width:190,height:66,...enter(p,.02)}}><img src={logoSrc} alt="AECODE" style={{width:178,height:'auto'}}/></StudioRegion>
+    <StudioRegion enabled={studioInteractive} name="Cierre · Tesis" style={{position:'absolute',inset:'145px 105px 120px',display:'grid',placeItems:'center',textAlign:'center',...enter(p,.08)}}>
       <div>
-        <span style={{color:C.violet,fontSize:23,fontWeight:900,letterSpacing:'.17em'}}>LA IDEA CENTRAL</span>
-        <h1 style={{maxWidth:1480,margin:'30px auto 0',fontSize:88,lineHeight:1.02,letterSpacing:'-.055em',fontWeight:770,color:C.ink}}>{slide.title}</h1>
-        <p style={{maxWidth:1260,margin:'38px auto 0',fontSize:31,lineHeight:1.45,color:C.muted,fontWeight:650}}>{slide.lead}</p>
-        <div style={{display:'flex',justifyContent:'center',gap:11,marginTop:48}}>{layerOrder.map((layer, layerIndex)=>{const meta=KNOWLEDGE_LAYERS[layer];const layerTone=tone[meta.accent];return <span key={layer} style={{padding:'13px 18px',borderRadius:999,background:layerTone.soft,color:layerTone.main,border:`1px solid ${layerTone.main}36`,fontSize:16,fontWeight:900,...enter(p,.42+layerIndex*.07)}}>{meta.short}</span>})}</div>
-        <span style={{display:'block',width:200,height:6,borderRadius:9,margin:'48px auto 0',background:`linear-gradient(90deg,${C.violet},${C.blue},${C.green})`,transform:`scaleX(${phase(p,.62,.94)})`}}/>
+        <span style={{color:C.blue,fontFamily:'Inter, Arial, sans-serif',fontSize:17,fontWeight:700,letterSpacing:'.22em'}}>LA IDEA CENTRAL</span>
+        <h1 style={{maxWidth:1500,margin:'34px auto 0',fontSize:88,lineHeight:1.05,letterSpacing:'-.056em',fontWeight:470,color:C.ink}}>{slide.title}</h1>
+        <p style={{maxWidth:1220,margin:'38px auto 0',fontSize:29,lineHeight:1.5,color:C.muted,fontWeight:450}}>{slide.lead}</p>
+        <div style={{display:'flex',justifyContent:'center',gap:10,marginTop:48}}>{layerOrder.map((layer, layerIndex)=>{const meta=KNOWLEDGE_LAYERS[layer];return <span key={layer} style={{padding:'12px 17px',borderRadius:12,background:layerIndex===0?C.violet:C.paper,color:layerIndex===0?'#fff':C.ink,border:`1px solid ${layerIndex===0?C.violet:C.line}`,fontSize:15,fontWeight:650,...enter(p,.42+layerIndex*.07)}}>{meta.short}</span>})}</div>
+        <span style={{display:'block',width:230,height:3,borderRadius:9,margin:'48px auto 0',background:`linear-gradient(90deg,${C.violet},${C.blue})`,transform:`scaleX(${phase(p,.62,.94)})`}}/>
       </div>
     </StudioRegion>
   </div>
+  const presentationMode = presentationModeFor(slide.visual)
+  const modeMeta = presentationModes[presentationMode]
+  const technicalGrid = presentationMode === 'technical'
+    ? `linear-gradient(${C.violet}0D 1px, transparent 1px), linear-gradient(90deg, ${C.violet}0D 1px, transparent 1px)`
+    : undefined
   return <div style={shellStyle}>
     <Backdrop p={p} accent={slide.accent}/>
-    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Marca`} style={{position:'absolute',left:82,top:54,width:176,height:62}}>
-      <img src={logoSrc} alt="AECODE" style={{width:170,height:'auto',opacity:.96}}/>
+    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Marca`} style={{position:'absolute',left:88,top:52,width:158,height:58}}>
+      <img src={logoSrc} alt="AECODE" style={{width:150,height:'auto',opacity:.96}}/>
     </StudioRegion>
-    <div style={{position:'absolute',left:304,top:73}}><BlockProgress blockNumber={slide.blockNumber} p={p}/></div>
-    {showLayerRail && <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Capa`} style={{position:'absolute',right:330,top:59}}><LayerLegend active={slide.layer} p={p}/></StudioRegion>}
-    <div style={{position:'absolute',right:86,top:68,color:C.faint,fontSize:16,fontWeight:900,letterSpacing:'.11em'}}>CONCEPTO {String(slide.conceptNumber ?? index+1).padStart(3,'0')} / 160</div>
-    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Título`} style={{position:'absolute',left:86,right:86,top:132,height:190,...enter(p,.01)}}>
-      <div style={{color:t.main,fontSize:18,fontWeight:950,letterSpacing:'.145em',textTransform:'uppercase'}}>{slide.eyebrow} · {slide.module}</div>
-      <h1 style={{maxWidth:1540,margin:'14px 0 0',fontSize:65,lineHeight:1.01,letterSpacing:'-.052em',fontWeight:770,color:C.ink,textWrap:'balance'}}>{slide.title}</h1>
-      {slide.lead&&<p style={{maxWidth:1510,marginTop:13,fontSize:23,lineHeight:1.34,color:C.muted,fontWeight:650}}>{slide.lead}</p>}
+    <div style={{position:'absolute',left:284,top:71}}><BlockProgress blockNumber={slide.blockNumber} p={p}/></div>
+    {showLayerRail && <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Capa`} style={{position:'absolute',right:318,top:58}}><LayerLegend active={slide.layer} p={p}/></StudioRegion>}
+    <div style={{position:'absolute',right:88,top:66,color:C.faint,fontFamily:'Inter, Arial, sans-serif',fontSize:14,fontWeight:650,letterSpacing:'.15em'}}>CONCEPTO {String(slide.conceptNumber ?? index+1).padStart(3,'0')} / 160</div>
+    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Título`} style={{position:'absolute',left:88,right:88,top:128,height:182,...enter(p,.01)}}>
+      <div style={{color:modeMeta.accent,fontFamily:'Inter, Arial, sans-serif',fontSize:15,fontWeight:700,letterSpacing:'.18em',textTransform:'uppercase'}}>{slide.eyebrow} · {slide.module}</div>
+      <h1 style={{maxWidth:1600,margin:'16px 0 0',fontSize:61,lineHeight:1.03,letterSpacing:'-.052em',fontWeight:490,color:C.ink,textWrap:'balance'}}>{slide.title}</h1>
+      {slide.lead&&<p style={{maxWidth:1500,marginTop:14,fontSize:22,lineHeight:1.42,color:C.muted,fontWeight:450}}>{slide.lead}</p>}
     </StudioRegion>
-    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Diagrama`} style={{position:'absolute',left:44,right:44,top:326,height:430,overflow:'hidden'}}>
-      <div style={{width:'113.64%',marginLeft:'-6.82%',transform:'scale(.88)',transformOrigin:'top center'}}><Visual slide={slide} p={p}/></div>
+    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Diagrama`} style={{
+      position:'absolute',
+      left:88,
+      right:88,
+      top:324,
+      height:438,
+      overflow:'hidden',
+      borderRadius:presentationMode === 'technical' ? 18 : 24,
+      background:modeMeta.surface,
+      backgroundImage:technicalGrid,
+      backgroundSize:presentationMode === 'technical' ? '32px 32px' : undefined,
+      border:`1px solid ${modeMeta.border}`,
+      boxShadow:presentationMode === 'technical' ? `6px 6px 0 ${C.violet}12` : 'none',
+    }}>
+      <ModeStamp mode={presentationMode} p={p}/>
+      <div style={{width:'112%',marginLeft:'-6%',paddingTop:8,transform:'scale(.88)',transformOrigin:'top center'}}><Visual slide={slide} p={p}/></div>
     </StudioRegion>
-    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Criterio y aplicación`} style={{position:'absolute',left:86,right:86,bottom:76,height:152}}>
+    <StudioRegion enabled={studioInteractive} name={`Concepto ${slide.conceptNumber ?? index} · Criterio y aplicación`} style={{position:'absolute',left:88,right:88,bottom:76,height:132}}>
       <InsightRail slide={slide} p={p}/>
     </StudioRegion>
-    {showSource&&slide.source&&<div style={{position:'absolute',left:86,bottom:31,maxWidth:1460,color:C.faint,fontSize:14,fontWeight:700}}>Fuente editorial: {slide.source}</div>}
-    <div style={{position:'absolute',right:86,bottom:31,color:C.faint,fontSize:14,fontWeight:800}}>Escena {String(index+1).padStart(3,'0')} / {String(total).padStart(3,'0')}</div>
+    {showSource&&slide.source&&<div style={{position:'absolute',left:88,bottom:31,maxWidth:1460,color:C.faint,fontSize:13,fontWeight:550}}>Fuente editorial: {slide.source}</div>}
+    <div style={{position:'absolute',right:88,bottom:31,color:C.faint,fontFamily:'Inter, Arial, sans-serif',fontSize:13,fontWeight:650,letterSpacing:'.08em'}}>ESCENA {String(index+1).padStart(3,'0')} / {String(total).padStart(3,'0')}</div>
   </div>
 }
 
-const shellStyle: CSSProperties={position:'relative',width:1920,height:1080,overflow:'hidden',background:C.bg,fontFamily:'Manrope, Inter, Arial, sans-serif',color:C.ink}
+const shellStyle: CSSProperties={position:'relative',width:1920,height:1080,overflow:'hidden',background:C.bg,fontFamily:'Manrope, Inter, Arial, sans-serif',color:C.ink,textRendering:'optimizeLegibility'}
 
-function Backdrop({p,accent='violet'}:{p:number;accent?:Accent}){
-  const t=tone[accent]
-  return <><div style={{position:'absolute',inset:0,background:`radial-gradient(circle at ${72-p*5}% ${18+p*4}%,${t.soft} 0,transparent 34%),radial-gradient(circle at 8% 94%,${C.mint} 0,transparent 25%),${C.bg}`}}/><div style={{position:'absolute',inset:0,backgroundImage:`linear-gradient(${C.violet}0C 1px,transparent 1px),linear-gradient(90deg,${C.violet}0C 1px,transparent 1px)`,backgroundSize:'64px 64px',maskImage:'linear-gradient(to bottom,black,transparent 82%)',opacity:.48}}/></>
-}
-
-function SystemOrb({p}:{p:number}){
-  const rings=[500,370,240]
-  return <div style={{position:'relative',width:590,height:720}}>{rings.map((size,i)=><div key={size} style={{position:'absolute',left:'50%',top:'48%',width:size,height:size,translate:'-50% -50%',borderRadius:'50%',border:`2px solid ${[C.violet,C.blue,C.green][i]}55`,background:`${[C.lavender,C.sky,C.mint][i]}22`,transform:`scale(${phase(p,.12+i*.1,.58+i*.1)})`}}/>)}<div style={{position:'absolute',left:'50%',top:'48%',translate:'-50% -50%',width:150,height:150,borderRadius:'50%',display:'grid',placeItems:'center',background:C.ink,color:'#fff',fontSize:48,fontWeight:900,boxShadow:'0 35px 90px rgba(32,34,49,.25)',...enter(p,.45)}}>IA</div>{[['DATOS',40,120],['MODELO',380,100],['TOOLS',410,475],['HUMANO',20,515]].map((x,i)=><span key={String(x[0])} style={{position:'absolute',left:Number(x[1]),top:Number(x[2]),padding:'12px 18px',borderRadius:999,background:C.paper,border:`1px solid ${C.line}`,color:[C.violet,C.blue,C.green,C.ink][i],fontSize:18,fontWeight:850,...enter(p,.4+i*.09)}}>{x[0]}</span>)}</div>
+function Backdrop({p}:{p:number;accent?:Accent}){
+  return <><div style={{position:'absolute',inset:0,background:`linear-gradient(180deg,${C.paper} 0%,${C.paper} 54%,${C.bg} 100%)`}}/><div style={{position:'absolute',inset:0,backgroundImage:`linear-gradient(${C.violet}0A 1px,transparent 1px),linear-gradient(90deg,${C.violet}0A 1px,transparent 1px)`,backgroundSize:'72px 72px',maskImage:'linear-gradient(to bottom,black,transparent 76%)',opacity:.42,transform:`translateY(${(1-p)*5}px)`}}/><div style={{position:'absolute',left:'54%',right:'-8%',bottom:'-42%',height:'62%',borderRadius:'50%',background:`radial-gradient(circle,${C.lavender},transparent 70%)`,opacity:.72}}/></>
 }

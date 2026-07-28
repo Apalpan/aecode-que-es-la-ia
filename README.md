@@ -10,6 +10,8 @@ Masterclass interactiva con 160 conceptos para la Sesión 0 del Diplomado de Int
 - Repetir la animación con `R`; pausar o activar movimiento con `P`.
 - Sistema visual AECODE light: logo transparente, Manrope, violeta/azul/verde y malla tecnológica sutil.
 - 160 escenas conceptuales diagramadas, más portada y síntesis, con definición, criterio de decisión, aplicación AEC y notas didácticas.
+- Ocho puentes interactivos cada veinte conceptos, con 32 microflashcards de recuperación, contraste, mecanismo y transferencia AEC.
+- Respuesta con teclado o tacto, revelado explícito, análisis de distractores, confianza, progreso local y repaso de conceptos débiles.
 - Edición directa de regiones clave en Remotion Studio: marca, título, diagrama, capa y banda de aplicación.
 - Laboratorio de flashcards preservado en `#/flashcards`.
 
@@ -30,6 +32,7 @@ El contenido conecta los 160 conceptos aportados con casos AEC y el loop de apre
 - [Fact ledger](research/facts.md)
 - [Guía de edición](docs/EDITING.md)
 - [Guía de actualización de datos](docs/DATA_UPDATES.md)
+- [Arquitectura de puentes interactivos](docs/PUENTES_INTERACTIVOS.md)
 
 ## Ejecutar
 
@@ -64,6 +67,7 @@ npm run video:render:routing
 Composiciones:
 
 - `AECODE-Diplomado-IA-Sesion0` · master completo · 1920×1080 · 30 fps · 16:32.
+- `AECODE-Diplomado-IA-Con-Puentes` · versión extendida con checkpoints de aprendizaje.
 - `AECODE-IA-Bloque-01` a `AECODE-IA-Bloque-16` · recorridos modulares de diez conceptos.
 - Clips independientes: tokens, clasificación, loss, self-attention, RAG, model routing y caso AEC.
 
