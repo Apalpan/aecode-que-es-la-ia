@@ -210,7 +210,8 @@ try {
   await waitFor('.mc-overview-panel')
   assert.equal(await page.evaluate(() => document.querySelectorAll('.mc-modules button').length), 16)
   assert.equal(await page.evaluate(() => document.querySelectorAll('.mc-layer-filters button').length), 5)
-  assert.equal(await page.evaluate(() => document.querySelectorAll('.mc-index-list li').length), 162)
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.mc-index-list li').length), 170)
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.mc-index-list button.bridge').length), 8)
   await page.evaluate(() => {
     const input = document.querySelector('.mc-overview-head input')
     if (!(input instanceof HTMLInputElement)) throw new Error('No existe búsqueda del índice.')
@@ -227,7 +228,7 @@ try {
   const severeLogs = browserLogs.filter((log) => ['error', 'fatal'].includes(log.level))
   assert.deepEqual(severeLogs, [])
 
-  console.log('QA web OK · laboratorio completo + masterclass 162 escenas, 16 bloques, búsqueda y navegación.')
+  console.log('QA web OK · laboratorio completo + masterclass 162 escenas canónicas, 8 puentes, 16 bloques, búsqueda y navegación.')
 } finally {
   await page.close().catch(() => undefined)
   await browser.close({ silent: true }).catch(() => undefined)

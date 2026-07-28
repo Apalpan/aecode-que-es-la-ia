@@ -1,6 +1,16 @@
 import "./index.css";
 import { Composition } from "remotion";
-import { AecodeIAMasterclass, MasterclassBlock, MasterclassClip, masterclassPresentationSchema } from "./Masterclass/MasterclassVideo";
+import {
+  AecodeIABridgeCollection,
+  AecodeIAEditableMasterclass,
+  AecodeIAMasterclass,
+  AecodeIAMasterclassWithBridges,
+  MasterclassBlock,
+  MasterclassClip,
+  MASTERCLASS_BRIDGES_DURATION,
+  MASTERCLASS_WITH_BRIDGES_DURATION,
+  masterclassPresentationSchema,
+} from "./Masterclass/MasterclassVideo";
 import { getMasterclassBlockDuration, MASTERCLASS_BLOCKS, MASTERCLASS_DURATION, MASTERCLASS_FPS, MASTERCLASS_HEIGHT, MASTERCLASS_SLIDES, MASTERCLASS_WIDTH } from "../masterclass/data";
 import {
   FLASHCARDS_FPS,
@@ -28,6 +38,46 @@ export const RemotionRoot: React.FC = () => {
         showSource: true,
         motionScale: 1,
       }}
+    />
+    <Composition
+      id="AECODE-Diplomado-IA-Editable"
+      component={AecodeIAEditableMasterclass}
+      durationInFrames={MASTERCLASS_DURATION}
+      fps={MASTERCLASS_FPS}
+      width={MASTERCLASS_WIDTH}
+      height={MASTERCLASS_HEIGHT}
+      schema={masterclassPresentationSchema}
+      defaultProps={{
+        showLayerRail: true,
+        showSource: true,
+        motionScale: 1,
+      }}
+    />
+    <Composition
+      id="AECODE-Diplomado-IA-Con-Puentes"
+      component={AecodeIAMasterclassWithBridges}
+      durationInFrames={MASTERCLASS_WITH_BRIDGES_DURATION}
+      fps={MASTERCLASS_FPS}
+      width={MASTERCLASS_WIDTH}
+      height={MASTERCLASS_HEIGHT}
+    />
+    <Composition
+      id="AECODE-IA-Puentes-Interactivos"
+      component={AecodeIABridgeCollection}
+      durationInFrames={MASTERCLASS_BRIDGES_DURATION}
+      fps={MASTERCLASS_FPS}
+      width={MASTERCLASS_WIDTH}
+      height={MASTERCLASS_HEIGHT}
+      defaultProps={{ studioInteractive: false }}
+    />
+    <Composition
+      id="AECODE-IA-Puentes-Editable"
+      component={AecodeIABridgeCollection}
+      durationInFrames={MASTERCLASS_BRIDGES_DURATION}
+      fps={MASTERCLASS_FPS}
+      width={MASTERCLASS_WIDTH}
+      height={MASTERCLASS_HEIGHT}
+      defaultProps={{ studioInteractive: true }}
     />
     <Composition
       id="AECODE-IA-Tokens"
