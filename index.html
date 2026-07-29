@@ -20,18 +20,27 @@
     <meta property="og:image" content="https://apalpan.github.io/aecode-que-es-la-ia/media/aecode-que-es-la-ia-cover.png" />
     <meta name="theme-color" content="#0E1121" />
     <script>
-      // Flash-free theme: aplica el tema guardado antes del primer paint. Oscuro AECODE por defecto.
+      // Flash-free theme: las superficies editoriales abren en claro antes del primer paint.
       (function () {
         try {
           var t = localStorage.getItem('aecode-ia-theme');
           var lab = location.hash.indexOf('#/flashcards') === 0;
-          if (t !== 'dark' && t !== 'light') t = lab ? 'light' : 'dark';
+          var essentials = location.hash.indexOf('#/ia/esenciales') === 0;
+          if (t !== 'dark' && t !== 'light') t = lab || essentials ? 'light' : 'dark';
+          if (essentials) t = 'light';
           document.documentElement.dataset.theme = t;
-          document.documentElement.dataset.deck = lab ? 'flashcards' : 'ia';
+          document.documentElement.dataset.deck = essentials ? 'essentials' : lab ? 'flashcards' : 'ia';
           document.documentElement.style.colorScheme = t;
+          if (essentials) {
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f0e9');
+          }
         } catch (e) {
-          document.documentElement.dataset.theme = 'dark';
-          document.documentElement.dataset.deck = 'ia';
+          var fallbackLab = location.hash.indexOf('#/flashcards') === 0;
+          var fallbackEssentials = location.hash.indexOf('#/ia/esenciales') === 0;
+          var fallbackTheme = fallbackLab || fallbackEssentials ? 'light' : 'dark';
+          document.documentElement.dataset.theme = fallbackTheme;
+          document.documentElement.dataset.deck = fallbackEssentials ? 'essentials' : fallbackLab ? 'flashcards' : 'ia';
+          document.documentElement.style.colorScheme = fallbackTheme;
         }
       })();
     </script>

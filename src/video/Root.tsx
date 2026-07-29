@@ -21,6 +21,13 @@ import {
   FlashcardsCinematic,
   cinematicSchema,
 } from "./Flashcards/FlashcardsCinematic";
+import {
+  ESSENTIAL20_HEIGHT,
+  ESSENTIAL20_INTRO_DURATION,
+  ESSENTIAL20_INTRO_FPS,
+  ESSENTIAL20_WIDTH,
+  Essential20Intro,
+} from "./Essential20/Essential20Intro";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -181,6 +188,14 @@ export const RemotionRoot: React.FC = () => {
         levelScores: { basico: 100, intermedio: 80, avanzado: 60, experto: 40 },
         levelCoverage: { basico: true, intermedio: true, avanzado: true, experto: true },
       }}
+    />
+    <Composition
+      id="AECODE-IA-Esenciales-20-Intro"
+      component={Essential20Intro}
+      durationInFrames={ESSENTIAL20_INTRO_DURATION}
+      fps={ESSENTIAL20_INTRO_FPS}
+      width={ESSENTIAL20_WIDTH}
+      height={ESSENTIAL20_HEIGHT}
     />
     </>
   );
