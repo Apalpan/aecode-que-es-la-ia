@@ -4,6 +4,7 @@ import { openBrowser } from '@remotion/renderer'
 
 const baseUrl = process.env.AECODE_QA_URL ?? 'http://127.0.0.1:5173/aecode-que-es-la-ia/'
 const outputDir = 'qa/essential20-web'
+const storageKey = 'aecode.ia.essentials.v1'
 const delay = (milliseconds = 180) => new Promise((resolve) => setTimeout(resolve, milliseconds))
 
 await mkdir(outputDir, { recursive: true })
@@ -25,11 +26,26 @@ page.setDefaultTimeout(5_000)
 const waitFor = async (selector, timeout = 7_000) => {
   const startedAt = Date.now()
   while (Date.now() - startedAt < timeout) {
-    const found = await page.evaluate((value) => Boolean(document.querySelector(value)), selector)
-    if (found) return
+    if (await page.evaluate((value) => Boolean(document.querySelector(value)), selector)) return
     await delay(80)
   }
   throw new Error(`No apareció ${selector}`)
+}
+
+const clickText = async (text) => {
+  await page.evaluate((label) => {
+    const button = [...document.querySelectorAll('button')].find((node) => node.textContent?.includes(label))
+    if (!(button instanceof HTMLButtonElement)) throw new Error(`No existe el botón: ${label}`)
+    if (button.disabled) throw new Error(`El botón está deshabilitado: ${label}`)
+    button.click()
+  }, text)
+  await delay(220)
+}
+
+const press = async (key, code = key, modifiers = 0) => {
+  await page._client().send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, modifiers })
+  await page._client().send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, modifiers })
+  await delay(220)
 }
 
 const screenshot = async (name) => {
@@ -41,110 +57,202 @@ const screenshot = async (name) => {
   await writeFile(`${outputDir}/${name}.png`, Buffer.from(value.data, 'base64'))
 }
 
-const press = async (key, code = key) => {
-  await page._client().send('Input.dispatchKeyEvent', { type: 'keyDown', key, code })
-  await page._client().send('Input.dispatchKeyEvent', { type: 'keyUp', key, code })
-  await delay(220)
-}
-
 try {
-  await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1, isMobile: false, hasTouch: false })
+  await page.setViewport({ width: 1440, height: 960, deviceScaleFactor: 1, isMobile: false, hasTouch: false })
   await page.goto({ url: `${baseUrl}#/ia/esenciales`, timeout: 15_000 })
-  await waitFor('.essential20-app')
-  await delay()
-  assert.match(await page.evaluate(() => location.hash), /#\/ia\/esenciales\/1$/)
+  await waitFor('.e20-cover')
+  await page.evaluate((key) => localStorage.removeItem(key), storageKey)
+  await page.goto({ url: `${baseUrl}#/ia/esenciales`, timeout: 15_000 })
+  await waitFor('.e20-cover')
 
   const cover = await page.evaluate(() => ({
-    title: document.querySelector('.e20-editorial h1')?.textContent ?? '',
-    scene: document.querySelector('.e20-scene-meta')?.textContent ?? '',
-    options: document.querySelectorAll('.e20-option').length,
-    deck: document.documentElement.dataset.deck,
+    hash: location.hash,
+    hook: document.querySelector('.e20-cover h1')?.textContent ?? '',
+    promise: document.querySelector('.e20-cover-promise')?.textContent ?? '',
+    acts: document.querySelectorAll('.e20-cover-acts li').length,
+    ctas: document.querySelectorAll('.e20-cover-actions button').length,
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
   }))
-  assert.equal(cover.title, 'Inteligencia Artificial')
-  assert.match(cover.scene, /01 \/ 20/)
-  assert.equal(cover.options, 4)
-  assert.equal(cover.deck, 'essentials')
+  assert.equal(cover.hash, '#/ia/esenciales')
+  assert.match(cover.hook, /Una respuesta convincente/)
+  assert.match(cover.promise, /En 30 minutos/)
+  assert.equal(cover.acts, 4)
+  assert.equal(cover.ctas >= 2, true)
   assert.equal(cover.overflow, false)
-  await screenshot('01-portada-slide-01')
+  await screenshot('01-cover')
 
+  await page.goto({ url: `${baseUrl}#/ia/esenciales/1`, timeout: 15_000 })
+  await waitFor('.e20-individual-main')
+  assert.equal(await page.evaluate(() => document.querySelector('.e20-editorial h1')?.textContent), 'Inteligencia Artificial')
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-option').length), 4)
+  await press('ArrowRight', 'ArrowRight')
+  assert.equal(await page.evaluate(() => location.hash), '#/ia/esenciales/1')
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-analysis'))), false)
+  await press('1', 'Digit1')
+  assert.equal(await page.evaluate(() => document.querySelector('.e20-option')?.getAttribute('aria-pressed')), 'true')
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-analysis'))), false)
+  await press('Enter', 'Enter')
+  await waitFor('.e20-analysis-compact')
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-option').length), 0)
+  assert.match(await page.evaluate(() => document.querySelector('.e20-source')?.textContent ?? ''), /Fuente/)
+  await clickText('Lo tenía claro')
+  await press('ArrowRight', 'ArrowRight')
+  assert.equal(await page.evaluate(() => location.hash), '#/ia/esenciales/2')
+
+  await page.evaluate((key) => localStorage.removeItem(key), storageKey)
+  await page.goto({ url: `${baseUrl}#/ia/esenciales/1`, timeout: 15_000 })
+  await waitFor('.e20-individual-main')
+  await clickText('Aula')
+  await waitFor('.e20-classroom-question')
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-thesis'))), false)
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-visual'))), false)
+  await press('ArrowRight', 'ArrowRight')
+  assert.equal(await page.evaluate(() => location.hash), '#/ia/esenciales/1')
+  await press('1', 'Digit1')
+  await press('Enter', 'Enter')
+  await waitFor('.e20-classroom-answer')
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-thesis'))), true)
+  await press('Enter', 'Enter')
+  await waitFor('.e20-classroom-transfer')
+  assert.match(await page.evaluate(() => document.querySelector('.e20-classroom-transfer')?.textContent ?? ''), /Regla mental/)
+  assert.match(await page.evaluate(() => document.querySelector('.e20-classroom-transfer')?.textContent ?? ''), /Fuente/)
+  await press('Enter', 'Enter')
+  assert.equal(await page.evaluate(() => location.hash), '#/ia/esenciales/2')
+
+  await page.goto({ url: `${baseUrl}#/ia/esenciales/5`, timeout: 15_000 })
+  await waitFor('.e20-classroom-question')
+  await press('1', 'Digit1')
+  await press('Enter', 'Enter')
+  await press('Enter', 'Enter')
+  await press('Enter', 'Enter')
+  await waitFor('.e20-checkpoint')
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-checkpoint-concepts > span').length), 5)
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-checkpoint-rubric li').length), 3)
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-timer'))), true)
+  await clickText('Iniciar')
+  await clickText('Pausar')
+  await clickText('Reiniciar')
+  await clickText('Completar checkpoint')
+  const persistedCheckpoint = await page.evaluate((key) => {
+    const state = JSON.parse(localStorage.getItem(key) ?? '{}')
+    return {
+      version: state.version,
+      checkpoint: state.scenes?.['esencial-05']?.checkpointComplete,
+      completedAt: state.completedAt,
+    }
+  }, storageKey)
+  assert.equal(persistedCheckpoint.version, 2)
+  assert.equal(persistedCheckpoint.checkpoint, true)
+  assert.equal(persistedCheckpoint.completedAt, undefined)
+  await screenshot('02-classroom-checkpoint')
+
+  await page.goto({ url: `${baseUrl}#/ia/esenciales/resultados`, timeout: 15_000 })
+  await waitFor('.e20-results')
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-diagnostic-grid article').length), 4)
+  assert.match(await page.evaluate(() => document.querySelector('.e20-diagnostic-grid')?.textContent ?? ''), /No evaluado/)
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-pilot-fields textarea').length), 7)
+  await page.evaluate(() => {
+    const textarea = document.querySelector('.e20-pilot-fields textarea')
+    if (!(textarea instanceof HTMLTextAreaElement)) throw new Error('No existe campo de proceso.')
+    const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set
+    setter?.call(textarea, 'Clasificar RFIs por riesgo técnico')
+    textarea.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await delay()
+  await page.goto({ url: `${baseUrl}#/ia/esenciales/resultados?persist=1`, timeout: 15_000 })
+  await waitFor('.e20-results')
+  assert.equal(await page.evaluate(() => document.querySelector('.e20-pilot-fields textarea')?.value), 'Clasificar RFIs por riesgo técnico')
+  await screenshot('03-results')
+
+  await page.evaluate((key) => localStorage.setItem(key, '{corrupto'), storageKey)
+  await page.goto({ url: `${baseUrl}#/ia/esenciales`, timeout: 15_000 })
+  await waitFor('.e20-cover')
+  assert.equal(await page.evaluate(() => document.querySelector('.e20-cover-outcome dd')?.textContent), '0/20')
+
+  await page.evaluate((key) => localStorage.setItem(key, JSON.stringify({
+    version: 1,
+    mode: 'individual',
+    lastScene: 1,
+    scenes: {
+      'esencial-01': {
+        selectedId: 'a',
+        revealed: true,
+        confidence: 'sure',
+        answeredAt: '2026-07-29T00:00:00.000Z',
+      },
+    },
+  })), storageKey)
+  await page.goto({ url: `${baseUrl}#/ia/esenciales/resultados?migrate=1`, timeout: 15_000 })
+  await waitFor('.e20-results')
+  assert.equal(await page.evaluate(() => document.querySelector('.e20-diagnostic-grid article strong')?.textContent?.includes('1/1')), true)
+
+  await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1, isMobile: false, hasTouch: false })
+  await page.evaluate((key) => {
+    const state = JSON.parse(localStorage.getItem(key) ?? '{}')
+    state.version = 2
+    state.mode = 'classroom'
+    state.pilot = state.pilot ?? {}
+    localStorage.setItem(key, JSON.stringify(state))
+  }, storageKey)
+  await page.goto({ url: `${baseUrl}#/ia/esenciales/1?classroom=720`, timeout: 15_000 })
+  await waitFor('.e20-classroom-question')
+  const classroom720 = await page.evaluate(() => {
+    const header = document.querySelector('.e20-header')?.getBoundingClientRect()
+    const footer = document.querySelector('.e20-footer')?.getBoundingClientRect()
+    return {
+      documentScroll: document.documentElement.scrollHeight > document.documentElement.clientHeight,
+      appScroll: document.querySelector('.essential20-app').scrollHeight > document.querySelector('.essential20-app').clientHeight,
+      headerVisible: Boolean(header && header.top >= 0),
+      footerVisible: Boolean(footer && footer.bottom <= innerHeight + 1),
+    }
+  })
+  assert.equal(classroom720.documentScroll, false)
+  assert.equal(classroom720.appScroll, false)
+  assert.equal(classroom720.headerVisible, true)
+  assert.equal(classroom720.footerVisible, true)
+  await screenshot('04-classroom-1280x720')
+
+  await page.setViewport({ width: 320, height: 720, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+  await page.goto({ url: `${baseUrl}#/ia/esenciales`, timeout: 15_000 })
+  await waitFor('.e20-cover')
+  const mobile = await page.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    minTarget: Math.min(...[...document.querySelectorAll('.essential20-app button')].map((button) => {
+      const rect = button.getBoundingClientRect()
+      return rect.width > 0 && rect.height > 0 ? Math.min(rect.width, rect.height) : Number.POSITIVE_INFINITY
+    })),
+  }))
+  assert.equal(mobile.overflow, false)
+  assert.equal(mobile.minTarget >= 44, true, `Target mínimo: ${mobile.minTarget}px`)
+
+  await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1, isMobile: false, hasTouch: false })
+  await page.goto({ url: `${baseUrl}#/ia/esenciales/1?modal=1`, timeout: 15_000 })
+  await waitFor('.essential20-app')
   await page.evaluate(() => {
     const trigger = document.querySelector('[aria-label="Abrir índice"]')
-    if (!(trigger instanceof HTMLButtonElement)) throw new Error('No existe el botón de índice.')
+    if (!(trigger instanceof HTMLButtonElement)) throw new Error('No existe botón de índice.')
     trigger.click()
   })
   await waitFor('#e20-index-dialog')
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Cerrar índice')
-  await page._client().send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', modifiers: 8 })
-  await page._client().send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', modifiers: 8 })
+  await press('Tab', 'Tab', 8)
   assert.match(await page.evaluate(() => document.activeElement?.textContent ?? ''), /20/)
-  await page._client().send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab' })
-  await page._client().send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab' })
-  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Cerrar índice')
-  for (let index = 0; index < 21; index += 1) {
-    await page._client().send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab' })
-    await page._client().send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab' })
-  }
-  await delay()
+  await press('Tab', 'Tab')
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Cerrar índice')
   await press('Escape', 'Escape')
   assert.equal(await page.evaluate(() => Boolean(document.querySelector('#e20-index-dialog'))), false)
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Abrir índice')
 
-  await page.evaluate(() => {
-    const option = document.querySelectorAll('.e20-option')[1]
-    if (!(option instanceof HTMLButtonElement)) throw new Error('No existe la alternativa 2.')
-    option.click()
-  })
-  assert.equal(await page.evaluate(() => document.querySelector('.e20-reveal-button')?.hasAttribute('disabled')), false)
-  await press('Enter', 'Enter')
-  await waitFor('.e20-analysis')
-  assert.match(await page.evaluate(() => document.querySelector('.e20-result')?.textContent ?? ''), /A ·/)
-  assert.match(await page.evaluate(() => document.querySelector('.e20-analysis-grid')?.textContent ?? ''), /Transferencia AEC/)
-  await screenshot('02-respuesta-revelada')
-
-  await page.goto({ url: `${baseUrl}#/ia/esenciales/10`, timeout: 15_000 })
-  await waitFor('.essential20-app')
-  assert.equal(await page.evaluate(() => document.querySelector('.e20-editorial h1')?.textContent), 'Alucinación y grounding')
-  assert.match(await page.evaluate(() => document.querySelector('.e20-scene-meta')?.textContent ?? ''), /Checkpoint/)
-
-  await press('1', 'Digit1')
-  assert.equal(await page.evaluate(() => document.querySelector('.e20-option')?.getAttribute('aria-pressed')), 'true')
-  await press('Enter', 'Enter')
-  await waitFor('.e20-analysis')
-  await press('ArrowLeft', 'ArrowLeft')
-  await waitFor('.essential20-app')
-  assert.match(await page.evaluate(() => location.hash), /\/9$/)
-  await press('ArrowRight', 'ArrowRight')
-  assert.match(await page.evaluate(() => location.hash), /\/10$/)
-
-  await page.setViewport({ width: 320, height: 720, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
-  await page.goto({ url: `${baseUrl}#/ia/esenciales/1`, timeout: 15_000 })
-  await waitFor('.essential20-app')
-  const mobile = await page.evaluate(() => ({
-    overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    minTarget: Math.min(
-      ...[...document.querySelectorAll('.essential20-app button')].map((button) => {
-        const rect = button.getBoundingClientRect()
-        return rect.width > 0 && rect.height > 0 ? Math.min(rect.width, rect.height) : Number.POSITIVE_INFINITY
-      }),
-    ),
-  }))
-  assert.equal(mobile.overflow, false)
-  assert.equal(mobile.minTarget >= 44, true, `Target mínimo detectado: ${mobile.minTarget}px`)
-  await screenshot('03-mobile-320')
-
   await page._client().send('Emulation.setEmulatedMedia', {
     media: 'screen',
     features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
   })
-  await page.goto({ url: `${baseUrl}?reduced=1#/ia/esenciales/1`, timeout: 15_000 })
-  await waitFor('.essential20-app')
-  const reduced = await page.evaluate(() => getComputedStyle(document.querySelector('.e20-option')).transitionDuration)
+  await page.goto({ url: `${baseUrl}#/ia/esenciales?reduced=1`, timeout: 15_000 })
+  await waitFor('.e20-cover')
+  const reduced = await page.evaluate(() => getComputedStyle(document.querySelector('.e20-primary-button')).transitionDuration)
   assert.match(reduced, /0\.00001s|1e-05s|0\.01ms|0s/)
   await page._client().send('Emulation.setEmulatedMedia', { media: 'screen', features: [] })
 
-  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false, hasTouch: false })
   await page.goto({ url: `${baseUrl}#/flashcards`, timeout: 15_000 })
   await waitFor('.lab-home')
   await page.goto({ url: `${baseUrl}#/ia/1`, timeout: 15_000 })
@@ -152,7 +260,7 @@ try {
 
   const severeLogs = browserLogs.filter((log) => ['error', 'fatal'].includes(log.level))
   assert.deepEqual(severeLogs, [])
-  console.log('QA Essential20 OK · slide 1, reveal, deep link 10, teclado, 320 px, reduced motion y rutas legacy.')
+  console.log('QA Essential20 v2 OK · cover, beats, checkpoint, resultados, persistencia, 1280x720, 320px, foco y rutas legacy.')
 } finally {
   await page.close().catch(() => undefined)
   await browser.close({ silent: true }).catch(() => undefined)

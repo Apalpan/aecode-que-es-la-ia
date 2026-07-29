@@ -23,6 +23,7 @@ export type EssentialVisualKind =
   | 'value'
 
 export type EssentialMode = 'individual' | 'classroom'
+export type EssentialVisualGrammar = 'causal' | 'comparison' | 'layers-cycle' | 'evidence-threshold' | 'checkpoint-decision'
 
 export interface EssentialAct {
   id: string
@@ -54,12 +55,32 @@ export interface EssentialProgress {
   revealed: boolean
   confidence?: Confidence
   answeredAt: string
+  checkpointComplete?: boolean
+}
+
+export interface PilotAEC {
+  proceso: string
+  entrada: string
+  salida: string
+  evidencia: string
+  limiteHumano: string
+  responsable: string
+  metrica: string
+}
+
+export interface EssentialCheckpoint {
+  act: EssentialAct['number']
+  title: string
+  prompt: string
+  aecCase: string
+  rubric: readonly [string, string, string]
 }
 
 export interface EssentialState {
-  version: 1
+  version: 2
   mode: EssentialMode
   scenes: Record<string, EssentialProgress>
   lastScene: number
+  pilot: PilotAEC
   completedAt?: string
 }

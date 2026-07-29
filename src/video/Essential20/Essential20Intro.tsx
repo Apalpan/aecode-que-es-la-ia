@@ -7,14 +7,13 @@ export const ESSENTIAL20_WIDTH = 1920
 export const ESSENTIAL20_HEIGHT = 1080
 
 const palette = {
-  paper: 'oklch(0.965 0.014 88)',
-  white: 'oklch(0.992 0.006 88)',
-  ink: 'oklch(0.255 0.058 265)',
-  muted: 'oklch(0.49 0.035 269)',
-  rule: 'oklch(0.83 0.024 288)',
-  accent: 'oklch(0.52 0.15 288)',
-  accentStrong: 'oklch(0.41 0.15 288)',
-  accentSoft: 'oklch(0.94 0.035 288)',
+  paper: '#F7F4EE',
+  white: '#FFFFFF',
+  ink: '#0E101D',
+  muted: '#4E5169',
+  rule: '#D9D9E2',
+  accent: '#7837DD',
+  accentSoft: '#F6F1FF',
 }
 
 const acts = [
@@ -24,10 +23,19 @@ const acts = [
   ['04', 'Confianza', 'Cómo gobernar y crear valor'],
 ] as const
 
+const pilotFields = ['Proceso', 'Entrada', 'Salida', 'Evidencia', 'Límite humano', 'Responsable', 'Métrica']
+
 const clamp = {
   extrapolateLeft: 'clamp' as const,
   extrapolateRight: 'clamp' as const,
 }
+
+const opacityBetween = (frame: number, points: [number, number, number, number]) => interpolate(
+  frame,
+  points,
+  [0, 1, 1, 0],
+  { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) },
+)
 
 export function Essential20Intro() {
   const frame = useCurrentFrame()
@@ -37,17 +45,11 @@ export function Essential20Intro() {
       style={{
         backgroundColor: palette.paper,
         color: palette.ink,
-        fontFamily: 'Manrope Variable, Manrope, Arial, sans-serif',
+        fontFamily: 'Manrope, Arial, sans-serif',
         overflow: 'hidden',
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          inset: 44,
-          border: `1px solid ${palette.rule}`,
-        }}
-      />
+      <div style={{ position: 'absolute', inset: 44, border: `1px solid ${palette.rule}` }} />
 
       <header
         style={{
@@ -60,172 +62,98 @@ export function Essential20Intro() {
           alignItems: 'center',
           paddingBottom: 24,
           borderBottom: `2px solid ${palette.ink}`,
-          opacity: interpolate(frame, [0, 24], [0, 1], {
-            ...clamp,
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'flex-end',
-              width: 54,
-              height: 54,
-              padding: 10,
-              gap: 5,
-              backgroundColor: palette.ink,
-            }}
-          >
+          <div style={{ display: 'flex', alignItems: 'flex-end', width: 54, height: 54, padding: 10, gap: 5, backgroundColor: palette.ink }}>
             {[15, 24, 34].map((height, index) => (
-              <div
-                key={height}
-                style={{
-                  width: 8,
-                  height,
-                  backgroundColor: index === 2 ? palette.accent : palette.white,
-                }}
-              />
+              <div key={height} style={{ width: 8, height, backgroundColor: index === 2 ? palette.accent : palette.white }} />
             ))}
           </div>
           <div>
             <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: 3 }}>AECODE</div>
             <div style={{ marginTop: 4, color: palette.muted, fontSize: 16, fontWeight: 600, letterSpacing: 1.4 }}>
-              DIPLOMADO IA APLICADA AL SECTOR AEC
+              IA APLICADA AL SECTOR AEC
             </div>
           </div>
         </div>
-        <div style={{ color: palette.accentStrong, fontSize: 22, fontWeight: 750 }}>12 s · apertura editorial</div>
+        <div style={{ color: palette.accent, fontSize: 22, fontWeight: 750 }}>20 conceptos · 4 checkpoints · 1 piloto</div>
       </header>
 
       <section
         style={{
           position: 'absolute',
-          top: 210,
-          left: 92,
-          width: 980,
-          opacity: interpolate(frame, [10, 54, 88, 112], [0, 1, 1, 0], {
-            ...clamp,
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
-          translate: `0 ${interpolate(frame, [10, 54], [38, 0], {
-            ...clamp,
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          })}px`,
+          inset: '220px 92px 130px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          opacity: interpolate(frame, [0, 70, 90], [1, 1, 0], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
       >
-        <div style={{ color: palette.accentStrong, fontSize: 24, fontWeight: 800, letterSpacing: 3 }}>
-          IA · 20 CONCEPTOS ESENCIALES
-        </div>
-        <h1
-          style={{
-            margin: '26px 0 0',
-            maxWidth: 940,
-            fontSize: 114,
-            fontWeight: 650,
-            letterSpacing: -5,
-            lineHeight: 0.93,
-          }}
-        >
-          De la idea al sistema que decide.
+        <div style={{ color: palette.accent, fontSize: 24, fontWeight: 800, letterSpacing: 3 }}>LA TENSIÓN</div>
+        <h1 style={{ maxWidth: 1450, margin: '28px 0 0', fontSize: 112, fontWeight: 470, letterSpacing: -5, lineHeight: 0.96 }}>
+          Una respuesta convincente<br />puede estar equivocada.
         </h1>
-        <p style={{ margin: '34px 0 0', maxWidth: 780, color: palette.muted, fontSize: 34, lineHeight: 1.35 }}>
-          Un mapa para entender, cuestionar y aplicar IA con evidencia en proyectos AEC.
+        <p style={{ maxWidth: 1050, margin: '38px 0 0', color: palette.muted, fontSize: 34, lineHeight: 1.35 }}>
+          En 30 minutos podrás distinguir 20 conceptos y diseñar un primer caso de IA confiable.
         </p>
       </section>
-
-      <div
-        style={{
-          position: 'absolute',
-          top: 242,
-          right: 92,
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 250px)',
-          gap: 12,
-          opacity: interpolate(frame, [74, 108, 184, 206], [0, 1, 1, 0], {
-            ...clamp,
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
-        }}
-      >
-        {acts.map(([number, title, description], index) => {
-          const localStart = 78 + index * 10
-          return (
-            <article
-              key={number}
-              style={{
-                minHeight: 220,
-                padding: 24,
-                border: `1px solid ${index === 3 ? palette.accent : palette.rule}`,
-                backgroundColor: index === 3 ? palette.accentSoft : palette.white,
-                opacity: interpolate(frame, [localStart, localStart + 24], [0, 1], {
-                  ...clamp,
-                  easing: Easing.bezier(0.16, 1, 0.3, 1),
-                }),
-                translate: `0 ${interpolate(frame, [localStart, localStart + 24], [24, 0], {
-                  ...clamp,
-                  easing: Easing.bezier(0.16, 1, 0.3, 1),
-                })}px`,
-              }}
-            >
-              <span style={{ color: palette.accent, fontSize: 20, fontWeight: 800 }}>{number}</span>
-              <strong style={{ display: 'block', marginTop: 42, fontSize: 31, fontWeight: 720 }}>{title}</strong>
-              <p style={{ margin: '10px 0 0', color: palette.muted, fontSize: 21, lineHeight: 1.35 }}>{description}</p>
-            </article>
-          )
-        })}
-      </div>
 
       <section
         style={{
           position: 'absolute',
-          left: 92,
-          right: 92,
-          top: 266,
-          opacity: interpolate(frame, [212, 236, 288, 308], [0, 1, 1, 0], {
-            ...clamp,
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
+          inset: '218px 92px 130px',
+          opacity: opacityBetween(frame, [75, 90, 155, 170]),
         }}
       >
-        <div style={{ color: palette.accentStrong, fontSize: 23, fontWeight: 800, letterSpacing: 3 }}>
-          EL LOOP DE CRITERIO
+        <div style={{ color: palette.accent, fontSize: 23, fontWeight: 800, letterSpacing: 3 }}>CUATRO ACTOS</div>
+        <h2 style={{ margin: '18px 0 0', fontSize: 64, fontWeight: 480, letterSpacing: -2.5 }}>Una decisión confiable se construye por capas.</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', marginTop: 52, border: `1px solid ${palette.rule}` }}>
+          {acts.map(([number, title, description], index) => (
+            <article
+              key={number}
+              style={{
+                minHeight: 300,
+                padding: 30,
+                borderRight: index < 3 ? `1px solid ${palette.rule}` : undefined,
+                backgroundColor: index === 3 ? palette.accentSoft : palette.white,
+                opacity: interpolate(frame, [80 + index * 6, 100 + index * 6], [0.25, 1], { ...clamp }),
+              }}
+            >
+              <span style={{ color: palette.accent, fontSize: 20, fontWeight: 800 }}>{number}</span>
+              <strong style={{ display: 'block', marginTop: 86, fontSize: 38, fontWeight: 560 }}>{title}</strong>
+              <p style={{ margin: '12px 0 0', color: palette.muted, fontSize: 22, lineHeight: 1.35 }}>{description}</p>
+            </article>
+          ))}
         </div>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(5, 1fr)',
-            marginTop: 32,
-            border: `1px solid ${palette.rule}`,
-            backgroundColor: palette.white,
-          }}
-        >
-          {['Concepto', 'Pregunta', 'Decisión', 'Evidencia', 'Regla mental'].map((label, index) => (
+      </section>
+
+      <section
+        style={{
+          position: 'absolute',
+          inset: '224px 92px 130px',
+          opacity: opacityBetween(frame, [160, 178, 235, 250]),
+        }}
+      >
+        <div style={{ color: palette.accent, fontSize: 23, fontWeight: 800, letterSpacing: 3 }}>EL LOOP DE CRITERIO</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', marginTop: 40, border: `1px solid ${palette.rule}`, backgroundColor: palette.white }}>
+          {['Pregunta', 'Decisión', 'Veredicto', 'Transferencia', 'Evidencia'].map((label, index) => (
             <div
               key={label}
               style={{
-                position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                minHeight: 310,
-                padding: 30,
+                minHeight: 400,
+                padding: 32,
                 borderRight: index < 4 ? `1px solid ${palette.rule}` : undefined,
-                backgroundColor: index === 3 ? palette.accentSoft : palette.white,
-                opacity: interpolate(frame, [216 + index * 8, 240 + index * 8], [0.24, 1], {
-                  ...clamp,
-                  easing: Easing.bezier(0.16, 1, 0.3, 1),
-                }),
+                backgroundColor: index === 4 ? palette.accentSoft : palette.white,
+                opacity: interpolate(frame, [166 + index * 7, 188 + index * 7], [0.2, 1], { ...clamp }),
               }}
             >
-              <span style={{ color: palette.accent, fontSize: 18, fontWeight: 800 }}>
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <strong style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.15 }}>{label}</strong>
-              <span style={{ color: palette.muted, fontSize: 19 }}>
-                {['Entender', 'Contrastar', 'Elegir', 'Verificar', 'Recordar'][index]}
-              </span>
+              <span style={{ color: palette.accent, fontSize: 18, fontWeight: 800 }}>{String(index + 1).padStart(2, '0')}</span>
+              <strong style={{ fontSize: 36, fontWeight: 550, lineHeight: 1.1 }}>{label}</strong>
+              <span style={{ color: palette.muted, fontSize: 19 }}>{['Votar', 'Elegir', 'Comprender', 'Aplicar', 'Demostrar'][index]}</span>
             </div>
           ))}
         </div>
@@ -234,38 +162,63 @@ export function Essential20Intro() {
       <section
         style={{
           position: 'absolute',
-          inset: '250px 92px 120px',
+          inset: '214px 92px 128px',
+          display: 'grid',
+          gridTemplateColumns: '0.8fr 1.2fr',
+          alignItems: 'center',
+          gap: 80,
+          opacity: opacityBetween(frame, [240, 258, 300, 315]),
+        }}
+      >
+        <div>
+          <div style={{ color: palette.accent, fontSize: 23, fontWeight: 800, letterSpacing: 3 }}>RESULTADO OBSERVABLE</div>
+          <h2 style={{ margin: '26px 0 0', fontSize: 82, fontWeight: 470, letterSpacing: -3.5, lineHeight: 0.98 }}>Una ficha de piloto AEC.</h2>
+          <p style={{ margin: '28px 0 0', color: palette.muted, fontSize: 29, lineHeight: 1.4 }}>
+            El modelo no es el producto. El proceso, la evidencia y el responsable sí.
+          </p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', borderTop: `1px solid ${palette.rule}`, borderLeft: `1px solid ${palette.rule}` }}>
+          {pilotFields.map((field, index) => (
+            <div
+              key={field}
+              style={{
+                minHeight: index === 6 ? 132 : 112,
+                gridColumn: index === 6 ? '1 / -1' : undefined,
+                padding: 22,
+                borderRight: `1px solid ${palette.rule}`,
+                borderBottom: `1px solid ${palette.rule}`,
+                backgroundColor: index === 6 ? palette.accentSoft : palette.white,
+              }}
+            >
+              <span style={{ color: palette.accent, fontSize: 17, fontWeight: 800 }}>{String(index + 1).padStart(2, '0')}</span>
+              <strong style={{ display: 'block', marginTop: 18, fontSize: 27, fontWeight: 560 }}>{field}</strong>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section
+        style={{
+          position: 'absolute',
+          inset: '230px 92px 130px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          opacity: interpolate(frame, [312, 338], [0, 1], {
-            ...clamp,
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
+          opacity: interpolate(frame, [305, 326], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
       >
-        <div style={{ color: palette.accentStrong, fontSize: 24, fontWeight: 800, letterSpacing: 3 }}>
-          UNA TESIS POR ESCENA
-        </div>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 24 }}>
-          <h2 style={{ maxWidth: 1260, margin: 0, fontSize: 96, fontWeight: 650, letterSpacing: -4, lineHeight: 1 }}>
-            Entender para decidir.<br />Decidir para construir.
-          </h2>
-          <div
-            style={{
-              display: 'grid',
-              placeItems: 'center',
-              width: 190,
-              height: 190,
-              border: `2px solid ${palette.accent}`,
-              borderRadius: '50%',
-              color: palette.accentStrong,
-              fontSize: 50,
-              fontWeight: 800,
-            }}
-          >
-            20
+        <div style={{ color: palette.accent, fontSize: 24, fontWeight: 800, letterSpacing: 3 }}>CIERRE</div>
+        <h2 style={{ maxWidth: 1500, margin: '28px 0 0', fontSize: 116, fontWeight: 470, letterSpacing: -5, lineHeight: 0.94 }}>
+          Distingue. Verifica.<br />Diseña un piloto confiable.
+        </h2>
+        <div style={{ display: 'flex', alignItems: 'center', marginTop: 48, gap: 20 }}>
+          <div style={{ padding: '18px 26px', backgroundColor: palette.accent, color: palette.white, fontSize: 25, fontWeight: 750 }}>
+            Individual
           </div>
+          <div style={{ padding: '18px 26px', border: `1px solid ${palette.accent}`, color: palette.accent, fontSize: 25, fontWeight: 750 }}>
+            Aula
+          </div>
+          <span style={{ color: palette.muted, fontSize: 24 }}>20 decisiones · 4 checkpoints · evidencia editable</span>
         </div>
       </section>
 
@@ -285,7 +238,7 @@ export function Essential20Intro() {
         }}
       >
         <span>aecode.ai · aprendizaje aplicado</span>
-        <span>4 actos · 4 checkpoints · 20 decisiones</span>
+        <span>IA · 20 conceptos esenciales</span>
       </footer>
     </AbsoluteFill>
   )
