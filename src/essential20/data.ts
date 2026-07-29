@@ -1,5 +1,5 @@
 import { FLASHCARDS } from '../flashcards/data'
-import type { EssentialAct, EssentialMetadata, EssentialScene } from './types'
+import type { EssentialAct, EssentialCheckpoint, EssentialMetadata, EssentialScene } from './types'
 
 export const ESSENTIAL_ACTS: readonly EssentialAct[] = [
   {
@@ -263,6 +263,53 @@ export const ESSENTIAL_SCENES: readonly EssentialScene[] = ESSENTIAL_METADATA.ma
   }
   return { ...metadata, card, actMeta }
 })
+
+export const ESSENTIAL_CHECKPOINTS: Readonly<Record<EssentialAct['number'], EssentialCheckpoint>> = {
+  1: {
+    act: 1,
+    title: 'De la automatización al modelo',
+    prompt: 'Explica qué aprende, cuándo entrena y qué salida produce.',
+    aecCase: 'Una constructora quiere anticipar retrasos usando avance, restricciones y desempeño histórico.',
+    rubric: [
+      'Distingue regla fija, ML y Deep Learning.',
+      'Separa entrenamiento de inferencia.',
+      'Declara objetivo y salida medible.',
+    ],
+  },
+  2: {
+    act: 2,
+    title: 'Del texto plausible a la evidencia',
+    prompt: 'Diseña el contexto mínimo para una respuesta que pueda verificarse.',
+    aecCase: 'Un asistente contractual debe responder sobre una cláusula sin inventar citas ni usar versiones obsoletas.',
+    rubric: [
+      'Identifica tokens, contexto y modalidad.',
+      'Recupera por significado cuando corresponde.',
+      'Exige fuente y fragmento verificable.',
+    ],
+  },
+  3: {
+    act: 3,
+    title: 'Del modelo aislado al sistema que actúa',
+    prompt: 'Define qué busca, qué herramienta usa y cómo verifica el resultado.',
+    aecCase: 'ICEBOT debe leer compromisos, consultar responsables y actualizar el estado sin exceder permisos.',
+    rubric: [
+      'Separa conocimiento vivo de conducta estable.',
+      'Valida parámetros y permisos antes de ejecutar.',
+      'Conserva estado, resultado y trazabilidad.',
+    ],
+  },
+  4: {
+    act: 4,
+    title: 'De la demo al piloto confiable',
+    prompt: 'Convierte una oportunidad en un proceso medible, gobernado y reversible.',
+    aecCase: 'Una empresa evalúa automatizar facturas y enviar sólo excepciones a revisión humana.',
+    rubric: [
+      'Define problema y objetivo operacional.',
+      'Declara evidencia, límite y control humano.',
+      'Asigna owner, métrica y criterio de rollback.',
+    ],
+  },
+}
 
 export function essentialScene(number: number): EssentialScene {
   return ESSENTIAL_SCENES[Math.max(0, Math.min(ESSENTIAL_SCENES.length - 1, number - 1))]

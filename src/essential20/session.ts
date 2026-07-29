@@ -1,14 +1,25 @@
 import type { Confidence, FlashcardOption } from '../flashcards/types'
 import { ESSENTIAL_SCENES } from './data'
-import type { EssentialMode, EssentialProgress, EssentialState } from './types'
+import type { EssentialMode, EssentialProgress, EssentialState, PilotAEC } from './types'
 
 export const ESSENTIAL_STORAGE_KEY = 'aecode.ia.essentials.v1'
 
+const EMPTY_PILOT: PilotAEC = {
+  proceso: '',
+  entrada: '',
+  salida: '',
+  evidencia: '',
+  limiteHumano: '',
+  responsable: '',
+  metrica: '',
+}
+
 const EMPTY_STATE: EssentialState = {
-  version: 1,
+  version: 2,
   mode: 'individual',
   scenes: {},
   lastScene: 1,
+  pilot: EMPTY_PILOT,
 }
 
 function validOption(value: unknown): value is FlashcardOption['id'] {
@@ -26,7 +37,8 @@ function validProgress(value: unknown): value is EssentialProgress {
     validOption(progress.selectedId) &&
     typeof progress.revealed === 'boolean' &&
     typeof progress.answeredAt === 'string' &&
-    (progress.confidence === undefined || validConfidence(progress.confidence))
+    (progress.confidence === undefined || validConfidence(progress.confidence)) &&
+    (progress.checkpointComplete === undefined || typeof progress.checkpointComplete === 'boolean')
   )
 }
 
@@ -34,20 +46,30 @@ export function loadEssentialState(): EssentialState {
   try {
     const raw = localStorage.getItem(ESSENTIAL_STORAGE_KEY)
     if (!raw) return { ...EMPTY_STATE }
-    const parsed = JSON.parse(raw) as Partial<EssentialState>
-    if (parsed.version !== 1 || !parsed.scenes || typeof parsed.scenes !== 'object') {
+    const parsed = JSON.parse(raw) as Partial<Omit<EssentialState, 'version'>> & { version?: number }
+    if ((parsed.version !== 1 && parsed.version !== 2) || !parsed.scenes || typeof parsed.scenes !== 'object') {
       return { ...EMPTY_STATE }
     }
     const validIds = new Set(ESSENTIAL_SCENES.map((scene) => scene.id))
     const scenes = Object.fromEntries(
       Object.entries(parsed.scenes).filter(([id, progress]) => validIds.has(id) && validProgress(progress)),
     )
+    const rawPilot = parsed.pilot && typeof parsed.pilot === 'object' ? parsed.pilot : {}
+    const pilot = Object.fromEntries(
+      Object.keys(EMPTY_PILOT).map((key) => {
+        const value = (rawPilot as Record<string, unknown>)[key]
+        return [key, typeof value === 'string' ? value.slice(0, 1200) : '']
+      }),
+    ) as unknown as PilotAEC
+    const checkpointIds = ESSENTIAL_SCENES.filter((scene) => scene.checkpoint).map((scene) => scene.id)
+    const allCheckpointsComplete = checkpointIds.every((id) => scenes[id]?.checkpointComplete)
     return {
-      version: 1,
+      version: 2,
       mode: parsed.mode === 'classroom' ? 'classroom' : 'individual',
       scenes,
       lastScene: Math.max(1, Math.min(20, Number(parsed.lastScene) || 1)),
-      completedAt: typeof parsed.completedAt === 'string' ? parsed.completedAt : undefined,
+      pilot,
+      completedAt: allCheckpointsComplete && typeof parsed.completedAt === 'string' ? parsed.completedAt : undefined,
     }
   } catch {
     return { ...EMPTY_STATE }
@@ -120,8 +142,25 @@ export function rememberEssentialScene(state: EssentialState, lastScene: number)
   return saveEssentialState({ ...state, lastScene })
 }
 
-export function completeEssentialDeck(state: EssentialState): EssentialState {
-  return saveEssentialState({ ...state, completedAt: new Date().toISOString() })
+export function completeEssentialCheckpoint(state: EssentialState, sceneId: string): EssentialState {
+  const current = state.scenes[sceneId]
+  if (!current?.revealed) return state
+  const scenes = {
+    ...state.scenes,
+    [sceneId]: { ...current, checkpointComplete: true },
+  }
+  const checkpointIds = ESSENTIAL_SCENES.filter((scene) => scene.checkpoint).map((scene) => scene.id)
+  const completedAt = checkpointIds.every((id) => scenes[id]?.checkpointComplete)
+    ? state.completedAt ?? new Date().toISOString()
+    : undefined
+  return saveEssentialState({ ...state, scenes, completedAt })
+}
+
+export function saveEssentialPilot(state: EssentialState, pilot: PilotAEC): EssentialState {
+  const safePilot = Object.fromEntries(
+    Object.entries(pilot).map(([key, value]) => [key, value.slice(0, 1200)]),
+  ) as unknown as PilotAEC
+  return saveEssentialState({ ...state, pilot: safePilot })
 }
 
 export function resetEssentialState(): EssentialState {
@@ -130,5 +169,5 @@ export function resetEssentialState(): EssentialState {
   } catch {
     // El estado en memoria igualmente se reinicia.
   }
-  return { ...EMPTY_STATE }
+  return { ...EMPTY_STATE, pilot: { ...EMPTY_PILOT } }
 }
