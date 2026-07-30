@@ -42,6 +42,38 @@ const clickText = async (text) => {
   await delay(220)
 }
 
+const clickSelector = async (selector) => {
+  const point = await page.evaluate((value) => {
+    const element = document.querySelector(value)
+    if (!(element instanceof HTMLElement)) throw new Error(`No existe el control: ${value}`)
+    const rect = element.getBoundingClientRect()
+    return {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    }
+  }, selector)
+  await page._client().send('Input.dispatchMouseEvent', {
+    type: 'mouseMoved',
+    x: point.x,
+    y: point.y,
+  })
+  await page._client().send('Input.dispatchMouseEvent', {
+    type: 'mousePressed',
+    button: 'left',
+    clickCount: 1,
+    x: point.x,
+    y: point.y,
+  })
+  await page._client().send('Input.dispatchMouseEvent', {
+    type: 'mouseReleased',
+    button: 'left',
+    clickCount: 1,
+    x: point.x,
+    y: point.y,
+  })
+  await delay(220)
+}
+
 const press = async (key, code = key, modifiers = 0) => {
   await page._client().send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, modifiers })
   await page._client().send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, modifiers })
@@ -72,6 +104,7 @@ try {
     acts: document.querySelectorAll('.e20-cover-acts li').length,
     interactions: document.querySelectorAll('.e20-cover-interactions li').length,
     ctas: document.querySelectorAll('.e20-cover-actions button').length,
+    logo: document.querySelector('.e20-brand-logo')?.getAttribute('src') ?? '',
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
   }))
   assert.equal(cover.hash, '#/ia/esenciales')
@@ -79,12 +112,42 @@ try {
   assert.match(cover.promise, /En 30 minutos/)
   assert.equal(cover.acts, 4)
   assert.equal(cover.interactions, 5)
-  assert.equal(cover.ctas >= 2, true)
+  assert.equal(cover.ctas >= 3, true)
+  assert.match(cover.logo, /logo-light\.png/)
   assert.equal(cover.overflow, false)
   await press('T', 'KeyT')
   assert.equal(await page.evaluate(() => document.querySelector('.essential20-app')?.getAttribute('data-theme')), 'dark')
+  assert.match(await page.evaluate(() => document.querySelector('.e20-brand-logo')?.getAttribute('src') ?? ''), /logo-white\.png/)
+  await page.goto({ url: `${baseUrl}#/ia/esenciales?theme=reload`, timeout: 15_000 })
+  await waitFor('.e20-cover')
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.e20Theme), 'dark')
   await press('T', 'KeyT')
   assert.equal(await page.evaluate(() => document.querySelector('.essential20-app')?.getAttribute('data-theme')), 'light')
+  assert.equal(
+    await page.evaluate(() => performance.getEntriesByType('resource').some((entry) => entry.name.includes('Essential20MotionPreview'))),
+    false,
+    'La vista Remotion no debe descargarse antes de solicitarla.',
+  )
+  await clickText('Ver cómo funciona')
+  await waitFor('.e20-motion-dialog')
+  await waitFor('[aria-label="Cerrar vista previa"]')
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Cerrar vista previa')
+  await waitFor('.e20-motion-player')
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-motion-player'))), true)
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Cerrar vista previa')
+  assert.equal(
+    await page.evaluate(() => performance.getEntriesByType('resource').some((entry) => entry.name.includes('Essential20MotionPreview'))),
+    true,
+    'La vista Remotion debe cargarse bajo demanda.',
+  )
+  await clickSelector('[aria-label="Cerrar vista previa"]')
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-motion-dialog'))), false)
+  assert.match(await page.evaluate(() => document.activeElement?.textContent ?? ''), /Ver cómo funciona/)
+  await clickText('Ver cómo funciona')
+  await waitFor('.e20-motion-dialog')
+  await press('Escape', 'Escape')
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-motion-dialog'))), false)
+  assert.match(await page.evaluate(() => document.activeElement?.textContent ?? ''), /Ver cómo funciona/)
   await screenshot('01-cover')
 
   await page.goto({ url: `${baseUrl}#/ia/esenciales/1`, timeout: 15_000 })
@@ -180,11 +243,13 @@ try {
     return {
       version: state.version,
       checkpoint: state.scenes?.['esencial-05']?.checkpointComplete,
+      classroomSceneCount: Object.keys(state.scenes ?? {}).length,
       completedAt: state.completedAt,
     }
   }, storageKey)
   assert.equal(persistedCheckpoint.version, 3)
-  assert.equal(persistedCheckpoint.checkpoint, true)
+  assert.equal(persistedCheckpoint.checkpoint, undefined)
+  assert.equal(persistedCheckpoint.classroomSceneCount, 0)
   assert.equal(persistedCheckpoint.completedAt, undefined)
   await screenshot('02-classroom-checkpoint')
 
@@ -194,6 +259,7 @@ try {
   assert.match(await page.evaluate(() => document.querySelector('.e20-diagnostic-grid')?.textContent ?? ''), /No evaluado/)
   assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-pilot-fields textarea').length), 7)
   assert.match(await page.evaluate(() => document.querySelector('.e20-evidence-panel')?.textContent ?? ''), /Evidencias breves/)
+  assert.match(await page.evaluate(() => document.querySelector('.e20-journey-status')?.textContent ?? ''), /Piloto vacío/)
   await page.evaluate(() => {
     const textarea = document.querySelector('.e20-pilot-fields textarea')
     if (!(textarea instanceof HTMLTextAreaElement)) throw new Error('No existe campo de proceso.')
@@ -205,6 +271,7 @@ try {
   await page.goto({ url: `${baseUrl}#/ia/esenciales/resultados?persist=1`, timeout: 15_000 })
   await waitFor('.e20-results')
   assert.equal(await page.evaluate(() => document.querySelector('.e20-pilot-fields textarea')?.value), 'Clasificar RFIs por riesgo técnico')
+  assert.match(await page.evaluate(() => document.querySelector('.e20-journey-status')?.textContent ?? ''), /Piloto en construcción/)
   await screenshot('03-results')
 
   await page.evaluate((key) => localStorage.setItem(key, '{corrupto'), storageKey)
@@ -228,6 +295,48 @@ try {
   await page.goto({ url: `${baseUrl}#/ia/esenciales/resultados?migrate=1`, timeout: 15_000 })
   await waitFor('.e20-results')
   assert.equal(await page.evaluate(() => document.querySelector('.e20-diagnostic-grid article strong')?.textContent?.includes('1/1')), true)
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').version, storageKey), 3)
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').completedAt, storageKey), undefined)
+
+  await page.evaluate((key) => {
+    const scenes = {}
+    for (let number = 1; number <= 20; number += 1) {
+      const id = `esencial-${String(number).padStart(2, '0')}`
+      scenes[id] = {
+        selectedId: 'a',
+        revealed: true,
+        confidence: 'sure',
+        answeredAt: '2026-07-30T00:00:00.000Z',
+        ...(number % 5 === 0
+          ? {
+              checkpointComplete: true,
+              checkpointChecks: [true, true, true],
+              reflection: 'Criterio individual documentado.',
+            }
+          : {}),
+      }
+    }
+    localStorage.setItem(key, JSON.stringify({
+      version: 3,
+      mode: 'individual',
+      lastScene: 20,
+      scenes,
+      pilot: {
+        proceso: 'Clasificar RFIs',
+        entrada: '',
+        salida: '',
+        evidencia: 'Comparación con revisión técnica',
+        limiteHumano: 'Aprobación final del coordinador',
+        responsable: 'Coordinador BIM',
+        metrica: 'Tiempo y tasa de corrección',
+      },
+      completedAt: '2026-07-30T00:00:00.000Z',
+    }))
+  }, storageKey)
+  await page.goto({ url: `${baseUrl}#/ia/esenciales/resultados?complete=1`, timeout: 15_000 })
+  await waitFor('.e20-results')
+  assert.match(await page.evaluate(() => document.querySelector('.e20-results-hero h1')?.textContent ?? ''), /listos para revisión/)
+  assert.match(await page.evaluate(() => document.querySelector('.e20-journey-status')?.textContent ?? ''), /Piloto listo para revisar/)
 
   await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1, isMobile: false, hasTouch: false })
   await page.evaluate((key) => {
@@ -294,6 +403,11 @@ try {
   await waitFor('.e20-cover')
   const reduced = await page.evaluate(() => getComputedStyle(document.querySelector('.e20-primary-button')).transitionDuration)
   assert.match(reduced, /0\.00001s|1e-05s|0\.01ms|0s/)
+  await clickText('Ver cómo funciona')
+  await waitFor('.e20-motion-poster')
+  assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-motion-player'))), false)
+  assert.match(await page.evaluate(() => document.querySelector('.e20-motion-poster')?.textContent ?? ''), /movimiento está reducida/)
+  await press('Escape', 'Escape')
   await page._client().send('Emulation.setEmulatedMedia', { media: 'screen', features: [] })
 
   await page.goto({ url: `${baseUrl}#/flashcards`, timeout: 15_000 })
@@ -301,9 +415,16 @@ try {
   await page.goto({ url: `${baseUrl}#/ia/1`, timeout: 15_000 })
   await waitFor('.mc-deck')
 
-  const severeLogs = browserLogs.filter((log) => ['error', 'fatal'].includes(log.level))
+  const severeLogs = browserLogs.filter((log) => ['error', 'fatal'].includes(log.type ?? log.level))
   assert.deepEqual(severeLogs, [])
-  console.log('QA Essential20 v3 ×5 OK · estilo AECODE, ayudas, votos, evidencia, checkpoint, temas, 1280x720, 320px, foco y rutas legacy.')
+  const warningLogs = browserLogs.filter((log) => log.type === 'warning')
+  assert.deepEqual(warningLogs, [])
+  assert.equal(
+    browserLogs.some((log) => JSON.stringify(log).includes('EncodingError')),
+    false,
+    'Remotion no debe emitir advertencias de decodificación.',
+  )
+  console.log('QA Essential20 v4 OK · logo y temas AECODE, Remotion bajo demanda, aula efímera, cierre íntegro, 1280x720, 320px, foco y rutas legacy.')
 } finally {
   await page.close().catch(() => undefined)
   await browser.close({ silent: true }).catch(() => undefined)

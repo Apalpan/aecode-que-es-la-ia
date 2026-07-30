@@ -105,6 +105,7 @@ export default function RemotionPreview({ variant, score = 0, levelScores = {} }
             autoPlay
             loop={variant === 'intro'}
             controls={false}
+            acknowledgeRemotionLicense
             initiallyMuted
             clickToPlay={false}
             style={{ width: '100%', height: '100%' }}

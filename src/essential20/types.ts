@@ -23,6 +23,8 @@ export type EssentialVisualKind =
   | 'value'
 
 export type EssentialMode = 'individual' | 'classroom'
+export type ClassroomBeat = 0 | 1 | 2 | 3
+export type PilotStatus = 'empty' | 'in-progress' | 'ready'
 export type EssentialVisualGrammar = 'causal' | 'comparison' | 'layers-cycle' | 'evidence-threshold' | 'checkpoint-decision'
 
 export interface EssentialAct {
@@ -58,6 +60,18 @@ export interface EssentialProgress {
   checkpointComplete?: boolean
   checkpointChecks?: readonly boolean[]
   reflection?: string
+}
+
+export interface ClassroomSession {
+  sceneId: string
+  beat: ClassroomBeat
+  votes: Record<FlashcardOption['id'], number>
+  majorityId?: FlashcardOption['id']
+  revealed: boolean
+  showVotes: boolean
+  checkpointComplete: boolean
+  checkpointChecks: readonly [boolean, boolean, boolean]
+  groupReflection: string
 }
 
 export interface PilotAEC {

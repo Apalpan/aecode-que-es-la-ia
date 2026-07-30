@@ -20,27 +20,29 @@
     <meta property="og:image" content="https://apalpan.github.io/aecode-que-es-la-ia/media/aecode-que-es-la-ia-cover.png" />
     <meta name="theme-color" content="#0E1121" />
     <script>
-      // Flash-free theme: las superficies editoriales abren en claro antes del primer paint.
+      // Flash-free theme: cada superficie aplica su clave canónica antes del primer paint.
       (function () {
         try {
           var t = localStorage.getItem('aecode-ia-theme');
           var lab = location.hash.indexOf('#/flashcards') === 0;
           var essentials = location.hash.indexOf('#/ia/esenciales') === 0;
+          var e20t = localStorage.getItem('aecode.ia.essentials.theme');
           if (t !== 'dark' && t !== 'light') t = lab || essentials ? 'light' : 'dark';
-          if (essentials) t = 'light';
+          if (essentials) t = e20t === 'dark' || e20t === 'light' ? e20t : 'light';
           document.documentElement.dataset.theme = t;
+          if (essentials) document.documentElement.dataset.e20Theme = t;
           document.documentElement.dataset.deck = essentials ? 'essentials' : lab ? 'flashcards' : 'ia';
           document.documentElement.style.colorScheme = t;
-          if (essentials) {
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f0e9');
-          }
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0E1121' : '#F5F5F6');
         } catch (e) {
           var fallbackLab = location.hash.indexOf('#/flashcards') === 0;
           var fallbackEssentials = location.hash.indexOf('#/ia/esenciales') === 0;
           var fallbackTheme = fallbackLab || fallbackEssentials ? 'light' : 'dark';
           document.documentElement.dataset.theme = fallbackTheme;
+          if (fallbackEssentials) document.documentElement.dataset.e20Theme = fallbackTheme;
           document.documentElement.dataset.deck = fallbackEssentials ? 'essentials' : fallbackLab ? 'flashcards' : 'ia';
           document.documentElement.style.colorScheme = fallbackTheme;
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', fallbackTheme === 'dark' ? '#0E1121' : '#F5F5F6');
         }
       })();
     </script>

@@ -1,16 +1,20 @@
 import { useMemo, useState } from 'react'
 import { ESSENTIAL_ACTS, ESSENTIAL_SCENES } from './data'
-import { saveEssentialPilot } from './session'
+import {
+  getEssentialPilotStatus,
+  isEssentialJourneyComplete,
+  saveEssentialPilot,
+} from './session'
 import type { EssentialState, PilotAEC } from './types'
 
-const PILOT_FIELDS: readonly { key: keyof PilotAEC; label: string; placeholder: string }[] = [
-  { key: 'proceso', label: 'Proceso', placeholder: 'Ej. clasificación y validación de RFIs' },
+const PILOT_FIELDS: readonly { key: keyof PilotAEC; label: string; placeholder: string; minimum?: boolean }[] = [
+  { key: 'proceso', label: 'Proceso', placeholder: 'Ej. clasificación y validación de RFIs', minimum: true },
   { key: 'entrada', label: 'Entrada', placeholder: 'Documentos, campos y fuente vigente' },
   { key: 'salida', label: 'Salida', placeholder: 'Resultado concreto que recibe el usuario' },
-  { key: 'evidencia', label: 'Evidencia', placeholder: 'Cita, registro o comparación que demuestra calidad' },
-  { key: 'limiteHumano', label: 'Límite humano', placeholder: 'Qué decisión nunca toma el sistema solo' },
-  { key: 'responsable', label: 'Responsable', placeholder: 'Owner que valida y responde por el resultado' },
-  { key: 'metrica', label: 'Métrica', placeholder: 'Tiempo, error, adopción o valor antes/después' },
+  { key: 'evidencia', label: 'Evidencia', placeholder: 'Cita, registro o comparación que demuestra calidad', minimum: true },
+  { key: 'limiteHumano', label: 'Límite humano', placeholder: 'Qué decisión nunca toma el sistema solo', minimum: true },
+  { key: 'responsable', label: 'Responsable', placeholder: 'Owner que valida y responde por el resultado', minimum: true },
+  { key: 'metrica', label: 'Métrica', placeholder: 'Tiempo, error, adopción o valor antes/después', minimum: true },
 ]
 
 export function ResultsView({
@@ -25,6 +29,17 @@ export function ResultsView({
   onMap: () => void
 }) {
   const [copyStatus, setCopyStatus] = useState('')
+  const pilotStatus = getEssentialPilotStatus(state.pilot)
+  const journeyComplete = isEssentialJourneyComplete(state)
+  const revealedCount = ESSENTIAL_SCENES.filter((scene) => state.scenes[scene.id]?.revealed).length
+  const checkpointCount = ESSENTIAL_SCENES.filter(
+    (scene) => scene.checkpoint && state.scenes[scene.id]?.checkpointComplete,
+  ).length
+  const pilotStatusCopy = {
+    empty: ['Piloto vacío', 'Define los cinco campos mínimos para convertir el aprendizaje en una prueba.'],
+    'in-progress': ['Piloto en construcción', 'Completa proceso, evidencia, límite humano, responsable y métrica.'],
+    ready: ['Piloto listo para revisar', 'La ficha mínima está completa; todavía requiere validación humana.'],
+  }[pilotStatus]
   const diagnostics = useMemo(() => ESSENTIAL_ACTS.map((act) => {
     const scenes = ESSENTIAL_SCENES.filter((scene) => scene.act === act.number)
     const answered = scenes.filter((scene) => state.scenes[scene.id]?.revealed)
@@ -75,7 +90,7 @@ export function ResultsView({
       <header className="e20-results-hero">
         <div>
           <span>Diagnóstico y evidencia</span>
-          <h1>{state.completedAt ? 'Cuatro actos completados.' : 'Tu criterio está en construcción.'}</h1>
+          <h1>{journeyComplete ? 'Recorrido y piloto listos para revisión.' : 'Tu criterio está en construcción.'}</h1>
           <p>Un resultado no evaluado no equivale a cero. Responde primero y vuelve aquí para comparar aciertos, confianza y evidencia.</p>
         </div>
         <div className="e20-results-actions">
@@ -83,6 +98,19 @@ export function ResultsView({
           <button className="e20-primary-button" type="button" onClick={copyEvidence}>Copiar evidencia</button>
         </div>
       </header>
+
+      <section className="e20-journey-status" data-status={journeyComplete ? 'complete' : 'active'} aria-labelledby="e20-journey-title">
+        <div>
+          <span>{journeyComplete ? 'Recorrido completo' : 'Condiciones de cierre'}</span>
+          <h2 id="e20-journey-title">{pilotStatusCopy[0]}</h2>
+          <p>{pilotStatusCopy[1]}</p>
+        </div>
+        <ol>
+          <li data-complete={revealedCount === 20 || undefined}><span>01</span><strong>{revealedCount}/20</strong><small>conceptos revelados</small></li>
+          <li data-complete={checkpointCount === 4 || undefined}><span>02</span><strong>{checkpointCount}/4</strong><small>checkpoints individuales</small></li>
+          <li data-complete={pilotStatus === 'ready' || undefined}><span>03</span><strong>{pilotStatus === 'ready' ? 'Mínimo listo' : 'Pendiente'}</strong><small>piloto autodeclarado</small></li>
+        </ol>
+      </section>
 
       <section className="e20-diagnostics" aria-labelledby="e20-diagnostic-title">
         <div className="e20-section-heading">
@@ -117,7 +145,7 @@ export function ResultsView({
           <div className="e20-pilot-fields">
             {PILOT_FIELDS.map((field) => (
               <label key={field.key}>
-                <span>{field.label}</span>
+                <span>{field.label}{field.minimum && <small> mínimo</small>}</span>
                 <textarea
                   rows={2}
                   value={state.pilot[field.key]}
