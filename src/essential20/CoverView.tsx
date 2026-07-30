@@ -49,6 +49,20 @@ export function CoverView({
         </aside>
       </section>
 
+      <section className="e20-cover-interactions" aria-labelledby="e20-cover-interactions-title">
+        <header>
+          <span>Interactividad ×5</span>
+          <h2 id="e20-cover-interactions-title">No memorices términos. Toma decisiones.</h2>
+        </header>
+        <ol>
+          <li><span>01</span><strong>Predice</strong><p>Elige antes de revelar.</p></li>
+          <li><span>02</span><strong>Reduce</strong><p>Usa pista o descarta.</p></li>
+          <li><span>03</span><strong>Vota</strong><p>Contrasta a la sala.</p></li>
+          <li><span>04</span><strong>Explica</strong><p>Escribe tu criterio.</p></li>
+          <li><span>05</span><strong>Demuestra</strong><p>Valida con rúbrica.</p></li>
+        </ol>
+      </section>
+
       <section className="e20-cover-acts" aria-labelledby="e20-cover-map-title">
         <header>
           <span>Modelo mental</span>

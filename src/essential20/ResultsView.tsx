@@ -37,6 +37,10 @@ export function ResultsView({
     const progress = state.scenes[scene.id]
     return progress?.revealed && (progress.selectedId !== scene.card.correctId || progress.confidence !== 'sure')
   }), [state.scenes])
+  const reflections = useMemo(() => ESSENTIAL_SCENES.flatMap((scene) => {
+    const reflection = state.scenes[scene.id]?.reflection?.trim()
+    return reflection ? [{ scene, reflection }] : []
+  }), [state.scenes])
 
   const sources = useMemo(() => [...new Set(ESSENTIAL_SCENES.map((scene) => scene.card.source))], [])
   const updatePilot = (key: keyof PilotAEC, value: string) => {
@@ -50,6 +54,9 @@ export function ResultsView({
     '',
     'Piloto AEC',
     ...PILOT_FIELDS.map(({ key, label }) => `${label}: ${state.pilot[key] || 'Pendiente'}`),
+    '',
+    'Evidencias breves',
+    ...reflections.map(({ scene, reflection }) => `${String(scene.number).padStart(2, '0')} ${scene.card.concept}: ${reflection}`),
     '',
     `Fuentes: ${sources.join(' · ')}`,
   ].join('\n')
@@ -131,6 +138,15 @@ export function ResultsView({
               <li><strong>Evidencia / control</strong><p>La calidad se puede rastrear y existe límite humano.</p></li>
               <li><strong>Owner / métrica</strong><p>Alguien responde y compara el antes/después.</p></li>
             </ol>
+          </section>
+          <section>
+            <span>Evidencias breves</span>
+            <h2>{reflections.length}/20 conceptos explicados</h2>
+            {reflections.length ? (
+              <ul>{reflections.slice(0, 6).map(({ scene, reflection }) => (
+                <li key={scene.id}><strong>{scene.card.concept}</strong>: {reflection}</li>
+              ))}</ul>
+            ) : <p>No evaluado. Explica al menos un concepto en tus propias palabras.</p>}
           </section>
           <section>
             <span>Fuentes canónicas</span>

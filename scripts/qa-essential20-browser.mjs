@@ -70,6 +70,7 @@ try {
     hook: document.querySelector('.e20-cover h1')?.textContent ?? '',
     promise: document.querySelector('.e20-cover-promise')?.textContent ?? '',
     acts: document.querySelectorAll('.e20-cover-acts li').length,
+    interactions: document.querySelectorAll('.e20-cover-interactions li').length,
     ctas: document.querySelectorAll('.e20-cover-actions button').length,
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
   }))
@@ -77,8 +78,13 @@ try {
   assert.match(cover.hook, /Una respuesta convincente/)
   assert.match(cover.promise, /En 30 minutos/)
   assert.equal(cover.acts, 4)
+  assert.equal(cover.interactions, 5)
   assert.equal(cover.ctas >= 2, true)
   assert.equal(cover.overflow, false)
+  await press('T', 'KeyT')
+  assert.equal(await page.evaluate(() => document.querySelector('.essential20-app')?.getAttribute('data-theme')), 'dark')
+  await press('T', 'KeyT')
+  assert.equal(await page.evaluate(() => document.querySelector('.essential20-app')?.getAttribute('data-theme')), 'light')
   await screenshot('01-cover')
 
   await page.goto({ url: `${baseUrl}#/ia/esenciales/1`, timeout: 15_000 })
@@ -88,6 +94,15 @@ try {
   await press('ArrowRight', 'ArrowRight')
   assert.equal(await page.evaluate(() => location.hash), '#/ia/esenciales/1')
   assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-analysis'))), false)
+  await press('H', 'KeyH')
+  assert.match(await page.evaluate(() => document.querySelector('.e20-hint')?.textContent ?? ''), /Pista de mecanismo/)
+  await press('X', 'KeyX')
+  const eliminated = await page.evaluate(() => ({
+    count: document.querySelectorAll('.e20-option:disabled').length,
+    correctDisabled: document.querySelector('.e20-option:first-child')?.disabled,
+  }))
+  assert.equal(eliminated.count, 1)
+  assert.equal(eliminated.correctDisabled, false)
   await press('1', 'Digit1')
   assert.equal(await page.evaluate(() => document.querySelector('.e20-option')?.getAttribute('aria-pressed')), 'true')
   assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-analysis'))), false)
@@ -95,6 +110,16 @@ try {
   await waitFor('.e20-analysis-compact')
   assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-option').length), 0)
   assert.match(await page.evaluate(() => document.querySelector('.e20-source')?.textContent ?? ''), /Fuente/)
+  await press('C', 'KeyC')
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-decision-lens article').length), 2)
+  await page.evaluate(() => {
+    const textarea = document.querySelector('.e20-evidence-prompt textarea')
+    if (!(textarea instanceof HTMLTextAreaElement)) throw new Error('No existe evidencia breve.')
+    const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set
+    setter?.call(textarea, 'La IA conecta una entrada con una salida útil y una validación humana.')
+    textarea.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await delay()
   await clickText('Lo tenía claro')
   await press('ArrowRight', 'ArrowRight')
   assert.equal(await page.evaluate(() => location.hash), '#/ia/esenciales/2')
@@ -109,9 +134,15 @@ try {
   await press('ArrowRight', 'ArrowRight')
   assert.equal(await page.evaluate(() => location.hash), '#/ia/esenciales/1')
   await press('1', 'Digit1')
+  await press('1', 'Digit1')
+  await press('2', 'Digit2')
+  assert.equal(await page.evaluate(() => document.querySelector('.e20-vote-controls strong')?.textContent), '3 votos')
+  await clickText('Mostrar conteo')
+  assert.match(await page.evaluate(() => document.querySelector('.e20-classroom-options')?.textContent ?? ''), /2 votos/)
   await press('Enter', 'Enter')
   await waitFor('.e20-classroom-answer')
   assert.equal(await page.evaluate(() => Boolean(document.querySelector('.e20-thesis'))), true)
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-vote-results > div').length), 4)
   await press('Enter', 'Enter')
   await waitFor('.e20-classroom-transfer')
   assert.match(await page.evaluate(() => document.querySelector('.e20-classroom-transfer')?.textContent ?? ''), /Regla mental/)
@@ -132,6 +163,17 @@ try {
   await clickText('Iniciar')
   await clickText('Pausar')
   await clickText('Reiniciar')
+  await page.evaluate(() => {
+    document.querySelectorAll('.e20-checkpoint-rubric button').forEach((button) => {
+      if (button instanceof HTMLButtonElement) button.click()
+    })
+    const input = document.querySelector('.e20-checkpoint-evidence input')
+    if (!(input instanceof HTMLInputElement)) throw new Error('No existe evidencia del checkpoint.')
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+    setter?.call(input, 'La sala separó entrenamiento, inferencia y validación humana.')
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await delay()
   await clickText('Completar checkpoint')
   const persistedCheckpoint = await page.evaluate((key) => {
     const state = JSON.parse(localStorage.getItem(key) ?? '{}')
@@ -141,7 +183,7 @@ try {
       completedAt: state.completedAt,
     }
   }, storageKey)
-  assert.equal(persistedCheckpoint.version, 2)
+  assert.equal(persistedCheckpoint.version, 3)
   assert.equal(persistedCheckpoint.checkpoint, true)
   assert.equal(persistedCheckpoint.completedAt, undefined)
   await screenshot('02-classroom-checkpoint')
@@ -151,6 +193,7 @@ try {
   assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-diagnostic-grid article').length), 4)
   assert.match(await page.evaluate(() => document.querySelector('.e20-diagnostic-grid')?.textContent ?? ''), /No evaluado/)
   assert.equal(await page.evaluate(() => document.querySelectorAll('.e20-pilot-fields textarea').length), 7)
+  assert.match(await page.evaluate(() => document.querySelector('.e20-evidence-panel')?.textContent ?? ''), /Evidencias breves/)
   await page.evaluate(() => {
     const textarea = document.querySelector('.e20-pilot-fields textarea')
     if (!(textarea instanceof HTMLTextAreaElement)) throw new Error('No existe campo de proceso.')
@@ -189,7 +232,7 @@ try {
   await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1, isMobile: false, hasTouch: false })
   await page.evaluate((key) => {
     const state = JSON.parse(localStorage.getItem(key) ?? '{}')
-    state.version = 2
+    state.version = 3
     state.mode = 'classroom'
     state.pilot = state.pilot ?? {}
     localStorage.setItem(key, JSON.stringify(state))
@@ -260,7 +303,7 @@ try {
 
   const severeLogs = browserLogs.filter((log) => ['error', 'fatal'].includes(log.level))
   assert.deepEqual(severeLogs, [])
-  console.log('QA Essential20 v2 OK · cover, beats, checkpoint, resultados, persistencia, 1280x720, 320px, foco y rutas legacy.')
+  console.log('QA Essential20 v3 ×5 OK · estilo AECODE, ayudas, votos, evidencia, checkpoint, temas, 1280x720, 320px, foco y rutas legacy.')
 } finally {
   await page.close().catch(() => undefined)
   await browser.close({ silent: true }).catch(() => undefined)

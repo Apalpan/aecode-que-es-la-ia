@@ -15,7 +15,7 @@ const EMPTY_PILOT: PilotAEC = {
 }
 
 const EMPTY_STATE: EssentialState = {
-  version: 2,
+  version: 3,
   mode: 'individual',
   scenes: {},
   lastScene: 1,
@@ -38,7 +38,16 @@ function validProgress(value: unknown): value is EssentialProgress {
     typeof progress.revealed === 'boolean' &&
     typeof progress.answeredAt === 'string' &&
     (progress.confidence === undefined || validConfidence(progress.confidence)) &&
-    (progress.checkpointComplete === undefined || typeof progress.checkpointComplete === 'boolean')
+    (progress.checkpointComplete === undefined || typeof progress.checkpointComplete === 'boolean') &&
+    (progress.reflection === undefined || typeof progress.reflection === 'string') &&
+    (
+      progress.checkpointChecks === undefined ||
+      (
+        Array.isArray(progress.checkpointChecks) &&
+        progress.checkpointChecks.length === 3 &&
+        progress.checkpointChecks.every((checked) => typeof checked === 'boolean')
+      )
+    )
   )
 }
 
@@ -47,12 +56,30 @@ export function loadEssentialState(): EssentialState {
     const raw = localStorage.getItem(ESSENTIAL_STORAGE_KEY)
     if (!raw) return { ...EMPTY_STATE }
     const parsed = JSON.parse(raw) as Partial<Omit<EssentialState, 'version'>> & { version?: number }
-    if ((parsed.version !== 1 && parsed.version !== 2) || !parsed.scenes || typeof parsed.scenes !== 'object') {
+    if (
+      (parsed.version !== 1 && parsed.version !== 2 && parsed.version !== 3) ||
+      !parsed.scenes ||
+      typeof parsed.scenes !== 'object'
+    ) {
       return { ...EMPTY_STATE }
     }
     const validIds = new Set(ESSENTIAL_SCENES.map((scene) => scene.id))
     const scenes = Object.fromEntries(
-      Object.entries(parsed.scenes).filter(([id, progress]) => validIds.has(id) && validProgress(progress)),
+      Object.entries(parsed.scenes)
+        .filter(([id, progress]) => validIds.has(id) && validProgress(progress))
+        .map(([id, progress]) => {
+          const safeProgress = progress as EssentialProgress
+          return [
+            id,
+            {
+              ...safeProgress,
+              reflection: safeProgress.reflection?.slice(0, 280),
+              checkpointChecks: safeProgress.checkpointChecks
+                ? [...safeProgress.checkpointChecks]
+                : undefined,
+            },
+          ]
+        }),
     )
     const rawPilot = parsed.pilot && typeof parsed.pilot === 'object' ? parsed.pilot : {}
     const pilot = Object.fromEntries(
@@ -64,7 +91,7 @@ export function loadEssentialState(): EssentialState {
     const checkpointIds = ESSENTIAL_SCENES.filter((scene) => scene.checkpoint).map((scene) => scene.id)
     const allCheckpointsComplete = checkpointIds.every((id) => scenes[id]?.checkpointComplete)
     return {
-      version: 2,
+      version: 3,
       mode: parsed.mode === 'classroom' ? 'classroom' : 'individual',
       scenes,
       lastScene: Math.max(1, Math.min(20, Number(parsed.lastScene) || 1)),
@@ -144,7 +171,11 @@ export function rememberEssentialScene(state: EssentialState, lastScene: number)
 
 export function completeEssentialCheckpoint(state: EssentialState, sceneId: string): EssentialState {
   const current = state.scenes[sceneId]
-  if (!current?.revealed) return state
+  if (
+    !current?.revealed ||
+    !current.checkpointChecks?.every(Boolean) ||
+    !current.reflection?.trim()
+  ) return state
   const scenes = {
     ...state.scenes,
     [sceneId]: { ...current, checkpointComplete: true },
@@ -154,6 +185,40 @@ export function completeEssentialCheckpoint(state: EssentialState, sceneId: stri
     ? state.completedAt ?? new Date().toISOString()
     : undefined
   return saveEssentialState({ ...state, scenes, completedAt })
+}
+
+export function setEssentialCheckpointCheck(
+  state: EssentialState,
+  sceneId: string,
+  index: number,
+): EssentialState {
+  const current = state.scenes[sceneId]
+  if (!current?.revealed || index < 0 || index > 2) return state
+  const checkpointChecks = [...(current.checkpointChecks ?? [false, false, false])]
+  checkpointChecks[index] = !checkpointChecks[index]
+  return saveEssentialState({
+    ...state,
+    scenes: {
+      ...state.scenes,
+      [sceneId]: { ...current, checkpointChecks },
+    },
+  })
+}
+
+export function saveEssentialReflection(
+  state: EssentialState,
+  sceneId: string,
+  reflection: string,
+): EssentialState {
+  const current = state.scenes[sceneId]
+  if (!current?.revealed) return state
+  return saveEssentialState({
+    ...state,
+    scenes: {
+      ...state.scenes,
+      [sceneId]: { ...current, reflection: reflection.slice(0, 280) },
+    },
+  })
 }
 
 export function saveEssentialPilot(state: EssentialState, pilot: PilotAEC): EssentialState {
