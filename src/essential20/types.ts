@@ -56,6 +56,8 @@ export interface EssentialProgress {
   confidence?: Confidence
   answeredAt: string
   checkpointComplete?: boolean
+  checkpointChecks?: readonly boolean[]
+  reflection?: string
 }
 
 export interface PilotAEC {
@@ -77,7 +79,7 @@ export interface EssentialCheckpoint {
 }
 
 export interface EssentialState {
-  version: 2
+  version: 3
   mode: EssentialMode
   scenes: Record<string, EssentialProgress>
   lastScene: number

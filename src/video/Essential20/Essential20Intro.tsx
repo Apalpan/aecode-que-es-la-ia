@@ -77,7 +77,7 @@ export function Essential20Intro() {
             </div>
           </div>
         </div>
-        <div style={{ color: palette.accent, fontSize: 22, fontWeight: 750 }}>20 conceptos · 4 checkpoints · 1 piloto</div>
+        <div style={{ color: palette.accent, fontSize: 22, fontWeight: 750 }}>20 conceptos · interactividad ×5 · 4 checkpoints</div>
       </header>
 
       <section
@@ -137,7 +137,7 @@ export function Essential20Intro() {
       >
         <div style={{ color: palette.accent, fontSize: 23, fontWeight: 800, letterSpacing: 3 }}>EL LOOP DE CRITERIO</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', marginTop: 40, border: `1px solid ${palette.rule}`, backgroundColor: palette.white }}>
-          {['Pregunta', 'Decisión', 'Veredicto', 'Transferencia', 'Evidencia'].map((label, index) => (
+          {['Predice', 'Reduce', 'Vota', 'Explica', 'Demuestra'].map((label, index) => (
             <div
               key={label}
               style={{
@@ -153,7 +153,7 @@ export function Essential20Intro() {
             >
               <span style={{ color: palette.accent, fontSize: 18, fontWeight: 800 }}>{String(index + 1).padStart(2, '0')}</span>
               <strong style={{ fontSize: 36, fontWeight: 550, lineHeight: 1.1 }}>{label}</strong>
-              <span style={{ color: palette.muted, fontSize: 19 }}>{['Votar', 'Elegir', 'Comprender', 'Aplicar', 'Demostrar'][index]}</span>
+              <span style={{ color: palette.muted, fontSize: 19 }}>{['Elige', 'Pista / descarta', 'Contrasta', 'Formula', 'Valida'][index]}</span>
             </div>
           ))}
         </div>
@@ -218,7 +218,7 @@ export function Essential20Intro() {
           <div style={{ padding: '18px 26px', border: `1px solid ${palette.accent}`, color: palette.accent, fontSize: 25, fontWeight: 750 }}>
             Aula
           </div>
-          <span style={{ color: palette.muted, fontSize: 24 }}>20 decisiones · 4 checkpoints · evidencia editable</span>
+          <span style={{ color: palette.muted, fontSize: 24 }}>5 interacciones · 4 checkpoints · evidencia editable</span>
         </div>
       </section>
 
