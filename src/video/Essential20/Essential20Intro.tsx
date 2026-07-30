@@ -1,5 +1,5 @@
 import '@fontsource-variable/manrope'
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion'
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion'
 
 export const ESSENTIAL20_INTRO_FPS = 30
 export const ESSENTIAL20_INTRO_DURATION = 12 * ESSENTIAL20_INTRO_FPS
@@ -7,13 +7,15 @@ export const ESSENTIAL20_WIDTH = 1920
 export const ESSENTIAL20_HEIGHT = 1080
 
 const palette = {
-  paper: '#F7F4EE',
-  white: '#FFFFFF',
-  ink: '#0E101D',
-  muted: '#4E5169',
-  rule: '#D9D9E2',
-  accent: '#7837DD',
-  accentSoft: '#F6F1FF',
+  paper: '#0E1121',
+  white: '#13172F',
+  ink: '#EEF3F8',
+  muted: '#A2B4CB',
+  rule: 'rgba(124, 126, 223, 0.42)',
+  accent: '#A6A7FF',
+  accentSoft: '#222341',
+  primary: '#4A3AC1',
+  gradient: 'linear-gradient(90deg, #4465EE, #6D12E3)',
 }
 
 const acts = [
@@ -37,8 +39,11 @@ const opacityBetween = (frame: number, points: [number, number, number, number])
   { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) },
 )
 
-export function Essential20Intro() {
+export function Essential20Intro({ assetBase }: { assetBase?: string }) {
   const frame = useCurrentFrame()
+  const logoSrc = assetBase
+    ? `${assetBase.replace(/\/?$/, '/')}aecode/logo-white.webp`
+    : staticFile('aecode/logo-white.webp')
 
   return (
     <AbsoluteFill
@@ -64,17 +69,30 @@ export function Essential20Intro() {
           borderBottom: `2px solid ${palette.ink}`,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-          <div style={{ display: 'flex', alignItems: 'flex-end', width: 54, height: 54, padding: 10, gap: 5, backgroundColor: palette.ink }}>
-            {[15, 24, 34].map((height, index) => (
-              <div key={height} style={{ width: 8, height, backgroundColor: index === 2 ? palette.accent : palette.white }} />
-            ))}
-          </div>
-          <div>
-            <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: 3 }}>AECODE</div>
-            <div style={{ marginTop: 4, color: palette.muted, fontSize: 16, fontWeight: 600, letterSpacing: 1.4 }}>
-              IA APLICADA AL SECTOR AEC
-            </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+          {assetBase ? (
+            // Player web: evita el warning de decode de <Img>; el renderer mantiene <Img> y espera el asset.
+            // eslint-disable-next-line @remotion/warn-native-media-tag
+            <img
+              src={logoSrc}
+              alt="AECODE"
+              width={292}
+              height={68}
+              decoding="async"
+              draggable={false}
+              style={{ objectFit: 'contain', objectPosition: 'left center' }}
+            />
+          ) : (
+            <Img
+              src={logoSrc}
+              width={292}
+              height={68}
+              style={{ objectFit: 'contain', objectPosition: 'left center' }}
+            />
+          )}
+          <div style={{ height: 44, borderLeft: `1px solid ${palette.rule}` }} />
+          <div style={{ color: palette.muted, fontSize: 16, fontWeight: 650, letterSpacing: 1.5 }}>
+            IA APLICADA AL SECTOR AEC
           </div>
         </div>
         <div style={{ color: palette.accent, fontSize: 22, fontWeight: 750 }}>20 conceptos · interactividad ×5 · 4 checkpoints</div>
@@ -212,7 +230,7 @@ export function Essential20Intro() {
           Distingue. Verifica.<br />Diseña un piloto confiable.
         </h2>
         <div style={{ display: 'flex', alignItems: 'center', marginTop: 48, gap: 20 }}>
-          <div style={{ padding: '18px 26px', backgroundColor: palette.accent, color: palette.white, fontSize: 25, fontWeight: 750 }}>
+          <div style={{ padding: '18px 26px', background: palette.gradient, color: palette.ink, fontSize: 25, fontWeight: 750 }}>
             Individual
           </div>
           <div style={{ padding: '18px 26px', border: `1px solid ${palette.accent}`, color: palette.accent, fontSize: 25, fontWeight: 750 }}>

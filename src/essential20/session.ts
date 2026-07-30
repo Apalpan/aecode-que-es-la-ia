@@ -1,6 +1,12 @@
 import type { Confidence, FlashcardOption } from '../flashcards/types'
 import { ESSENTIAL_SCENES } from './data'
-import type { EssentialMode, EssentialProgress, EssentialState, PilotAEC } from './types'
+import type {
+  EssentialMode,
+  EssentialProgress,
+  EssentialState,
+  PilotAEC,
+  PilotStatus,
+} from './types'
 
 export const ESSENTIAL_STORAGE_KEY = 'aecode.ia.essentials.v1'
 
@@ -20,6 +26,39 @@ const EMPTY_STATE: EssentialState = {
   scenes: {},
   lastScene: 1,
   pilot: EMPTY_PILOT,
+}
+
+const PILOT_MINIMUM_FIELDS: readonly (keyof PilotAEC)[] = [
+  'proceso',
+  'evidencia',
+  'limiteHumano',
+  'responsable',
+  'metrica',
+]
+
+export function getEssentialPilotStatus(pilot: PilotAEC): PilotStatus {
+  const completedFields = Object.values(pilot).filter((value) => value.trim()).length
+  if (completedFields === 0) return 'empty'
+  return PILOT_MINIMUM_FIELDS.every((field) => pilot[field].trim()) ? 'ready' : 'in-progress'
+}
+
+export function isEssentialJourneyComplete(state: EssentialState): boolean {
+  const everySceneRevealed = ESSENTIAL_SCENES.every((scene) => state.scenes[scene.id]?.revealed)
+  const everyCheckpointComplete = ESSENTIAL_SCENES
+    .filter((scene) => scene.checkpoint)
+    .every((scene) => state.scenes[scene.id]?.checkpointComplete)
+  return everySceneRevealed &&
+    everyCheckpointComplete &&
+    getEssentialPilotStatus(state.pilot) === 'ready'
+}
+
+function withDerivedCompletion(state: EssentialState, previousCompletedAt?: string): EssentialState {
+  return {
+    ...state,
+    completedAt: isEssentialJourneyComplete(state)
+      ? previousCompletedAt ?? state.completedAt ?? new Date().toISOString()
+      : undefined,
+  }
 }
 
 function validOption(value: unknown): value is FlashcardOption['id'] {
@@ -88,28 +127,33 @@ export function loadEssentialState(): EssentialState {
         return [key, typeof value === 'string' ? value.slice(0, 1200) : '']
       }),
     ) as unknown as PilotAEC
-    const checkpointIds = ESSENTIAL_SCENES.filter((scene) => scene.checkpoint).map((scene) => scene.id)
-    const allCheckpointsComplete = checkpointIds.every((id) => scenes[id]?.checkpointComplete)
-    return {
+    const migrated = {
       version: 3,
       mode: parsed.mode === 'classroom' ? 'classroom' : 'individual',
       scenes,
       lastScene: Math.max(1, Math.min(20, Number(parsed.lastScene) || 1)),
       pilot,
-      completedAt: allCheckpointsComplete && typeof parsed.completedAt === 'string' ? parsed.completedAt : undefined,
-    }
+    } satisfies EssentialState
+    const normalized = withDerivedCompletion(
+      migrated,
+      typeof parsed.completedAt === 'string' ? parsed.completedAt : undefined,
+    )
+    const serialized = JSON.stringify(normalized)
+    if (serialized !== raw) localStorage.setItem(ESSENTIAL_STORAGE_KEY, serialized)
+    return normalized
   } catch {
     return { ...EMPTY_STATE }
   }
 }
 
 export function saveEssentialState(state: EssentialState): EssentialState {
+  const next = withDerivedCompletion(state)
   try {
-    localStorage.setItem(ESSENTIAL_STORAGE_KEY, JSON.stringify(state))
+    localStorage.setItem(ESSENTIAL_STORAGE_KEY, JSON.stringify(next))
   } catch {
     // El deck conserva el estado en memoria si el navegador bloquea almacenamiento.
   }
-  return state
+  return next
 }
 
 export function selectEssentialAnswer(
@@ -180,11 +224,7 @@ export function completeEssentialCheckpoint(state: EssentialState, sceneId: stri
     ...state.scenes,
     [sceneId]: { ...current, checkpointComplete: true },
   }
-  const checkpointIds = ESSENTIAL_SCENES.filter((scene) => scene.checkpoint).map((scene) => scene.id)
-  const completedAt = checkpointIds.every((id) => scenes[id]?.checkpointComplete)
-    ? state.completedAt ?? new Date().toISOString()
-    : undefined
-  return saveEssentialState({ ...state, scenes, completedAt })
+  return saveEssentialState({ ...state, scenes })
 }
 
 export function setEssentialCheckpointCheck(

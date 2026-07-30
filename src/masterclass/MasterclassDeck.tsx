@@ -15,6 +15,10 @@ import {
 } from './bridges/session'
 import type { BridgeConfidence, BridgeSelection } from './bridges/types'
 import './masterclass.css'
+import '../styles/deck.css'
+import '../styles/hud.css'
+import '../styles/flash.css'
+import '../styles/ia.css'
 
 type DeckStop =
   | { kind: 'slide'; slideIndex: number }

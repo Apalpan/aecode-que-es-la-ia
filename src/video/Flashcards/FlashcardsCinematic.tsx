@@ -104,11 +104,18 @@ function PaperBackground() {
 }
 
 function BrandBar({ section, current, total }: { section: string; current: number; total: number }) {
-  const logo = useCinematicAsset('aecode/logo-light.png')
+  const assetBasePath = useContext(AssetBaseContext)
+  const logo = useCinematicAsset('aecode/logo-light.webp')
   return (
     <div style={{ position: 'absolute', top: 68, left: 82, right: 82, zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
-        <Img src={logo} style={{ width: 238, height: 'auto' }} />
+        {assetBasePath ? (
+          // Player web: evita el warning de decode de <Img>; el renderer mantiene <Img> y espera el asset.
+          // eslint-disable-next-line @remotion/warn-native-media-tag
+          <img src={logo} alt="AECODE" width={238} height={56} decoding="async" draggable={false} style={{ width: 238, height: 'auto' }} />
+        ) : (
+          <Img src={logo} style={{ width: 238, height: 'auto' }} />
+        )}
         <span style={{ width: 1, height: 34, background: COLORS.line }} />
         <span style={{ fontFamily: DISPLAY, fontSize: 21, fontWeight: 750, letterSpacing: '0.13em', textTransform: 'uppercase', color: COLORS.soft }}>{section}</span>
       </div>

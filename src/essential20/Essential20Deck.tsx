@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { TouchEvent } from 'react'
-import AecodeLogo from '../deck/AecodeLogo'
 import type { Confidence, FlashcardOption } from '../flashcards/types'
+import { AecodeBrand } from './AecodeBrand'
 import { CheckpointPanel } from './CheckpointPanel'
 import {
   ClassroomVoteControls,
   ClassroomVoteResults,
   EMPTY_CLASSROOM_VOTES,
 } from './ClassroomVotes'
-import type { ClassroomVoteCounts } from './ClassroomVotes'
 import { ClassroomTimer } from './ClassroomTimer'
 import { CoverView } from './CoverView'
 import { ESSENTIAL_ACTS, ESSENTIAL_SCENES, essentialScene } from './data'
@@ -27,15 +26,13 @@ import {
   setEssentialConfidence,
   setEssentialMode,
 } from './session'
-import type { EssentialMode, EssentialState } from './types'
+import type { ClassroomSession, EssentialMode, EssentialState } from './types'
 import './essential20.css'
 
 type DeckRoute =
   | { view: 'cover' }
   | { view: 'results' }
   | { view: 'scene'; sceneNumber: number }
-
-type ClassroomBeat = 0 | 1 | 2 | 3
 
 const CONFIDENCE_OPTIONS: readonly { id: Confidence; label: string; helper: string }[] = [
   { id: 'sure', label: 'Lo tenía claro', helper: 'Puedo explicarlo.' },
@@ -44,6 +41,20 @@ const CONFIDENCE_OPTIONS: readonly { id: Confidence; label: string; helper: stri
 ]
 
 const THEME_STORAGE_KEY = 'aecode.ia.essentials.theme'
+
+function createClassroomSession(sceneId: string): ClassroomSession {
+  return {
+    sceneId,
+    beat: 0,
+    votes: { ...EMPTY_CLASSROOM_VOTES },
+    majorityId: undefined,
+    revealed: false,
+    showVotes: false,
+    checkpointComplete: false,
+    checkpointChecks: [false, false, false],
+    groupReflection: '',
+  }
+}
 
 function parseRoute(hash: string): DeckRoute {
   const clean = hash.split('?')[0].replace(/\/+$/, '')
@@ -175,9 +186,9 @@ export default function Essential20Deck({ hash }: { hash: string }) {
   const sceneNumber = route.view === 'scene' ? route.sceneNumber : 1
   const scene = essentialScene(sceneNumber)
   const [state, setState] = useState<EssentialState>(() => loadEssentialState())
-  const [classroomBeat, setClassroomBeat] = useState<ClassroomBeat>(0)
-  const [classroomVotes, setClassroomVotes] = useState<ClassroomVoteCounts>(EMPTY_CLASSROOM_VOTES)
-  const [showClassroomVotes, setShowClassroomVotes] = useState(false)
+  const [classroomSession, setClassroomSession] = useState<ClassroomSession>(
+    () => createClassroomSession(scene.id),
+  )
   const [hintOpen, setHintOpen] = useState(false)
   const [eliminatedId, setEliminatedId] = useState<FlashcardOption['id']>()
   const [lensOpen, setLensOpen] = useState(false)
@@ -197,9 +208,13 @@ export default function Essential20Deck({ hash }: { hash: string }) {
   const progress = state.scenes[scene.id]
   const selectedId = progress?.selectedId
   const revealed = Boolean(progress?.revealed)
+  const classroomBeat = classroomSession.beat
+  const classroomVotes = classroomSession.votes
+  const classroomSelectedId = classroomSession.majorityId
   const selectedOption = scene.card.options.find((option) => option.id === selectedId)
   const correctOption = scene.card.options.find((option) => option.id === scene.card.correctId)!
   const isCorrect = selectedId === scene.card.correctId
+  const classroomIsCorrect = classroomSelectedId === scene.card.correctId
   const answeredCount = useMemo(
     () => ESSENTIAL_SCENES.filter((item) => state.scenes[item.id]?.revealed).length,
     [state.scenes],
@@ -217,27 +232,24 @@ export default function Essential20Deck({ hash }: { hash: string }) {
   }, [])
 
   const choose = useCallback((id: FlashcardOption['id']) => {
-    if (state.mode === 'individual' && revealed) return
-    if (state.mode === 'classroom' && classroomBeat > 0) return
+    if (state.mode !== 'individual' || revealed) return
     selectedRef.current = id
     setState((current) => selectEssentialAnswer(current, scene.id, id))
     const option = scene.card.options.find((item) => item.id === id)
     setLiveMessage(`Alternativa ${id.toUpperCase()} seleccionada: ${option?.label ?? ''}.`)
-  }, [classroomBeat, revealed, scene.card.options, scene.id, state.mode])
+  }, [revealed, scene.card.options, scene.id, state.mode])
 
   const castClassroomVote = useCallback((id: FlashcardOption['id']) => {
     if (classroomBeat > 0) return
-    setClassroomVotes((current) => {
-      const next = { ...current, [id]: current[id] + 1 }
+    setClassroomSession((current) => {
+      const votes = { ...current.votes, [id]: current.votes[id] + 1 }
       const leader = scene.card.options.reduce((best, option) => (
-        next[option.id] > next[best] ? option.id : best
+        votes[option.id] > votes[best] ? option.id : best
       ), scene.card.options[0].id)
-      selectedRef.current = leader
-      setState((currentState) => selectEssentialAnswer(currentState, scene.id, leader))
       setLiveMessage(`Voto registrado en ${id.toUpperCase()}. La opción líder es ${leader.toUpperCase()}.`)
-      return next
+      return { ...current, votes, majorityId: leader }
     })
-  }, [classroomBeat, scene.card.options, scene.id])
+  }, [classroomBeat, scene.card.options])
 
   const revealHint = useCallback(() => {
     if (revealed) return
@@ -263,6 +275,31 @@ export default function Essential20Deck({ hash }: { hash: string }) {
     setState((current) => setEssentialCheckpointCheck(current, scene.id, index))
     setLiveMessage(`Criterio ${index + 1} actualizado.`)
   }, [scene.id])
+
+  const updateClassroomReflection = useCallback((value: string) => {
+    setClassroomSession((current) => ({
+      ...current,
+      groupReflection: value.slice(0, 280),
+    }))
+  }, [])
+
+  const toggleClassroomCriterion = useCallback((index: number) => {
+    if (index < 0 || index > 2) return
+    setClassroomSession((current) => {
+      const checkpointChecks: [boolean, boolean, boolean] = [...current.checkpointChecks]
+      checkpointChecks[index] = !checkpointChecks[index]
+      return { ...current, checkpointChecks }
+    })
+    setLiveMessage(`Criterio grupal ${index + 1} actualizado.`)
+  }, [])
+
+  const completeClassroomCheckpoint = useCallback(() => {
+    setClassroomSession((current) => {
+      if (!current.checkpointChecks.every(Boolean) || !current.groupReflection.trim()) return current
+      return { ...current, checkpointComplete: true }
+    })
+    setLiveMessage(`Checkpoint grupal del acto ${scene.act} listo. No modifica el diagnóstico individual.`)
+  }, [scene.act])
 
   const toggleTheme = useCallback(() => {
     document.documentElement.classList.add('e20-theme-switching')
@@ -298,26 +335,36 @@ export default function Essential20Deck({ hash }: { hash: string }) {
     }
 
     if (classroomBeat === 0) {
-      if (!(selectedRef.current ?? selectedId)) return
-      reveal()
-      setClassroomBeat(1)
+      if (!classroomSelectedId) return
+      setClassroomSession((current) => ({ ...current, revealed: true, beat: 1 }))
       setLiveMessage('Beat 1: respuesta y criterio.')
     } else if (classroomBeat === 1) {
-      setClassroomBeat(2)
+      setClassroomSession((current) => ({ ...current, beat: 2 }))
       setLiveMessage('Beat 2: transferencia AEC, regla mental y fuente.')
     } else if (classroomBeat === 2 && scene.checkpoint) {
-      setClassroomBeat(3)
+      setClassroomSession((current) => ({ ...current, beat: 3 }))
       setLiveMessage(`Beat 3: checkpoint del acto ${scene.act}.`)
     } else if (classroomBeat === 3) {
-      if (!progress?.checkpointComplete) {
-        completeCheckpoint()
+      if (!classroomSession.checkpointComplete) {
+        completeClassroomCheckpoint()
         return
       }
       goNextScene()
     } else {
       goNextScene()
     }
-  }, [classroomBeat, completeCheckpoint, goNextScene, progress, reveal, revealed, scene.act, scene.checkpoint, selectedId, state.mode])
+  }, [
+    classroomBeat,
+    classroomSelectedId,
+    classroomSession.checkpointComplete,
+    completeClassroomCheckpoint,
+    goNextScene,
+    progress,
+    revealed,
+    scene.act,
+    scene.checkpoint,
+    state.mode,
+  ])
 
   const chooseConfidence = useCallback((confidence: Confidence) => {
     setState((current) => setEssentialConfidence(current, scene.id, confidence))
@@ -326,11 +373,9 @@ export default function Essential20Deck({ hash }: { hash: string }) {
 
   const setMode = useCallback((mode: EssentialMode) => {
     setState((current) => setEssentialMode(current, mode))
-    setClassroomBeat(0)
-    setClassroomVotes(EMPTY_CLASSROOM_VOTES)
-    setShowClassroomVotes(false)
+    setClassroomSession(createClassroomSession(scene.id))
     setLiveMessage(`Modo ${mode === 'classroom' ? 'aula' : 'individual'} activado.`)
-  }, [])
+  }, [scene.id])
 
   useEffect(() => {
     if (route.view === 'cover') {
@@ -344,18 +389,24 @@ export default function Essential20Deck({ hash }: { hash: string }) {
       return
     }
     document.title = `${String(scene.number).padStart(2, '0')} · ${scene.card.concept} — IA Esencial · AECODE`
-    setState((current) => rememberEssentialScene(current, scene.number))
-    setClassroomBeat(0)
-    setClassroomVotes(EMPTY_CLASSROOM_VOTES)
-    setShowClassroomVotes(false)
+    if (state.mode === 'individual') {
+      setState((current) => rememberEssentialScene(current, scene.number))
+    }
+    setClassroomSession(createClassroomSession(scene.id))
     setHintOpen(false)
     setEliminatedId(undefined)
     setLensOpen(false)
     setLiveMessage(`Concepto ${scene.number} de 20: ${scene.card.concept}`)
-  }, [hash, route.view, scene.card.concept, scene.number])
+  }, [hash, route.view, scene.card.concept, scene.id, scene.number, state.mode])
 
   useEffect(() => {
     document.documentElement.dataset.e20Theme = theme
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      theme === 'dark' ? '#0E1121' : '#F5F5F6',
+    )
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme)
     } catch {
@@ -379,12 +430,10 @@ export default function Essential20Deck({ hash }: { hash: string }) {
   const reset = useCallback(() => {
     if (!window.confirm('¿Reiniciar respuestas, checkpoints y ficha del piloto?')) return
     setState(resetEssentialState())
-    setClassroomBeat(0)
-    setClassroomVotes(EMPTY_CLASSROOM_VOTES)
-    setShowClassroomVotes(false)
+    setClassroomSession(createClassroomSession(scene.id))
     setLiveMessage('Progreso reiniciado.')
     navigate('/ia/esenciales')
-  }, [])
+  }, [scene.id])
 
   const toggleFullscreen = useCallback(async () => {
     try {
@@ -435,10 +484,10 @@ export default function Essential20Deck({ hash }: { hash: string }) {
       } else if (event.key.toLowerCase() === 'x' && state.mode === 'individual') {
         eliminateDistractor()
         event.preventDefault()
-      } else if (event.key.toLowerCase() === 'c' && revealed) {
+      } else if (event.key.toLowerCase() === 'c' && state.mode === 'individual' && revealed) {
         setLensOpen((current) => !current)
         event.preventDefault()
-      } else if (event.key.toLowerCase() === 'e' && revealed) {
+      } else if (event.key.toLowerCase() === 'e' && state.mode === 'individual' && revealed) {
         document.getElementById(`e20-reflection-${scene.id}`)?.focus()
         event.preventDefault()
       } else if (event.key === 'Enter') {
@@ -496,11 +545,12 @@ export default function Essential20Deck({ hash }: { hash: string }) {
   }
 
   const individualReady = revealed && Boolean(progress?.confidence) && (!scene.checkpoint || Boolean(progress?.checkpointComplete))
-  const checkpointReady = checkpointChecks.every(Boolean) && Boolean(reflection.trim())
+  const classroomCheckpointReady = classroomSession.checkpointChecks.every(Boolean) &&
+    Boolean(classroomSession.groupReflection.trim())
   const classroomReady = classroomBeat === 0
     ? classroomVoteTotal > 0
     : classroomBeat === 3
-      ? Boolean(progress?.checkpointComplete) || checkpointReady
+      ? classroomSession.checkpointComplete || classroomCheckpointReady
       : true
   const nextLabel = state.mode === 'classroom'
     ? classroomBeat === 0
@@ -509,7 +559,7 @@ export default function Essential20Deck({ hash }: { hash: string }) {
         ? 'Mostrar transferencia'
         : classroomBeat === 2 && scene.checkpoint
           ? 'Abrir checkpoint'
-          : classroomBeat === 3 && scene.checkpoint && !progress?.checkpointComplete
+          : classroomBeat === 3 && scene.checkpoint && !classroomSession.checkpointComplete
             ? 'Completar checkpoint'
             : scene.number === 20
               ? 'Ver resultados'
@@ -530,7 +580,7 @@ export default function Essential20Deck({ hash }: { hash: string }) {
       <a className="e20-skip-link" href="#essential20-main">Saltar al contenido</a>
       <header className="e20-header">
         <button className="e20-brand" type="button" onClick={() => navigate('/ia/esenciales')} aria-label="Ir a la apertura">
-          <AecodeLogo className="e20-brand-logo" />
+          <AecodeBrand className="e20-brand-logo" theme={theme} />
           <span><small>IA · 20 esenciales</small></span>
         </button>
 
@@ -574,7 +624,15 @@ export default function Essential20Deck({ hash }: { hash: string }) {
         </nav>
       </header>
 
-      <div className="e20-progress" aria-label={`${answeredCount} de 20 conceptos revelados`}>
+      <div
+        className="e20-progress"
+        role="progressbar"
+        aria-label="Conceptos revelados"
+        aria-valuemin={0}
+        aria-valuemax={20}
+        aria-valuenow={answeredCount}
+        aria-valuetext={`${answeredCount} de 20 conceptos revelados`}
+      >
         <span style={{ width: `${(answeredCount / 20) * 100}%` }} />
       </div>
 
@@ -583,7 +641,7 @@ export default function Essential20Deck({ hash }: { hash: string }) {
           state={state}
           onStart={(mode) => {
             setMode(mode)
-            navigateTo(state.lastScene > 1 ? state.lastScene : 1)
+            navigateTo(mode === 'individual' && state.lastScene > 1 ? state.lastScene : 1)
           }}
           onResults={() => navigate('/ia/esenciales/resultados')}
         />
@@ -722,11 +780,18 @@ export default function Essential20Deck({ hash }: { hash: string }) {
               <div className="e20-classroom-live-tools">
                 <ClassroomVoteControls
                   votes={classroomVotes}
-                  show={showClassroomVotes}
-                  onToggle={() => setShowClassroomVotes((current) => !current)}
+                  show={classroomSession.showVotes}
+                  onToggle={() => setClassroomSession((current) => ({
+                    ...current,
+                    showVotes: !current.showVotes,
+                  }))}
                   onReset={() => {
-                    setClassroomVotes(EMPTY_CLASSROOM_VOTES)
-                    setShowClassroomVotes(false)
+                    setClassroomSession((current) => ({
+                      ...current,
+                      votes: { ...EMPTY_CLASSROOM_VOTES },
+                      majorityId: undefined,
+                      showVotes: false,
+                    }))
                     setLiveMessage('Votación del aula reiniciada.')
                   }}
                 />
@@ -737,14 +802,14 @@ export default function Essential20Deck({ hash }: { hash: string }) {
                   <button
                     key={option.id}
                     type="button"
-                    aria-pressed={selectedId === option.id}
-                    data-selected={selectedId === option.id || undefined}
+                    aria-pressed={classroomSelectedId === option.id}
+                    data-selected={classroomSelectedId === option.id || undefined}
                     data-voted={classroomVotes[option.id] > 0 || undefined}
                     onClick={() => castClassroomVote(option.id)}
                   >
                     <span>{index + 1}</span>
                     <strong>{option.label}</strong>
-                    {showClassroomVotes && <small>{classroomVotes[option.id]} votos</small>}
+                    {classroomSession.showVotes && <small>{classroomVotes[option.id]} votos</small>}
                   </button>
                 ))}
               </div>
@@ -754,8 +819,8 @@ export default function Essential20Deck({ hash }: { hash: string }) {
 
           {classroomBeat === 1 && (
             <section className="e20-classroom-answer" aria-labelledby="e20-classroom-answer-title">
-              <div className="e20-classroom-verdict" data-correct={isCorrect || undefined}>
-                <span>{isCorrect ? 'Respuesta correcta' : 'La decisión necesita ajuste'}</span>
+              <div className="e20-classroom-verdict" data-correct={classroomIsCorrect || undefined}>
+                <span>{classroomIsCorrect ? 'La mayoría acertó' : 'La mayoría necesita ajustar el criterio'}</span>
                 <h1 id="e20-classroom-answer-title">{scene.card.concept}</h1>
                 <strong>{correctOption.id.toUpperCase()} · {correctOption.label}</strong>
                 <p>{scene.card.analysis.definition}</p>
@@ -790,12 +855,12 @@ export default function Essential20Deck({ hash }: { hash: string }) {
             <CheckpointPanel
               scene={scene}
               classroom
-              complete={Boolean(progress?.checkpointComplete)}
-              checks={checkpointChecks}
-              reflection={reflection}
-              onToggleCriterion={toggleCheckpointCriterion}
-              onReflection={updateReflection}
-              onComplete={completeCheckpoint}
+              complete={classroomSession.checkpointComplete}
+              checks={classroomSession.checkpointChecks}
+              reflection={classroomSession.groupReflection}
+              onToggleCriterion={toggleClassroomCriterion}
+              onReflection={updateClassroomReflection}
+              onComplete={completeClassroomCheckpoint}
             />
           )}
         </main>
@@ -807,7 +872,8 @@ export default function Essential20Deck({ hash }: { hash: string }) {
             <Icon name="previous" /> <span>Anterior</span>
           </button>
           <button className="e20-count" type="button" onClick={() => setIndexOpen(true)} aria-label="Abrir índice del recorrido">
-            <span>{state.mode === 'classroom' ? `Beat ${classroomBeat + 1}` : 'Progreso'}</span><strong>{answeredCount} / 20</strong>
+            <span>{state.mode === 'classroom' ? `Beat ${classroomBeat + 1}` : 'Progreso'}</span>
+            <strong>{state.mode === 'classroom' ? 'Sesión local' : `${answeredCount} / 20`}</strong>
           </button>
           <button
             className="e20-primary-button e20-next-button"
