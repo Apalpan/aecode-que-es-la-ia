@@ -27,20 +27,20 @@ function MotionPoster({
   return (
     <div className="e20-motion-poster" role={reason === 'error' ? 'alert' : 'status'}>
       <div className="e20-motion-poster-mark" aria-hidden="true">
-        <span>20</span>
+        <span>01</span>
         <i />
-        <span>04</span>
+        <span>20</span>
       </div>
       <div>
-        <span>Vista previa · 12 segundos</span>
-        <h3>Distingue. Verifica. Diseña un piloto confiable.</h3>
+        <span>Vista previa · 10 segundos</span>
+        <h3>Pregunta. Elige. Comprende. Aplica.</h3>
         <p>{message}</p>
       </div>
       <ol aria-label="Resumen de la secuencia">
-        <li><span>01</span>Fundamentos</li>
-        <li><span>02</span>Lenguaje</li>
-        <li><span>03</span>Acción</li>
-        <li><span>04</span>Confianza</li>
+        <li><span>01</span>Pregunta</li>
+        <li><span>02</span>Elige</li>
+        <li><span>03</span>Comprende</li>
+        <li><span>04</span>Aplica</li>
       </ol>
     </div>
   )
@@ -151,9 +151,9 @@ export function Essential20MotionPreview({ onClose }: { onClose: () => void }) {
       >
         <header>
           <div>
-            <span>Momento Remotion · bajo demanda</span>
-            <h2 id="e20-motion-title">Cómo funciona el recorrido</h2>
-            <p id="e20-motion-description">Una apertura breve para entender el reto, los cuatro actos y la evidencia final.</p>
+            <span>Apertura Remotion · bajo demanda</span>
+            <h2 id="e20-motion-title">Cómo usar las flashcards</h2>
+            <p id="e20-motion-description">Una secuencia breve para entrar en el ritmo: decidir, girar, comprender y transferir al contexto AEC.</p>
           </div>
           <button
             ref={closeRef}
@@ -192,7 +192,7 @@ export function Essential20MotionPreview({ onClose }: { onClose: () => void }) {
         </div>
         <footer>
           <span>Sin autoplay · sin loop · controles disponibles</span>
-          <button className="e20-secondary-button" type="button" onClick={onClose}>Volver al recorrido</button>
+          <button className="e20-secondary-button" type="button" onClick={onClose}>Volver a la flashcard</button>
         </footer>
       </div>
     </div>
