@@ -213,6 +213,13 @@ export function rememberEssentialScene(state: EssentialState, lastScene: number)
   return saveEssentialState({ ...state, lastScene })
 }
 
+export function resetEssentialScene(state: EssentialState, sceneId: string): EssentialState {
+  if (!state.scenes[sceneId]) return state
+  const scenes = { ...state.scenes }
+  delete scenes[sceneId]
+  return saveEssentialState({ ...state, scenes })
+}
+
 export function completeEssentialCheckpoint(state: EssentialState, sceneId: string): EssentialState {
   const current = state.scenes[sceneId]
   if (
